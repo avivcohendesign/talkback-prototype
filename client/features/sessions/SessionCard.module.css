@@ -272,3 +272,101 @@
   background: var(--brand-yellow);
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
+
+/* ---------- Design: tight pass ----------
+   Cards on one grid: 16px inside, 12px between, one title size, quiet meta
+   lines, and the talkbacks as a clear row at the bottom of the card instead
+   of a speech bubble. */
+.days.days {
+  gap: var(--space-6);
+}
+.list.list {
+  gap: var(--ds-stack);
+}
+.date.date {
+  margin-block-end: var(--space-4);
+}
+.card.card.card {
+  gap: var(--space-3);
+  padding: var(--ds-card-pad);
+  padding-inline-end: var(--ds-card-pad);
+  background-image: none;
+}
+.content.content {
+  gap: var(--space-2);
+}
+.content.content:first-child {
+  padding-inline-start: 0;
+}
+.labels.labels {
+  padding-block: 0;
+  gap: var(--space-3);
+}
+.calendar.calendar {
+  font: var(--ds-meta);
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+.title.title {
+  margin: 0 0 var(--space-1);
+  font: var(--ds-card-title);
+  text-wrap: pretty;
+}
+.meta.meta {
+  font: var(--ds-meta);
+  letter-spacing: 0;
+}
+.meta.meta > span {
+  border: 0;
+  padding: 0;
+}
+.meta.meta > strong {
+  padding: 1px 6px;
+  font: 700 0.8125rem/1.4 var(--font-label);
+}
+.summary.summary,
+.agenda.agenda {
+  font: var(--ds-body);
+}
+.match.match {
+  margin-block-end: var(--space-2);
+}
+/* The talkbacks: a full-width row with a small speech mark, count and arrow. */
+.link.link {
+  flex-wrap: nowrap;
+  min-block-size: var(--ds-button-h);
+  margin-block-start: var(--space-2);
+  padding-block-start: 0;
+  border-block-start: var(--ds-line);
+  font: var(--ds-label);
+}
+.link.link span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: var(--ds-label);
+}
+.link.link span::before {
+  content: "";
+  position: static;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: var(--brand-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 42% 72%, 22% 100%, 24% 72%, 0 72%);
+  transform: none;
+  z-index: auto;
+}
+.link.link img {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.link.link:is(:hover, :focus-visible) span {
+  color: var(--brand-blue);
+  text-decoration: none;
+}

@@ -198,3 +198,47 @@
 .header a[target]:hover {
   text-decoration: underline;
 }
+
+/* ---------- Design: tight pass ----------
+   Same banner as every screen: 16px sides, the shared title size, meta lines
+   in the label font, and the action a plain button (no tail). */
+.header.header {
+  --pad: var(--page-gutter);
+  padding-block-start: 1.25rem;
+}
+.committee.committee {
+  margin: var(--space-2) 0 var(--space-3);
+  font: var(--ds-banner-title);
+}
+.header.header > time,
+.header.header > p:not(h2 ~ p) {
+  font: var(--ds-meta);
+  letter-spacing: 0;
+}
+.badges.badges span {
+  font: 700 0.8125rem/1.4 var(--font-label);
+  letter-spacing: 0;
+}
+.jump.jump {
+  min-block-size: var(--ds-button-h);
+  margin-block: var(--space-2) var(--space-8);
+  padding-inline: var(--space-4);
+  font: var(--ds-label);
+}
+.jump.jump::after {
+  display: none;
+}
+.header.header h2 {
+  padding-block-start: 3rem;
+  font: var(--ds-section-title);
+  letter-spacing: 0;
+}
+.header.header .agenda {
+  padding-inline-start: calc(var(--pad) + var(--space-4));
+  font: var(--ds-body);
+}
+.header.header a[target] {
+  font: var(--ds-label);
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+}

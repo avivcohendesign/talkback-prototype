@@ -177,3 +177,103 @@
     margin-block-start: 0;
   }
 }
+
+/* ---------- Design: tight pass ----------
+   The coral banner edge to edge with the shared title size; the directory and
+   the committee's sessions as cards on the same grid as the home screen. */
+.masthead.masthead {
+  margin-block-start: calc(-1 * var(--space-8));
+  margin-inline: calc(-1 * var(--page-gutter));
+  margin-block-end: calc(2.8rem + var(--space-2));
+  padding: 1.25rem var(--page-gutter) 1.75rem;
+}
+.masthead.masthead h1,
+.detail.detail .masthead h1 {
+  font: var(--ds-banner-title);
+}
+.detail.detail .back {
+  margin-block: calc(-1 * var(--space-6)) var(--space-2);
+}
+.detail.detail .back + .masthead {
+  margin-block-start: 0;
+}
+.directory.directory {
+  gap: var(--ds-stack);
+}
+.detail.detail .upcoming {
+  margin-block: var(--space-8) var(--space-3);
+  font: var(--ds-section-title);
+}
+/* The committee's sessions: the home card, without the topic rail and the
+   committee name (it is this page). */
+.detail.detail section section > ul {
+  gap: var(--ds-stack);
+}
+.detail.detail.detail section section > ul > li > div {
+  display: flex;
+  padding: var(--ds-card-pad);
+  background: var(--brand-cream);
+  border: 0;
+}
+.detail.detail section section > ul > li > div > div > p {
+  display: block;
+}
+.detail.detail section section > ul > li > div h2 {
+  font: var(--ds-card-title);
+}
+.detail.detail section section > ul > li > div a {
+  align-self: stretch;
+  min-block-size: var(--ds-button-h);
+  margin-block-start: var(--space-2);
+}
+.detail.detail section section > ul > li > div a img {
+  display: block;
+}
+.detail.detail section section > ul > li > div a span {
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.detail.detail section section > ul > li > div a span::before {
+  display: block;
+}
+.directory.directory li > div {
+  border: 0;
+  background: var(--brand-cream);
+}
+.entry.entry {
+  gap: var(--space-2);
+  padding: var(--ds-card-pad);
+}
+.entry.entry::before {
+  font: 900 1rem/1 var(--font-display);
+}
+.entry.entry strong {
+  font: var(--ds-card-title);
+}
+.entry.entry span {
+  font: var(--ds-meta);
+  color: var(--color-text-muted);
+}
+.entry.entry img {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.detail.detail > div > p {
+  min-block-size: 2rem;
+  border-radius: 0;
+  font: 500 0.875rem/1 var(--font-label);
+  letter-spacing: 0;
+}
+.directory.directory li > div,
+.entry.entry {
+  background: var(--brand-cream);
+}
+/* White page, cream cards: as the home screen. */
+.page.page,
+.detail.detail {
+  min-block-size: 100%;
+  background: var(--brand-white);
+}

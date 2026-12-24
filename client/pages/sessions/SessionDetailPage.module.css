@@ -37,3 +37,11 @@
     margin-block-start: var(--section-gap);
   }
 }
+
+/* Design: tight pass. Sections 32px apart on the 16px grid. */
+.page.page {
+  gap: var(--ds-section);
+}
+.context.context {
+  gap: var(--ds-section);
+}

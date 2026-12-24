@@ -165,3 +165,17 @@
     margin-block-end: var(--space-2);
   }
 }
+
+/* Design: tight pass. Plain rectangle buttons, no tails. */
+.actions.actions button[type="submit"]::after {
+  display: none;
+}
+.actions.actions button {
+  min-block-size: var(--ds-button-h);
+  border-radius: 0;
+  font: var(--ds-label);
+}
+.fullWidth.fullWidth.fullWidth {
+  min-block-size: var(--ds-button-h);
+  border-radius: 0;
+}

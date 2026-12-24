@@ -52,3 +52,13 @@
   margin: 0;
   color: var(--color-text-muted);
 }
+
+/* Design: tight pass. */
+.explanation.explanation h2 {
+  font: var(--ds-section-title);
+  letter-spacing: 0;
+}
+.explanation.explanation > div {
+  padding: var(--ds-card-pad);
+  font: var(--ds-body);
+}

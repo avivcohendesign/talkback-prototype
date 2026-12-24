@@ -252,3 +252,17 @@
 .views.views {
   margin-block-start: 1.75rem; /* room under the banner's tail */
 }
+
+/* ---------- Design: tight pass ----------
+   One scale for every screen (tokens: --ds-*). The banner title has the same
+   size and spacing as on the other screens. */
+.banner.banner {
+  padding-block: 1.25rem 1.75rem;
+  padding-inline: var(--page-gutter);
+}
+.banner.banner h1 {
+  font: var(--ds-banner-title);
+}
+.views.views {
+  margin-block-start: 2rem;
+}

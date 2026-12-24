@@ -683,3 +683,20 @@
   padding: var(--space-3) var(--space-4);
   background: var(--brand-ink);
 }
+
+/* Design: tight pass. Buttons are plain rectangles everywhere (no tails),
+   the same height and label as on the other screens. */
+.actions.actions.actions button:first-of-type::after {
+  display: none;
+}
+.actions.actions.actions button:first-of-type {
+  min-block-size: var(--ds-button-h);
+  font: var(--ds-label);
+  font-size: 1.125rem;
+}
+.actions.actions.actions button + button {
+  min-block-size: var(--ds-button-h);
+  border-radius: 0;
+  font: var(--ds-label);
+  font-size: 0.9375rem;
+}

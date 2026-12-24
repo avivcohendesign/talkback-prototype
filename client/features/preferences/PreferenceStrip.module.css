@@ -44,3 +44,17 @@
   font: 400 0.875rem/1.4375rem var(--font-reading);
   letter-spacing: 0.13em;
 }
+
+/* Design: tight pass. */
+.header.header button {
+  min-block-size: var(--ds-button-h-sm);
+  border-radius: 0;
+  font: var(--ds-label);
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+}
+.chips.chips li {
+  padding: 2px 8px;
+  font: 500 0.875rem/1.4 var(--font-label);
+  letter-spacing: 0;
+}

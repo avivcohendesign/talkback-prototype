@@ -182,3 +182,44 @@
 .invitation.invitation {
   background: var(--brand-yellow);
 }
+
+/* ---------- Design: tight pass ----------
+   The banner runs edge to edge under the top bar, as on the home and session
+   screens; one title size; section titles and buttons from the shared scale. */
+.page > header.page > header,
+.page.page > header {
+  margin-block-start: calc(-1 * var(--space-8));
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding: 1.25rem var(--page-gutter) 1.75rem;
+}
+.page.page > header h1 {
+  margin-block-end: var(--space-3);
+  font: var(--ds-banner-title);
+}
+.page.page > header + * {
+  margin-block-start: var(--space-8);
+}
+.account.account {
+  font: var(--ds-meta);
+}
+.account.account button {
+  min-block-size: var(--ds-button-h-sm);
+  padding-inline: var(--space-4);
+  border-radius: 0;
+  font: var(--ds-label);
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+}
+.page.page h2 {
+  font: var(--ds-section-title);
+}
+.invitation.invitation {
+  padding: var(--ds-card-pad);
+  font: var(--ds-body);
+}
+.invitation.invitation a {
+  min-block-size: var(--ds-button-h);
+  border-radius: 0;
+  font: var(--ds-label);
+  font-size: 1.0625rem;
+}

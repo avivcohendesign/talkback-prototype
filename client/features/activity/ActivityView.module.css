@@ -407,3 +407,45 @@
   background: var(--brand-ink);
   color: var(--brand-cream);
 }
+
+/* ---------- Design: tight pass ----------
+   Cards like the home cards: 16px inside, 12px apart, the shared title and
+   meta sizes; status pills as small labels; links in the label font. */
+.list.list {
+  gap: var(--ds-stack);
+}
+.card.card.card {
+  gap: var(--space-2);
+  padding: var(--ds-card-pad);
+}
+.committee.committee {
+  font: var(--ds-card-title);
+}
+.title.title {
+  font: var(--ds-body);
+}
+.facts.facts {
+  font: var(--ds-meta);
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+.facts.facts strong {
+  font: 700 0.875rem/1.3 var(--font-label);
+  color: var(--brand-ink);
+}
+.pill.pill {
+  padding: 1px 6px;
+  font: 700 0.8125rem/1.4 var(--font-label);
+  letter-spacing: 0;
+}
+.secondaryLink.secondaryLink {
+  min-block-size: var(--ds-button-h-sm);
+  font: var(--ds-label);
+  font-size: 0.9375rem;
+}
+.chip.chip {
+  min-block-size: 2rem;
+  border-radius: 0;
+  font: 500 0.875rem/1 var(--font-label);
+  letter-spacing: 0;
+}
