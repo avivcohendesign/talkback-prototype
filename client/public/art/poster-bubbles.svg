@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="95" height="118" viewBox="0 0 95 118">
 <style>
-.b{transform-box:fill-box;transform-origin:20% 100%;animation:pop .32s cubic-bezier(.3,1.6,.5,1) both}
+.b{transform-box:fill-box;transform-origin:20% 100%;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes pop{from{transform:scale(0) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.b{animation:none}}
 </style>
 <g><g transform="translate(0 0)"><path class="b" style="animation-delay:0.00s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(25 0)"><path class="b" style="animation-delay:0.02s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(50 0)"><path class="b" style="animation-delay:0.04s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(75 0)"><path class="b" style="animation-delay:0.06s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(0 31)"><path class="b" style="animation-delay:0.08s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(25 31)"><path class="b" style="animation-delay:0.10s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(50 31)"><path class="b" style="animation-delay:0.12s" fill="#fcd37b" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(75 31)"><path class="b" style="animation-delay:0.14s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(0 62)"><path class="b" style="animation-delay:0.16s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(25 62)"><path class="b" style="animation-delay:0.18s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(50 62)"><path class="b" style="animation-delay:0.20s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(75 62)"><path class="b" style="animation-delay:0.22s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(0 93)"><path class="b" style="animation-delay:0.24s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(25 93)"><path class="b" style="animation-delay:0.26s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(50 93)"><path class="b" style="animation-delay:0.28s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
-<g transform="translate(75 93)"><path class="b" style="animation-delay:0.30s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g></g></svg>
+<g transform="translate(25 0)"><path class="b" style="animation-delay:0.06s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(50 0)"><path class="b" style="animation-delay:0.12s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(75 0)"><path class="b" style="animation-delay:0.18s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(0 31)"><path class="b" style="animation-delay:0.24s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(25 31)"><path class="b" style="animation-delay:0.30s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(50 31)"><path class="b" style="animation-delay:0.36s" fill="#fcd37b" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(75 31)"><path class="b" style="animation-delay:0.42s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(0 62)"><path class="b" style="animation-delay:0.48s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(25 62)"><path class="b" style="animation-delay:0.54s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(50 62)"><path class="b" style="animation-delay:0.60s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(75 62)"><path class="b" style="animation-delay:0.66s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(0 93)"><path class="b" style="animation-delay:0.72s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(25 93)"><path class="b" style="animation-delay:0.78s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(50 93)"><path class="b" style="animation-delay:0.84s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g>
+<g transform="translate(75 93)"><path class="b" style="animation-delay:0.90s" fill="#f3f0e9" d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"/></g></g></svg>
