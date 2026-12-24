@@ -14,7 +14,7 @@
   text-align: center;
   gap: var(--space-2);
   padding-block: 1.5625rem 1.25rem; /* 25px 20px */
-  padding-inline: 1.375rem 2.8125rem; /* 22px 45px */
+  padding-inline: 1.375rem; /* Design: equal sides, so the title sits in the middle. */
   background: var(--brand-blue);
   color: var(--brand-cream);
 }

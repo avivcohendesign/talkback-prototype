@@ -101,10 +101,6 @@ function Navigation() {
 function TabBar() {
   return (
     <nav className={styles.tabBar} aria-label="ניווט תחתון" data-print="hide">
-      <NavLink to="/mine">
-        <InterfaceIcon name="person" />
-        אזור אישי
-      </NavLink>
       <NavLink to="/" end>
         <InterfaceIcon name="calendar" />
         השבוע בכנסת
@@ -112,6 +108,10 @@ function TabBar() {
       <NavLink to="/committees">
         <InterfaceIcon name="house" />
         ועדות
+      </NavLink>
+      <NavLink to="/mine">
+        <InterfaceIcon name="person" />
+        אזור אישי
       </NavLink>
     </nav>
   );
