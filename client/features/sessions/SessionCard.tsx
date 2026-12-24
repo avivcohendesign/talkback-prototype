@@ -22,6 +22,8 @@ type SessionCardProps = {
   session: SessionListItem;
   asOf: number;
   topics?: Topic[];
+  /** Design: the user's topics and committees, to mark matching sessions. */
+  interests?: { topic_ids: string[]; committee_ids: number[] };
 };
 
 const dayLabel = new Intl.DateTimeFormat("he-IL", {
@@ -35,6 +37,7 @@ export function SessionList({
   sessions,
   asOf,
   topics,
+  interests,
 }: Omit<SessionCardProps, "session"> & { sessions: SessionListItem[] }) {
   const days = new Map<string, SessionListItem[]>();
   for (const session of sessions) {
@@ -53,7 +56,7 @@ export function SessionList({
           <ul className={styles.list}>
             {rows.map((session) => (
               <li key={session.id}>
-                <SessionCard session={session} asOf={asOf} topics={topics} />
+                <SessionCard session={session} asOf={asOf} topics={topics} interests={interests} />
               </li>
             ))}
           </ul>
@@ -62,7 +65,7 @@ export function SessionList({
     </div>
   );
 }
-export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
+export function SessionCard({ session, asOf, topics = [], interests }: SessionCardProps) {
   const updated =
     session.change_state === "updated" && asOf < Date.parse(session.starts_at);
   const date = formatSessionDate(session.starts_at);
@@ -81,8 +84,14 @@ export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
     session.topic_ids?.includes(topic.id),
   );
 
+  const matches = Boolean(
+    interests &&
+      (session.topic_ids?.some((id) => interests.topic_ids.includes(id)) ||
+        interests.committee_ids.includes(session.committee_id)),
+  );
+
   return (
-    <Card variant="editorial" padding="none" className={styles.card}>
+    <Card variant="editorial" padding="none" className={styles.card} data-match={matches || undefined}>
       {labels.length > 0 && (
         <ul className={styles.labels} aria-label="נושאים">
           {labels.map((topic) => (
@@ -94,6 +103,7 @@ export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
         </ul>
       )}
       <div className={styles.content}>
+        {matches && <p className={styles.match}>בנושאים שלך</p>}
         <time
           className={styles.calendar}
           dateTime={session.starts_at}

@@ -249,3 +249,26 @@
   background: var(--brand-ink);
   clip-path: polygon(0 0, 100% 0, 0 100%);
 }
+
+/* Design: a session in the user's topics or committees gets a yellow strip
+   with a small tail, as on the Talkback posters. */
+.match {
+  position: relative;
+  inline-size: fit-content;
+  margin: 0 0 var(--space-3);
+  padding: 0.2rem 0.55rem 0.1rem;
+  background: var(--brand-yellow);
+  color: var(--brand-ink);
+  font: 900 1rem/1.2 var(--font-display);
+  letter-spacing: 0.03em;
+}
+.match::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0.7rem;
+  inline-size: 0.8rem;
+  block-size: 0.55rem;
+  background: var(--brand-yellow);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
