@@ -37,9 +37,9 @@
   color: var(--brand-yellow);
 }
 
-/* Design: suggestions as a ranked list. Each is a cream speech bubble with
-   its place in big Levit beside it; the ones in the report right now (above
-   the line) are black, so the report reads at a glance. */
+/* Design: suggestions as a ranked list of cream speech bubbles, like the
+   home cards. The place is a Levit number in a square badge: solid blue for
+   the ones in the report right now (above the line), outlined for the rest. */
 .list {
   counter-reset: rank;
 }
@@ -65,8 +65,14 @@
   content: counter(rank);
   grid-column: 1;
   grid-row: 1 / span 4;
-  font: 900 2.5rem/0.9 var(--font-display);
-  text-align: center;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  box-sizing: border-box;
+  border: 2px solid var(--brand-ink);
+  font: 900 1.5rem/1 var(--font-display);
+  color: var(--brand-ink);
 }
 /* The bubble's tail, on the left as on the home buttons. */
 .suggestion::after {
@@ -80,18 +86,11 @@
   clip-path: polygon(0 0, 100% 0, 100% 100%);
   pointer-events: none;
 }
-/* In the report now: every card before the line. */
-.list:has(.cutoff) > li:has(~ li .cutoff) .suggestion {
-  background: var(--brand-ink);
+/* In the report now: every card before the line gets the blue badge. */
+.list:has(.cutoff) > li:has(~ li .cutoff) .suggestion::before {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
   color: var(--brand-cream);
-}
-.list:has(.cutoff) > li:has(~ li .cutoff) .suggestion .choice {
-  border-color: var(--brand-cream);
-  color: var(--brand-cream);
-}
-.list:has(.cutoff) > li:has(~ li .cutoff) .suggestion .choice[aria-pressed="true"] {
-  background: var(--brand-cream);
-  color: var(--brand-ink);
 }
 .suggestion [role="alert"] {
   color: var(--color-danger);
