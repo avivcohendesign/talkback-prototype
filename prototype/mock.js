@@ -25,8 +25,38 @@
     });
   }
   // The demo user's personal area (prototype/fake-supabase.ts signs them in).
-  var prefs = { committee_ids: [2, 3], topic_ids: ["economy", "housing"] };
-  var notePrefs = { participation_updates: true, topic_reminders: true };
+  // Kept in this browser; cleared on sign-out (prototype/fake-supabase.ts).
+  var saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem("talkback-prototype-me") || "{}");
+  } catch (e) {}
+  function save() {
+    try {
+      localStorage.setItem(
+        "talkback-prototype-me",
+        JSON.stringify({
+          prefs: prefs,
+          notePrefs: notePrefs,
+          completed_at: completedAt,
+        }),
+      );
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      saved = JSON.parse(localStorage.getItem("talkback-prototype-me") || "{}");
+    } catch (e) {
+      saved = {};
+    }
+    prefs = saved.prefs || { committee_ids: [], topic_ids: [] };
+    notePrefs = saved.notePrefs || {
+      participation_updates: true,
+      topic_reminders: true,
+    };
+    completedAt = saved.completed_at || null;
+  }
+  var prefs, notePrefs, completedAt;
+  load();
   function sessionRef(id) {
     var s =
       D.sessions.filter(function (x) {
@@ -49,14 +79,25 @@
   }
   function me(p, init) {
     var method = ((init && init.method) || "GET").toUpperCase();
+    load();
     if (p === "/api/me/preferences") {
-      if (method === "PUT") prefs = bodyOf(init);
+      if (method === "PUT") {
+        prefs = bodyOf(init);
+        save();
+      }
       return json(prefs);
     }
-    if (p.indexOf("/api/me/onboarding") === 0)
-      return json({ completed_at: "2026-12-01T10:00:00Z" });
+    if (p === "/api/me/onboarding/complete") {
+      completedAt = new Date().toISOString();
+      save();
+      return json({ completed_at: completedAt });
+    }
+    if (p === "/api/me/onboarding") return json({ completed_at: completedAt });
     if (p === "/api/me/notification-preferences") {
-      if (method === "PUT") notePrefs = bodyOf(init);
+      if (method === "PUT") {
+        notePrefs = bodyOf(init);
+        save();
+      }
       return json(notePrefs);
     }
     if (p === "/api/me/push-config")
@@ -119,7 +160,7 @@
   }
   var realFetch = window.fetch.bind(window);
   window.fetch = function (input, init) {
-    var url = typeof input === "string" ? input : (input && input.url) || "";
+    var url = input instanceof Request ? input.url : String(input || "");
     var p;
     try {
       p = new URL(url, location.href).pathname;
@@ -128,6 +169,22 @@
     }
     var i = p.indexOf("/api/");
     if (i < 0) {
+      if (/\/auth\/v1\/settings/.test(url))
+        return Promise.resolve(
+          json({
+            external: { email: true, google: true },
+            disable_signup: false,
+            mailer_autoconfirm: true,
+          }),
+        );
+      if (/\/auth\/v1\/settings/.test(url))
+        return Promise.resolve(
+          json({
+            external: { email: true, google: true },
+            disable_signup: false,
+            mailer_autoconfirm: true,
+          }),
+        );
       if (/supabase/.test(url)) return Promise.resolve(json({}, 401));
       return realFetch(input, init);
     }

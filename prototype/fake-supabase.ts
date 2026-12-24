@@ -1,6 +1,7 @@
 // Prototype only: stands in for client/lib/supabase.ts in the prototype
-// build, so the personal area opens without signing in. A demo user is
-// always signed in. "Sign out" signs out until the page is reloaded.
+// build. Every sign-in and sign-up button signs in a demo user at once, with
+// no account, email or password. The signed-in state is kept in this
+// browser; "sign out" also resets onboarding, so the flow can run again.
 // The real file is untouched; prototype/vite.config.ts swaps this one in.
 import type { Session } from "@supabase/supabase-js";
 
@@ -22,7 +23,27 @@ const demoSession = {
   },
 } as unknown as Session;
 
-let current: Session | null = demoSession;
+const KEY = "talkback-prototype-signed-in";
+function remembered() {
+  try {
+    return localStorage.getItem(KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+function remember(on: boolean) {
+  try {
+    if (on) localStorage.setItem(KEY, "1");
+    else {
+      localStorage.removeItem(KEY);
+      localStorage.removeItem("talkback-prototype-me");
+    }
+  } catch {
+    /* private browsing: forget on reload */
+  }
+}
+
+let current: Session | null = remembered() ? demoSession : null;
 const listeners = new Set<Listener>();
 
 function emit(event: string) {
@@ -31,6 +52,7 @@ function emit(event: string) {
 
 function signIn() {
   current = demoSession;
+  remember(true);
   emit("SIGNED_IN");
   return Promise.resolve({
     data: { session: current, user: current.user },
@@ -56,6 +78,7 @@ export const supabase = {
     signInWithOAuth: signIn,
     signOut() {
       current = null;
+      remember(false);
       emit("SIGNED_OUT");
       return Promise.resolve({ error: null });
     },
