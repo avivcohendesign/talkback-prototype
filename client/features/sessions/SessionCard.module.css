@@ -84,16 +84,28 @@
   align-items: center;
   gap: var(--space-2);
 }
-/* Figma: the card shows no date or time; the day heads the list. */
+/* Figma: "יום ב׳ / 13:00" at the top of the card. */
 .calendar {
-  display: none;
-  font: 900 0.875rem/1.5rem var(--font-display);
-  letter-spacing: 0.05em;
+  gap: 0.5em;
+  font: 400 1rem/1.4375rem var(--font-reading);
+  letter-spacing: 0.13em;
   font-variant-numeric: tabular-nums;
 }
-/* The day already heads the list, so the card keeps only the time. */
 .dayBlock {
+  gap: 0.5em;
+  font-weight: 400;
+}
+.dayBlock > bdi {
   display: none;
+}
+.dayBlock strong {
+  font-weight: 400;
+}
+.dayBlock strong::before {
+  content: "יום ";
+}
+.dayBlock::after {
+  content: "/";
 }
 .calendar bdi {
   white-space: nowrap;

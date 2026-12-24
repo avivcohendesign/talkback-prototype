@@ -151,7 +151,7 @@ export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
           <span>
             {talkbackCount ? (
               <bdi className={styles.count}>
-                תגובות <bdi dir="ltr">+{talkbackCount}</bdi>
+                <bdi dir="ltr">+{talkbackCount}</bdi> תגובות
               </bdi>
             ) : (
               "לפרטי הישיבה"
