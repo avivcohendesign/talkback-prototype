@@ -47,3 +47,23 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Design: loading is the Talkback poster's bubble grid, popping in a wave. */
+.spinner.spinner {
+  border: 0;
+  border-radius: 0;
+  background: url(/art/loader.svg) center / contain no-repeat;
+  animation: none;
+}
+.sm.sm {
+  inline-size: 1.25rem;
+  block-size: 1.5rem;
+}
+.md.md {
+  inline-size: 2rem;
+  block-size: 2.5rem;
+}
+.lg.lg {
+  inline-size: 4rem;
+  block-size: 5rem;
+}

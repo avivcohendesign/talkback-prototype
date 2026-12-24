@@ -284,3 +284,32 @@
   block-size: var(--ds-banner-h);
   padding-block: 0;
 }
+
+/* Design: screen transition. On arriving, the screen is covered by a poster
+   in its colour with the Talkback bubbles popping in, which then lifts off. */
+.feed {
+  position: relative;
+}
+.feed::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  block-size: min(100%, calc(100svh - 3.375rem));
+  background: url(/art/poster-bubbles.svg) center 42% / 8.5rem auto no-repeat var(--brand-blue);
+  pointer-events: none;
+  animation: posterLift 1s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+@keyframes posterLift {
+  0%, 58% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed::after {
+    display: none;
+  }
+}
