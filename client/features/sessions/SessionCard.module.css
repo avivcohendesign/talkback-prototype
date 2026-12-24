@@ -131,6 +131,13 @@
   white-space: pre-line;
   font: 400 1.1875rem/1.1221 var(--font-reading); /* 19px */
 }
+.count {
+  white-space: nowrap;
+}
+.summary {
+  margin: 0;
+  font: 400 1.1875rem/1.1221 var(--font-reading); /* 19px */
+}
 .link,
 .report {
   min-block-size: var(--target-size);

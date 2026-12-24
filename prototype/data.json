@@ -18,7 +18,7 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["security"],
+      "topic_ids": ["security", "justice"],
       "agenda": [
         {
           "id": 10,
@@ -40,7 +40,9 @@
           "item_status_id": null,
           "removed_at": null
         }
-      ]
+      ],
+      "summary_he": "הוועדה הזמנית בוחרת מי יעמוד בראשה. היושב-ראש קובע מה יעלה לדיון ומתי.",
+      "talkback_count": 42
     },
     {
       "id": 2,
@@ -60,7 +62,7 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["economy"],
+      "topic_ids": ["economy", "justice"],
       "agenda": [
         {
           "id": 20,
@@ -82,7 +84,9 @@
           "item_status_id": null,
           "removed_at": null
         }
-      ]
+      ],
+      "summary_he": "בחירת מי שינהל את ועדת הכספים, שמאשרת את תקציב המדינה ושינויים בו.",
+      "talkback_count": 106
     },
     {
       "id": 3,
@@ -102,7 +106,7 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": [],
+      "topic_ids": ["security", "justice"],
       "agenda": [
         {
           "id": 30,
@@ -124,7 +128,9 @@
           "item_status_id": null,
           "removed_at": null
         }
-      ]
+      ],
+      "summary_he": "הממשלה מבקשת להאריך מצב חירום בבתי הסוהר. הוועדה שומעת את ההסבר ויכולה לשאול שאלות.",
+      "talkback_count": 18
     },
     {
       "id": 4,
@@ -144,7 +150,7 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["security"],
+      "topic_ids": ["security", "welfare"],
       "agenda": [
         {
           "id": 40,
@@ -166,7 +172,9 @@
           "item_status_id": null,
           "removed_at": null
         }
-      ]
+      ],
+      "summary_he": "הצעה להקים גוף ממשלתי אחד שילווה פצועי צה״ל וכוחות הביטחון בטיפול ובשיקום.",
+      "talkback_count": 0
     },
     {
       "id": 5,
@@ -208,7 +216,9 @@
           "item_status_id": null,
           "removed_at": null
         }
-      ]
+      ],
+      "summary_he": "דיון מהיר על השאלה מי מפקח על העמלות שהבנקים גובים, ומה אפשר לשנות.",
+      "talkback_count": 63
     },
     {
       "id": 6,
@@ -228,7 +238,7 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["education"],
+      "topic_ids": ["education", "welfare"],
       "agenda": [
         {
           "id": 60,
@@ -250,7 +260,9 @@
           "item_status_id": null,
           "removed_at": null
         }
-      ]
+      ],
+      "summary_he": "כמה מורים חסרים, באילו מקצועות ואזורים, ומה משרד החינוך מתכנן לעשות.",
+      "talkback_count": 27
     },
     {
       "id": 7,
@@ -270,7 +282,7 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["welfare"],
+      "topic_ids": ["welfare", "education"],
       "agenda": [
         {
           "id": 70,
@@ -292,7 +304,9 @@
           "item_status_id": null,
           "removed_at": null
         }
-      ]
+      ],
+      "summary_he": "דיון על אלימות, טראומה וגזענות שצעירים ערבים חווים, ועל השירותים שיש להם היום.",
+      "talkback_count": 9
     },
     {
       "id": 8,
@@ -312,7 +326,7 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["welfare"],
+      "topic_ids": ["welfare", "justice"],
       "agenda": [
         {
           "id": 80,
@@ -334,7 +348,9 @@
           "item_status_id": null,
           "removed_at": null
         }
-      ]
+      ],
+      "summary_he": "אילו כלים טכנולוגיים יכולים לעזור למנוע אלימות כלפי נשים, ומה כבר נוסה.",
+      "talkback_count": 31
     }
   ],
   "committees": [

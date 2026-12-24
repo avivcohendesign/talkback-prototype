@@ -70,6 +70,13 @@ export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
   const part = (type: Intl.DateTimeFormatPartTypes) =>
     parts.find((p) => p.type === type)?.value;
   const [first, ...remaining] = session.agenda ?? [];
+  // Design (Figma): a short summary and the number of talkbacks on the card.
+  // Neither is in the sessions API yet; they show only where data has them.
+  const { summary_he: summary, talkback_count: talkbackCount } =
+    session as typeof session & {
+      summary_he?: string;
+      talkback_count?: number;
+    };
   const labels = topics.filter((topic) =>
     session.topic_ids?.includes(topic.id),
   );
@@ -116,12 +123,16 @@ export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
           )}
           {session.is_demo && <span>נתוני הדגמה</span>}
         </div>
-        {remaining.length > 0 && (
-          <ul className={styles.agenda}>
-            {remaining.map((item) => (
-              <li key={item.id}>{item.name}</li>
-            ))}
-          </ul>
+        {summary ? (
+          <p className={styles.summary}>{summary}</p>
+        ) : (
+          remaining.length > 0 && (
+            <ul className={styles.agenda}>
+              {remaining.map((item) => (
+                <li key={item.id}>{item.name}</li>
+              ))}
+            </ul>
+          )
         )}
         {session.report_status === "locked" && (
           <Link
@@ -137,7 +148,15 @@ export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
           to={`/sessions/${session.id}`}
           aria-label={`לפרטי הישיבה של ${session.committee_name}, ${date}`}
         >
-          <span>לפרטי הישיבה</span>
+          <span>
+            {talkbackCount ? (
+              <bdi className={styles.count}>
+                תגובות <bdi dir="ltr">+{talkbackCount}</bdi>
+              </bdi>
+            ) : (
+              "לפרטי הישיבה"
+            )}
+          </span>
           <img src="/art/arrow.svg" alt="" />
         </Link>
       </div>
