@@ -6,9 +6,9 @@
 > - כל שינוי שנשמר ב-`main` עולה לאתר לבד תוך דקה בערך.
 > - שינויי העיצוב הם בקבצי ה-CSS המקוריים (`client/**/*.module.css`, `client/styles/tokens.css`) - אפשר להעביר אותם כמו שהם לריפו של המוצר.
 > - מה שקיים רק באב-טיפוס נמצא בתיקייה `prototype/` ובקובץ `.github/workflows/prototype.yml`. קוד האפליקציה עצמו לא שונה.
-> - התחברות, כתיבת נקודה ותמיכה לא עובדות כאן (אין שרת).
+> - משתמשת דמו מחוברת תמיד, כך שהאזור האישי נפתח בלי מייל. כתיבת נקודה ותמיכה לא נשמרות (אין שרת).
 
-**For developers:** design-only copy of product-jam-2027/open-knesset. To take the design, diff `client/**/*.css` against the product repo. `prototype/` (sample data, `/api` stand-in, a separate Vite config) and `.github/workflows/prototype.yml` exist only here; no app logic was changed. Run locally with `npm ci && npm run prototype:dev`.
+**For developers:** design-only copy of product-jam-2027/open-knesset. To take the design, diff `client/**/*.css` against the product repo. `prototype/` (sample data, `/api` stand-in, a demo signed-in user replacing `client/lib/supabase.ts` in this build only, a separate Vite config) and `.github/workflows/prototype.yml` exist only here; no app logic was changed. Run locally with `npm ci && npm run prototype:dev`.
 
 ---
 

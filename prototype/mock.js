@@ -24,6 +24,99 @@
       };
     });
   }
+  // The demo user's personal area (prototype/fake-supabase.ts signs them in).
+  var prefs = { committee_ids: [2, 3], topic_ids: ["economy", "housing"] };
+  var notePrefs = { participation_updates: true, topic_reminders: true };
+  function sessionRef(id) {
+    var s =
+      D.sessions.filter(function (x) {
+        return x.id === id;
+      })[0] || D.sessions[0];
+    return {
+      session_id: s.id,
+      committee_id: s.committee_id,
+      committee_name: s.committee_name,
+      title: s.title || null,
+      starts_at: s.starts_at,
+    };
+  }
+  function bodyOf(init) {
+    try {
+      return JSON.parse((init && init.body) || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+  function me(p, init) {
+    var method = ((init && init.method) || "GET").toUpperCase();
+    if (p === "/api/me/preferences") {
+      if (method === "PUT") prefs = bodyOf(init);
+      return json(prefs);
+    }
+    if (p.indexOf("/api/me/onboarding") === 0)
+      return json({ completed_at: "2026-12-01T10:00:00Z" });
+    if (p === "/api/me/notification-preferences") {
+      if (method === "PUT") notePrefs = bodyOf(init);
+      return json(notePrefs);
+    }
+    if (p === "/api/me/push-config")
+      return json({ supported_by_server: false, vapid_public_key: null });
+    if (p.indexOf("/api/me/notifications") === 0) {
+      if (method === "POST") return new Response(null, { status: 204 });
+      return json({
+        items: [
+          {
+            id: "00000000-0000-4000-8000-0000000000a1",
+            type: "entered_top5",
+            title: "הנקודה שלך בין המובילות",
+            body: "הנקודה שכתבת לוועדת הכספים נכנסה לחמש הראשונות.",
+            url: "/sessions/2",
+            is_read: false,
+            created_at: "2026-12-23T08:00:00Z",
+          },
+          {
+            id: "00000000-0000-4000-8000-0000000000a2",
+            type: "reminder_24h",
+            title: "מחר בוועדת הכלכלה",
+            body: "נשארו 24 שעות לכתוב נקודה לפני הישיבה.",
+            url: "/sessions/5",
+            is_read: true,
+            created_at: "2026-12-22T08:00:00Z",
+          },
+        ],
+        unread_count: 1,
+        has_more: false,
+      });
+    }
+    if (p === "/api/me/activity") {
+      var open = function (id, authored, supported) {
+        var r = sessionRef(id);
+        r.lock_at = r.starts_at;
+        r.has_authored = authored;
+        r.has_supported = supported;
+        r.has_voted = authored || supported;
+        r.is_live_draft = false;
+        r.is_locking_pending = false;
+        return r;
+      };
+      var past = sessionRef(2);
+      past.entry_type = "locked";
+      past.role_tier = "authored_in_top5";
+      past.participants_count = 84;
+      past.locked_at = past.starts_at;
+      past.is_cancelled = false;
+      past.rescheduled_after_lock = false;
+      past.has_page = true;
+      return json({
+        summary: { locked_count: 3, in_top5_count: 1 },
+        open_sessions: [open(5, true, false), open(8, false, true)],
+        history: { items: [past], has_more: false },
+      });
+    }
+    if (p.indexOf("/api/me/push-subscriptions") === 0)
+      return new Response(null, { status: 204 });
+    return null;
+  }
   var realFetch = window.fetch.bind(window);
   window.fetch = function (input, init) {
     var url = typeof input === "string" ? input : (input && input.url) || "";
@@ -40,6 +133,10 @@
     }
     p = p.slice(i);
     var m;
+    if (p.indexOf("/api/me/") === 0) {
+      var answer = me(p, init);
+      if (answer) return Promise.resolve(answer);
+    }
     if (p === "/api/sessions") return Promise.resolve(json(D.sessions));
     if ((m = p.match(/^\/api\/sessions\/(-?\d+)\/talkbacks$/)))
       return Promise.resolve(

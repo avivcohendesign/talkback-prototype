@@ -14,6 +14,11 @@ function prototype(): Plugin {
   return {
     name: "talkback-prototype",
     enforce: "pre",
+    // A demo user is always signed in (see prototype/fake-supabase.ts).
+    resolveId(source, importer) {
+      if (source === "./supabase" && importer?.includes("/client/lib/"))
+        return here("./fake-supabase.ts");
+    },
     // The site lives under /talkback-prototype/, not at the domain's root.
     transform(code, id) {
       if (!/\/client\/.*\.tsx$/.test(id)) return;
