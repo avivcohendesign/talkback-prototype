@@ -227,3 +227,25 @@
     min-inline-size: 9.25rem;
   }
 }
+
+/* Brand: each day is a small black strip with a tail, like the identity's
+   speech labels. */
+.date {
+  position: relative;
+  align-self: flex-start;
+  inline-size: fit-content;
+  margin-block-end: var(--space-4);
+  padding: 0.45rem 0.6rem 0.4rem;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+}
+.date::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0.75rem;
+  inline-size: 0.9rem;
+  block-size: 0.6rem;
+  background: var(--brand-ink);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}

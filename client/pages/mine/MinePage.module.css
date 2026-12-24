@@ -177,3 +177,8 @@
   margin: 0;
   opacity: 0.85;
 }
+
+/* Brand: the guest invitation on the identity's yellow card. */
+.invitation.invitation {
+  background: var(--brand-yellow);
+}

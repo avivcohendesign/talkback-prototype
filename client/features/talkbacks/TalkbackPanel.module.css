@@ -357,3 +357,16 @@
   color: var(--brand-yellow);
   text-decoration: underline;
 }
+
+/* Brand: the question as yellow strips, one per line ("מה לך / יש להגיד?"). */
+.participation h2 {
+  display: inline;
+  padding: 0.04em 0.16em;
+  background: var(--brand-yellow);
+  line-height: 1.22;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.participation h2 + * {
+  margin-block-start: var(--space-4);
+}
