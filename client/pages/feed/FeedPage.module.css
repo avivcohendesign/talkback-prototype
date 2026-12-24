@@ -313,3 +313,12 @@
     display: none;
   }
 }
+
+/* Design: the home title is the hero of the app, so it is larger than the
+   other banner titles and the blue banner grows with it. */
+.banner.banner.banner {
+  block-size: 11.5rem;
+}
+.banner.banner.banner h1 {
+  font: 900 4.5rem/0.88 var(--font-display);
+}
