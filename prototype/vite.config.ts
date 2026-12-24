@@ -42,6 +42,7 @@ function prototype(): Plugin {
     transformIndexHtml(html) {
       const data = readFileSync(here("./data.json"), "utf8");
       const mock = readFileSync(here("./mock.js"), "utf8");
+      const tree = readFileSync(here("./tree.js"), "utf8");
       return html
         .replace("<title>טוקבק</title>", "<title>טוקבק עיצוב</title>")
         .replace(
@@ -62,7 +63,9 @@ function prototype(): Plugin {
       }
     </style>
     <script>window.__TALKBACK_DATA__=${data};</script>
+    <script>window.__TB=${JSON.stringify(base)};window.__TB_TREE=${process.env.PROTOTYPE_TREE === "1"};</script>
     <script>${mock}</script>
+    <script>${tree}</script>
   </head>`,
         );
     },

@@ -1,7 +1,7 @@
 # טוקבק · אב-טיפוס עיצובי
 
 > עותק עיצובי של האפליקציה, עם נתוני דוגמה, לחיצה בין כל המסכים.
-> **אתר:** https://avivcohendesign.github.io/talkback-prototype/
+> **אתר:** https://avivcohendesign.github.io/talkback-prototype/ · **עץ מסכים:** https://avivcohendesign.github.io/talkback-prototype/?tree (וגם בפיגמה, בעמוד "אפליקציה חיה")
 >
 > - כל שינוי שנשמר ב-`main` עולה לאתר לבד תוך דקה בערך.
 > - שינויי העיצוב הם בקבצי ה-CSS המקוריים (`client/**/*.module.css`, `client/styles/tokens.css`) - אפשר להעביר אותם כמו שהם לריפו של המוצר.

@@ -26,11 +26,12 @@
   }
   // The demo user's personal area (prototype/fake-supabase.ts signs them in).
   // Kept in this browser; cleared on sign-out (prototype/fake-supabase.ts).
-  var saved = {};
-  try {
-    saved = JSON.parse(localStorage.getItem("talkback-prototype-me") || "{}");
-  } catch (e) {}
+  // A screen of the screen tree passes ?as=guest|user|new instead: then the
+  // state lives only in that frame, so frames do not affect each other.
+  var AS = new URLSearchParams(location.search).get("as");
+  var prefs, notePrefs, completedAt;
   function save() {
+    if (AS) return;
     try {
       localStorage.setItem(
         "talkback-prototype-me",
@@ -42,12 +43,23 @@
       );
     } catch (e) {}
   }
+  var loaded = false;
   function load() {
+    if (AS) {
+      if (loaded) return;
+      loaded = true;
+      prefs =
+        AS === "user"
+          ? { committee_ids: [2, 3], topic_ids: ["economy", "housing"] }
+          : { committee_ids: [], topic_ids: [] };
+      notePrefs = { participation_updates: true, topic_reminders: true };
+      completedAt = AS === "new" ? null : "2026-12-01T10:00:00Z";
+      return;
+    }
+    var saved = {};
     try {
       saved = JSON.parse(localStorage.getItem("talkback-prototype-me") || "{}");
-    } catch (e) {
-      saved = {};
-    }
+    } catch (e) {}
     prefs = saved.prefs || { committee_ids: [], topic_ids: [] };
     notePrefs = saved.notePrefs || {
       participation_updates: true,
@@ -55,7 +67,6 @@
     };
     completedAt = saved.completed_at || null;
   }
-  var prefs, notePrefs, completedAt;
   load();
   function sessionRef(id) {
     var s =

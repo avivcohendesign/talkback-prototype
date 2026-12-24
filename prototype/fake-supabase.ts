@@ -32,6 +32,7 @@ function remembered() {
   }
 }
 function remember(on: boolean) {
+  if (as) return;
   try {
     if (on) localStorage.setItem(KEY, "1");
     else {
@@ -43,7 +44,15 @@ function remember(on: boolean) {
   }
 }
 
-let current: Session | null = remembered() ? demoSession : null;
+// A screen of the screen tree says who is looking: ?as=guest|user|new.
+const as = new URLSearchParams(location.search).get("as");
+let current: Session | null = as
+  ? as === "guest"
+    ? null
+    : demoSession
+  : remembered()
+    ? demoSession
+    : null;
 const listeners = new Set<Listener>();
 
 function emit(event: string) {

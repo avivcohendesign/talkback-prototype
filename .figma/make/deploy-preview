@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
 set -euo pipefail
-PROTOTYPE_BASE=/ npm run prototype
+PROTOTYPE_BASE=/ PROTOTYPE_TREE=1 npm run prototype
 test -f dist-prototype/index.html
 figma make deploy-preview --build-dir dist-prototype
