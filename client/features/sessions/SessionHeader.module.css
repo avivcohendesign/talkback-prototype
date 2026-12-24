@@ -3,8 +3,9 @@
 .header {
   --pad: 1.375rem; /* 22px, as the home banner */
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
   padding: 1.5625rem var(--pad) 0;
   background: var(--brand-blue);
   color: var(--brand-cream);
@@ -12,11 +13,38 @@
 .header :where(p, h2, ol) {
   margin: 0;
 }
+/* Reading order in the banner: when and status, then what, then where, then
+   the one action. (Visual order only; the markup order is unchanged.) */
 .header > * {
+  flex: 0 0 100%;
   margin-block-end: var(--space-3);
+  order: 5;
+}
+.header > time {
+  flex: 0 1 auto;
+  order: 1;
+}
+.header > .badges {
+  flex: 0 1 auto;
+  order: 2;
+}
+.header > .committee {
+  order: 3;
+}
+.header > p {
+  order: 4;
+}
+.header > .jump {
+  flex: 0 0 auto;
+  order: 6;
+}
+.header > h2,
+.header > h2 ~ * {
+  flex-basis: calc(100% + 2 * var(--pad));
+  order: 10;
 }
 .committee {
-  margin: 0 0 var(--space-2);
+  margin: var(--space-1) 0 var(--space-3);
   font: 900 clamp(2.25rem, 11cqi, 3.25rem)/0.92 var(--font-display);
   text-wrap: balance;
 }
@@ -36,13 +64,16 @@
   font: 400 1rem/1.4375rem var(--font-reading);
   letter-spacing: 0.05em;
 }
+.header > p:not(h2 ~ p) {
+  opacity: 0.85;
+}
 /* "מה חשוב שידונו?": the home cards' black speech bubble. */
 .jump {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-block-size: 2.5rem;
-  margin-block: var(--space-2) var(--space-6);
+  min-block-size: 2.75rem;
+  margin-block: var(--space-4) var(--space-8);
   padding-inline: var(--space-4);
   background: var(--brand-ink);
   color: var(--brand-cream);
@@ -153,8 +184,17 @@
 .header a[target] {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-block-size: var(--target-size);
   color: var(--brand-ink);
-  font: 400 1rem var(--font-reading);
+  font: 900 0.875rem/1 var(--font-display);
   letter-spacing: 0.05em;
+  text-decoration: none;
+}
+.header a[target]::after {
+  content: "↖";
+  font-size: 1.25rem;
+}
+.header a[target]:hover {
+  text-decoration: underline;
 }

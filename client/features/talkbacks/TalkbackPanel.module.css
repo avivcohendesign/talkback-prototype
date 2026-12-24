@@ -4,8 +4,8 @@
 /* Design: Levit in ink, the size of the home title's second line. */
 .participation h2 {
   margin-block: 0 var(--space-4);
-  font: 900 clamp(2.5rem, 13cqi, 3.5rem)/0.92 var(--font-display);
-  max-inline-size: 7em;
+  font: 900 clamp(2rem, 10cqi, 2.5rem)/0.95 var(--font-display);
+  max-inline-size: none;
   text-wrap: balance;
   color: var(--brand-ink);
   scroll-margin-block: var(--space-4);
@@ -237,4 +237,49 @@
   .counts::after {
     display: none;
   }
+}
+
+/* Design: one primary action per area (the black speech bubble, as on the
+   home cards), and secondary links as outlined pills (as the home tabs). */
+.participation a[href$="/report"] {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.125rem;
+  padding-inline: var(--space-4);
+  border: 2px solid var(--brand-ink);
+  border-radius: 1.125rem;
+  background: transparent;
+  color: var(--brand-ink);
+  font: 900 0.875rem/1 var(--font-display);
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+.participation a[href$="/report"]:hover {
+  background: var(--brand-cream);
+}
+.participation a[href$="/signin"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin-block: var(--space-2) var(--space-6);
+  padding-inline: var(--space-4);
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+  font: 900 1.125rem/1.1 var(--font-display);
+  text-decoration: none;
+}
+.participation a[href$="/signin"]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: var(--space-6);
+  inline-size: 1.75rem;
+  block-size: 0.875rem;
+  background: var(--brand-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.participation a[href$="/signin"]:is(:hover, :focus-visible) {
+  color: var(--brand-yellow);
+  text-decoration: underline;
 }
