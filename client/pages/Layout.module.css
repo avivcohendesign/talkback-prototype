@@ -175,7 +175,7 @@
   inset-block-end: 0;
   z-index: var(--z-dropdown);
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding-block-end: env(safe-area-inset-bottom);
   background: var(--brand-paper);
   border-block-start: var(--rule);

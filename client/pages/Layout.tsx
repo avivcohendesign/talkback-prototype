@@ -109,6 +109,10 @@ function TabBar() {
         <InterfaceIcon name="calendar" />
         השבוע בכנסת
       </NavLink>
+      <NavLink to="/committees">
+        <InterfaceIcon name="house" />
+        ועדות
+      </NavLink>
     </nav>
   );
 }
