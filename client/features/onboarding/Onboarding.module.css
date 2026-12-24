@@ -571,3 +571,115 @@
   border-block-start: 2px solid var(--brand-ink);
   background: var(--brand-white);
 }
+
+/* ---------- Brand posters ----------
+   As the Talkback posters: one flat colour per slide, the title huge, and the
+   identity's shapes (yellow bubble, cream speech bubble, yellow strips on the
+   quote-mark pattern). Buttons take the poster's accent. */
+.story[data-slide] .masthead.masthead {
+  background: none;
+  padding-block: 2.25rem 1rem;
+}
+.story[data-slide] .masthead.masthead::after {
+  display: none;
+}
+.story[data-slide] .masthead h1 {
+  font-size: clamp(3rem, 15vw, 4.5rem);
+  line-height: 0.86;
+}
+.story[data-slide] .reading {
+  position: relative;
+  padding-block-start: var(--space-4);
+}
+.story[data-slide] .progress span {
+  background: color-mix(in oklab, currentColor 25%, transparent);
+}
+.story[data-slide] .progress [data-active="true"] {
+  background: currentColor;
+}
+
+/* 1 · Blue: cream title, the yellow bubble of "בואו נייצר שינוי". */
+.story[data-slide="0"] .masthead,
+.story[data-slide="0"] .reading {
+  color: var(--brand-cream);
+}
+.story[data-slide="0"] .reading::after {
+  content: "";
+  justify-self: start;
+  inline-size: 4.5rem;
+  block-size: 4.75rem;
+  margin-block-start: var(--space-4);
+  background: var(--brand-yellow);
+  clip-path: polygon(0 8%, 100% 0, 92% 74%, 46% 78%, 30% 100%, 26% 80%, 6% 82%);
+}
+.story[data-slide="0"] + .actions button:first-of-type,
+.story[data-slide="2"] + .actions button:first-of-type {
+  background: var(--brand-yellow);
+  color: var(--brand-ink);
+}
+.story[data-slide="0"] + .actions button:first-of-type::after,
+.story[data-slide="2"] + .actions button:first-of-type::after {
+  background: var(--brand-yellow);
+}
+.story[data-slide="0"] + .actions button + button,
+.story[data-slide="2"] + .actions button + button {
+  border-color: var(--brand-cream);
+  color: var(--brand-cream);
+}
+
+/* 2 · Coral: the title in a cream speech bubble, a big quote mark on top. */
+.story[data-slide="1"] .masthead h1 {
+  position: relative;
+  margin-block-start: 2.5rem;
+  padding: 0.18em 0.2em 0.14em;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+}
+.story[data-slide="1"] .masthead h1::before {
+  content: "״";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 0.1em;
+  font-size: 1.1em;
+  line-height: 0.7;
+}
+.story[data-slide="1"] .masthead h1::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: 22%;
+  inline-size: 2.5rem;
+  block-size: 2.25rem;
+  background: var(--brand-cream);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.story[data-slide="1"] .art {
+  margin-block-start: 2.5rem;
+}
+.story[data-slide="1"] .reading {
+  color: var(--brand-ink);
+}
+
+/* 3 · Black: yellow strips on the quote-mark pattern. */
+.story[data-slide="2"] .masthead h1 {
+  display: inline;
+  padding: 0.05em 0.14em;
+  background: var(--brand-yellow);
+  color: var(--brand-ink);
+  line-height: 1.08;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.story[data-slide="2"] .masthead {
+  display: block;
+}
+.story[data-slide="2"] .art {
+  margin-block-start: var(--space-6);
+}
+.story[data-slide="2"] .reading {
+  color: var(--brand-cream);
+}
+.story[data-slide="2"] .reading .text {
+  padding: var(--space-3) var(--space-4);
+  background: var(--brand-ink);
+}

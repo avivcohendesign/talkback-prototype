@@ -125,3 +125,20 @@
     margin-block: var(--space-8);
   }
 }
+
+/* Brand: the three intro slides are full posters, one colour each. */
+.page.page:has([data-slide="0"]) {
+  background: var(--brand-blue);
+}
+.page.page:has([data-slide="1"]) {
+  background: var(--brand-coral);
+}
+.page.page:has([data-slide="2"]) {
+  background:
+    url(/art/quote-red.svg) 78% 70% / 64px 48px no-repeat,
+    url(/art/quotes-pattern.svg) 0 0 / 64px 48px repeat,
+    var(--brand-ink);
+}
+.step.step:has(> [data-slide]) {
+  grid-template-rows: auto 1fr auto;
+}
