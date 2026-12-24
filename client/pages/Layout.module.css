@@ -36,6 +36,10 @@
   align-items: center;
   padding: var(--space-1) var(--gutter);
 }
+/* Design: no menu button; the bottom tab bar does the navigating. */
+.brand .trigger {
+  display: none;
+}
 .brand > *:last-child:not(.logo) {
   margin-inline-start: auto;
 }
