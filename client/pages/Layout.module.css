@@ -160,7 +160,9 @@
 .desktop {
   display: none;
 }
+/* Design: no footer. */
 .footer {
+  display: none !important;
   background: var(--brand-ink);
   color: var(--brand-paper);
   display: flex;
