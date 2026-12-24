@@ -1,7 +1,7 @@
 // Prototype only: the "screen tree". Every app screen at phone size (each in
 // its own frame, running the real app), laid out right to left by flow, with
-// arrows. Shown when the page opens with ?tree, or always in the Figma code
-// layer (window.__TB_TREE, set by the build).
+// arrows. Shown only in the Figma code layer (window.__TB_TREE, set by the
+// Figma build); the demo site is the app alone.
 // Inside a frame, ?next=N, ?skip=1 and ?scroll=id move the app to the step.
 (function () {
   var params = new URLSearchParams(location.search);
@@ -47,7 +47,7 @@
     return;
   }
 
-  if (!(params.has("tree") || window.__TB_TREE)) return;
+  if (!window.__TB_TREE) return;
 
   // ---- the tree itself
   var PHONE_W = 393,
