@@ -25,3 +25,22 @@
 .editor {
   margin-block-start: var(--space-4);
 }
+
+/* ---------- Design: topics as outlined tags, "עריכה" as a pill ---------- */
+.header button {
+  min-block-size: 2.125rem;
+  padding-inline: var(--space-4);
+  border: 2px solid var(--brand-ink);
+  border-radius: 1.125rem;
+  background: transparent;
+  font: 900 0.875rem/1 var(--font-display);
+  letter-spacing: 0.05em;
+}
+.chips li {
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: 400 0.875rem/1.4375rem var(--font-reading);
+  letter-spacing: 0.13em;
+}

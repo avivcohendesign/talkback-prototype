@@ -154,3 +154,35 @@
     padding-inline-start: var(--page-gutter);
   }
 }
+
+/* ---------- Design: a calmer personal area ----------
+   What's open now first, then your topics, then the past; the shortcut
+   grid is gone and section titles are small Levit labels, as on home. */
+.shortcuts {
+  display: none;
+}
+.dashboard > .column:first-child {
+  order: 2;
+}
+.page h2,
+.column h2 {
+  font: 900 1rem/1 var(--font-display);
+  letter-spacing: 0.05em;
+}
+.dashboard {
+  margin-block-start: var(--space-6);
+  gap: var(--space-8);
+}
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font: 400 0.9375rem/1.4 var(--font-reading);
+  letter-spacing: 0.05em;
+}
+.account p {
+  margin: 0;
+  opacity: 0.85;
+}

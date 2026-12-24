@@ -182,3 +182,98 @@
   font: 700 var(--text-base) var(--font-label);
   color: var(--brand-blue);
 }
+
+/* ---------- Design: cards as on the home screen ---------- */
+.summary {
+  margin-block-start: var(--space-4);
+  font: 400 1.1875rem/1.3 var(--font-reading);
+}
+.list {
+  gap: var(--space-4);
+  margin-block-start: var(--space-3);
+}
+.card.card {
+  gap: var(--space-3);
+  padding: var(--space-6) 1.375rem var(--space-5, 1.25rem);
+  border: 0;
+  border-radius: 0;
+  background: var(--brand-cream);
+}
+.card:has(.cardLink:hover) {
+  background: var(--brand-yellow);
+}
+.quiet.quiet {
+  background: transparent;
+  border: 2px dashed var(--brand-ink);
+  color: var(--brand-ink);
+  opacity: 0.7;
+}
+.pill {
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: 400 0.875rem/1.4375rem var(--font-reading);
+  letter-spacing: 0.13em;
+}
+.live {
+  background: var(--brand-yellow);
+  border-color: var(--brand-yellow);
+}
+.entered {
+  background: var(--brand-ink);
+  border-color: var(--brand-ink);
+  color: var(--brand-cream);
+}
+.committee {
+  font: 500 var(--type-headline)/1 var(--font-reading);
+}
+.title {
+  font: 400 1.1875rem/1.25 var(--font-reading);
+}
+.facts {
+  gap: var(--space-1) var(--space-3);
+  font: 400 1rem/1.4 var(--font-reading);
+  letter-spacing: 0.05em;
+}
+.facts strong {
+  font: 900 0.875rem/1.6 var(--font-display);
+}
+/* "צפייה בטיוטת הדו״ח": the black speech bubble. */
+.secondaryLink.secondaryLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-block-size: 2.75rem;
+  margin-block-end: var(--space-3);
+  padding-inline: var(--space-4);
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+  font: 900 1.125rem/1 var(--font-display);
+  text-decoration: none;
+}
+.secondaryLink.secondaryLink::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: var(--space-6);
+  inline-size: 1.75rem;
+  block-size: 0.875rem;
+  background: var(--brand-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.chips {
+  margin-block-start: var(--space-2);
+}
+.chip.chip {
+  min-block-size: 2.125rem;
+  border: 2px solid var(--brand-ink);
+  border-radius: 1.125rem;
+  font: 900 0.875rem/1 var(--font-display);
+  letter-spacing: 0.05em;
+}
+.chip.chip[aria-pressed="true"] {
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+}

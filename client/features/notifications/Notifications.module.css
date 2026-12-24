@@ -250,3 +250,30 @@
 .history {
   scroll-margin-block-start: var(--space-4);
 }
+
+/* ---------- Design: settings and history as quiet rows at the end ---------- */
+.history,
+.settings.settings {
+  padding: var(--space-4) 0;
+  border: 0;
+  border-block-start: 2px solid var(--brand-ink);
+  background: transparent;
+}
+.settings h2 {
+  font: 900 1rem/1 var(--font-display);
+  letter-spacing: 0.05em;
+}
+.setting {
+  font: 400 1.0625rem/1.35 var(--font-reading);
+}
+/* The labels say enough; the long explanations are left out here. */
+.setting small {
+  display: none;
+}
+.history summary {
+  font: 900 1rem/1 var(--font-display);
+  letter-spacing: 0.05em;
+  min-block-size: var(--target-size);
+  display: flex;
+  align-items: center;
+}
