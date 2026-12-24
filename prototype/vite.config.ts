@@ -1,0 +1,86 @@
+// Prototype build: the real app's screens with sample data, as a static site
+// for GitHub Pages. It does not change any of the app's files. Everything it
+// adds (sample data, the /api stand-in, the site's address) happens only in
+// this build:  npm run prototype
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath, URL } from "node:url";
+import react from "@vitejs/plugin-react";
+import { defineConfig, type Plugin } from "vite";
+
+const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
+const base = process.env.PROTOTYPE_BASE ?? "/talkback-prototype/";
+
+function prototype(): Plugin {
+  return {
+    name: "talkback-prototype",
+    enforce: "pre",
+    // The site lives under /talkback-prototype/, not at the domain's root.
+    transform(code, id) {
+      if (!/\/client\/.*\.tsx$/.test(id)) return;
+      let out = code
+        .replace(/src="\/art\//g, 'src={import.meta.env.BASE_URL + "art/')
+        .replace(/(src=\{import\.meta\.env\.BASE_URL \+ "art\/[^"]*")/g, "$1}")
+        .replace(/src=\{`\/art\//g, "src={`${import.meta.env.BASE_URL}art/");
+      if (id.endsWith("/client/App.tsx"))
+        out = out.replace(
+          "<BrowserRouter>",
+          '<BrowserRouter basename={import.meta.env.BASE_URL.replace(/\\/$/, "")}>',
+        );
+      return out === code ? undefined : out;
+    },
+    // Sample data and the /api stand-in, before the app starts.
+    transformIndexHtml(html) {
+      const data = readFileSync(here("./data.json"), "utf8");
+      const mock = readFileSync(here("./mock.js"), "utf8");
+      return html
+        .replace("<title>טוקבק</title>", "<title>טוקבק · אב-טיפוס</title>")
+        .replace(
+          "</head>",
+          `  <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="טוקבק" />
+    <script>window.__TALKBACK_DATA__=${data};</script>
+    <script>${mock}</script>
+  </head>`,
+        );
+    },
+    // GitHub Pages: any address (e.g. /sessions/8) opens the app.
+    closeBundle() {
+      const out = here("../dist-prototype/");
+      copyFileSync(out + "index.html", out + "404.html");
+      // Phone home screen: opens like an app, at this site's address.
+      const manifest = JSON.parse(readFileSync(out + "manifest.json", "utf8"));
+      manifest.name = "טוקבק · אב-טיפוס";
+      manifest.id = base;
+      manifest.start_url = base;
+      manifest.scope = base;
+      for (const icon of manifest.icons ?? [])
+        icon.src = base + String(icon.src).replace(/^\.?\//, "");
+      writeFileSync(out + "manifest.json", JSON.stringify(manifest, null, 2));
+    },
+  };
+}
+
+export default defineConfig({
+  base,
+  root: here("../client"),
+  envDir: here("."),
+  define: {
+    __LOCAL_DEV__: false,
+    // No real sign-in in the prototype.
+    "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(
+      "https://example.supabase.co",
+    ),
+    "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(
+      "sb_publishable_prototype",
+    ),
+  },
+  plugins: [prototype(), react()],
+  build: { outDir: here("../dist-prototype"), emptyOutDir: true },
+  resolve: {
+    alias: {
+      "@": here("../client"),
+      "@shared": here("../shared"),
+    },
+  },
+});

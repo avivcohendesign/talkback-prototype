@@ -1,0 +1,219 @@
+/*
+  DESIGN TOKENS
+  =============
+  This is THE file to edit to change how the app looks.
+
+  Every component reads its colours, spacing and type from the variables
+  below and from nothing else. There are no hard-coded colours anywhere in
+  client/components/ - that is a rule, not a coincidence. So changing a value
+  here changes it everywhere, consistently.
+
+  Semantic roles connect the brand palette to controls and page surfaces.
+*/
+
+:root {
+  /* Tell the browser this app is light-themed, so it does not dark-mode our
+     form controls and scrollbars on its own. */
+  color-scheme: light;
+
+  /* === COLOUR - the eight you change ==================================== */
+
+  --color-bg: var(--brand-paper);
+  --color-surface: var(--brand-white);
+  --color-text: var(--brand-ink);
+  --color-text-muted: color-mix(in oklab, var(--brand-muted), var(--brand-ink) 8%);
+  --color-border: var(--brand-ink);
+  --color-accent: var(--brand-ink);
+  --color-danger: color-mix(in oklab, var(--brand-red), var(--brand-ink) 20%);
+  --color-success: color-mix(in oklab, var(--brand-green), var(--brand-ink) 10%);
+
+  /* === COLOUR - worked out from the eight above ========================= */
+  /*
+    color-mix() blends two colours. "in oklab" tells the browser to blend
+    the way the eye sees it, so a grey stays grey instead of turning muddy.
+    You should not need to touch anything below.
+  */
+
+  --color-surface-hover: color-mix(in oklab, var(--color-surface), var(--color-text) 6%);
+  --color-surface-active: color-mix(in oklab, var(--color-surface), var(--color-text) 12%);
+
+  --color-border-strong: color-mix(in oklab, var(--color-border), var(--color-text) 18%);
+
+  --color-text-disabled: color-mix(in oklab, var(--color-text) 38%, var(--color-bg));
+  --color-text-on-accent: var(--brand-white);
+
+  --color-accent-hover: var(--brand-blue);
+  --color-accent-active: color-mix(in oklab, var(--brand-blue), var(--brand-ink) 25%);
+
+  --color-danger-hover: color-mix(in oklab, var(--color-danger), #000 18%);
+  --color-danger-subtle: color-mix(in oklab, var(--color-danger), var(--color-surface) 92%);
+
+  --color-success-subtle: color-mix(in oklab, var(--color-success), var(--color-surface) 92%);
+
+  --color-header-bg: var(--color-bg);
+  --color-header-text: var(--color-text);
+
+  /* The dim layer behind a dialog. */
+  --color-overlay: color-mix(in srgb, var(--color-text) 45%, transparent);
+
+  /* === SPACE ============================================================ */
+  /* A scale, not arbitrary numbers. Pick the nearest step. */
+  --space-1: 0.25rem; /* 4px  */
+  --space-2: 0.5rem; /*  8px  */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /*    16px */
+  --space-6: 1.5rem; /*  24px */
+  --space-8: 2rem; /*    32px */
+
+  /* === SHAPE ============================================================ */
+  --radius-sm: var(--brand-radius);
+  --radius-md: var(--brand-radius);
+  --radius-lg: var(--brand-radius);
+  --radius-full: 9999px;
+
+  --border-width: 1px;
+
+  /* The ring drawn around whatever the keyboard is focused on. Never remove
+     it - it is how keyboard and screen-reader users know where they are. */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* === TYPE ============================================================= */
+  /*
+    The fallbacks matter more than the first name. If the web font fails to
+    load - a slow network, a blocked CDN - these are what actually draw
+    Hebrew and Arabic. Do not remove them.
+  */
+  --font-body:
+    system-ui, -apple-system, "Segoe UI", "Noto Sans Hebrew", "Noto Sans Arabic", "Arial Hebrew",
+    "Geeza Pro", sans-serif;
+  /* Headings. Rubik is loaded from Google Fonts in client/index.html - if you
+     change it here, change that link too. */
+  --font-titles: "Rubik", var(--font-body);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+
+  /* === ELEVATION ======================================================== */
+  --shadow-md: 0 2px 4px rgb(27 28 31 / 0.06), 0 4px 12px rgb(27 28 31 / 0.08);
+  --shadow-lg: 0 4px 8px rgb(27 28 31 / 0.06), 0 12px 32px rgb(27 28 31 / 0.12);
+
+  /* === LAYERS =========================================================== */
+  /* Named so you never have to guess whether 9999 is enough. */
+  --z-dropdown: 100;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* === MOTION =========================================================== */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* === LAYOUT =========================================================== */
+  --content-width: 60rem;
+  --content-width-narrow: 34rem;
+  --page-gutter: clamp(var(--space-3), 3vw, var(--space-8));
+  --page-wide: 78rem;
+  --target-size: 2.75rem;
+
+  /* Talkback editorial palette, Figma 4:8 and 5:114. */
+  --brand-paper: #f9f6ee;
+  --brand-cream: #f3f0e9;
+  --brand-coral: #ff6155;
+  --topic-social: #4b6cc9;
+  --topic-economy: var(--brand-yellow);
+  --topic-security: var(--brand-green);
+  --topic-justice: var(--brand-coral);
+  --topic-health: #ff796a;
+  --topic-transport: var(--brand-ink);
+  --brand-ink: #000000;
+  --brand-white: #ffffff;
+  --brand-blue: #315cd4;
+  --brand-green: #007c40;
+  --brand-yellow: #fcd37b;
+  --brand-red: #ea1d24;
+  --brand-brown: #b2966f;
+  --brand-pink: #f2a6b9;
+  --brand-muted: #6b6b6b;
+
+  --brand-radius: 0;
+  --brand-card-border: 1px solid var(--brand-ink);
+  --brand-tab-border: 2px solid var(--brand-ink);
+  --brand-tab-gap: 0.875rem; /* 14px */
+  --brand-tab-height: 3rem;
+  --brand-button-height: 3.5rem;
+  --brand-tab-size: 1.5rem;
+  --brand-button-size: 1.1875rem;
+
+  --font-display: "Talkback Levit", "Rubik", Arial, sans-serif;
+  --font-reading: "Talkback Frank", "Frank Ruhl Libre", "Times New Roman", serif;
+  --font-label: "Rubik", Arial, sans-serif;
+  --type-hero: clamp(3.5rem, 17.5cqi, 4.75rem);
+  --type-section: clamp(2rem, 5.8vw, 4rem);
+  --type-headline: clamp(2rem, 1.5rem + 2.5cqi, 2.5rem);
+  --type-reading: clamp(1.1875rem, 1rem + 0.55vw, 1.375rem);
+  --type-label: 0.9375rem;
+  --type-support: clamp(1.0625rem, 1rem + 0.22vw, 1.1875rem);
+  --rail-width: clamp(13.5rem, 18vw, 17rem);
+  --reading-width: 50rem;
+  --section-gap: clamp(1.5rem, 4vw, 3rem);
+  --rule: 2px solid var(--brand-ink);
+  --gutter: clamp(0.5625rem, 2.3vw, 1.75rem);
+}
+
+/* Scope editorial defaults to opted-in routes. Portals retain their own UI font. */
+.editorial {
+  --field-help-size: var(--type-support);
+  --font-body: var(--font-reading);
+  --font-titles: var(--font-reading);
+  --color-surface: var(--brand-paper);
+  --color-bg: var(--brand-cream);
+  font: 400 var(--type-reading)/1.42 var(--font-reading);
+  background: var(--color-bg);
+  color: var(--brand-ink);
+}
+
+@media print {
+  .editorial {
+    background: var(--brand-white);
+  }
+}
+
+@font-face {
+  font-family: "Talkback Levit";
+  src: local("Levit_1950 Black Extended"), local("Levit_1950-BlackExtended");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Talkback Frank";
+  src: local("FrankRe DL v2 AAA Regular"), local("FrankReAAA-Regular");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Talkback Frank";
+  src: local("FrankRe DL v2 AAA Medium"), local("FrankReAAA-Medium");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Talkback Frank";
+  src: local("FrankRe DL v2 AAA Bold"), local("FrankReAAA-Bold");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,11 @@
+.centered {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-8);
+}
+
+.muted {
+  color: var(--brand-ink);
+  border-inline-start: var(--space-2) solid var(--brand-blue);
+  padding-inline-start: var(--space-4);
+}

@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "טוקבק",
+  "short_name": "טוקבק",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "he",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#2b2d42",
+  "background_color": "#f5f5f5"
+}

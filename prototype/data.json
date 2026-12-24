@@ -1,0 +1,494 @@
+{
+  "sessions": [
+    {
+      "id": 1,
+      "committee_id": 1,
+      "committee_name": "הוועדה הזמנית לענייני חוץ וביטחון",
+      "knesset_num": 26,
+      "number": null,
+      "starts_at": "2026-12-23T10:00:00Z",
+      "finished_at": null,
+      "location": "אולם הוועדה",
+      "note": null,
+      "knesset_status_id": 1,
+      "is_cancelled": false,
+      "is_demo": false,
+      "change_state": "none",
+      "changed_fields": [],
+      "changed_at": null,
+      "source_url": "https://main.knesset.gov.il",
+      "report_status": null,
+      "topic_ids": ["security"],
+      "agenda": [
+        {
+          "id": 10,
+          "item_id": 10,
+          "ordinal": 1,
+          "name": "בחירת יושב ראש ועדת החוץ והביטחון הזמנית",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ],
+      "items": [
+        {
+          "id": 10,
+          "item_id": 10,
+          "ordinal": 1,
+          "name": "בחירת יושב ראש ועדת החוץ והביטחון הזמנית",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "committee_id": 2,
+      "committee_name": "הוועדה הזמנית לענייני כספים",
+      "knesset_num": 26,
+      "number": null,
+      "starts_at": "2026-12-23T10:30:00Z",
+      "finished_at": null,
+      "location": "אולם הוועדה",
+      "note": null,
+      "knesset_status_id": 1,
+      "is_cancelled": false,
+      "is_demo": false,
+      "change_state": "none",
+      "changed_fields": [],
+      "changed_at": null,
+      "source_url": "https://main.knesset.gov.il",
+      "report_status": null,
+      "topic_ids": ["economy"],
+      "agenda": [
+        {
+          "id": 20,
+          "item_id": 20,
+          "ordinal": 1,
+          "name": "הצעת בחירת יושב-ראש לוועדת הכספים בהתאם להוראות סעיף 106(א)(1) לתקנון הכנסת",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ],
+      "items": [
+        {
+          "id": 20,
+          "item_id": 20,
+          "ordinal": 1,
+          "name": "הצעת בחירת יושב-ראש לוועדת הכספים בהתאם להוראות סעיף 106(א)(1) לתקנון הכנסת",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "committee_id": 1,
+      "committee_name": "הוועדה הזמנית לענייני חוץ וביטחון",
+      "knesset_num": 26,
+      "number": null,
+      "starts_at": "2026-12-23T11:30:00Z",
+      "finished_at": null,
+      "location": "אולם הוועדה",
+      "note": null,
+      "knesset_status_id": 1,
+      "is_cancelled": false,
+      "is_demo": false,
+      "change_state": "none",
+      "changed_fields": [],
+      "changed_at": null,
+      "source_url": "https://main.knesset.gov.il",
+      "report_status": null,
+      "topic_ids": [],
+      "agenda": [
+        {
+          "id": 30,
+          "item_id": 30,
+          "ordinal": 1,
+          "name": "הודעה על החלטת הממשלה על הארכת תוקפה של ההכרזה על מצב חירום כליאתי",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ],
+      "items": [
+        {
+          "id": 30,
+          "item_id": 30,
+          "ordinal": 1,
+          "name": "הודעה על החלטת הממשלה על הארכת תוקפה של ההכרזה על מצב חירום כליאתי",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "committee_id": 1,
+      "committee_name": "הוועדה הזמנית לענייני חוץ וביטחון",
+      "knesset_num": 26,
+      "number": null,
+      "starts_at": "2026-12-24T07:00:00Z",
+      "finished_at": null,
+      "location": "אולם הוועדה",
+      "note": null,
+      "knesset_status_id": 1,
+      "is_cancelled": true,
+      "is_demo": false,
+      "change_state": "none",
+      "changed_fields": [],
+      "changed_at": null,
+      "source_url": "https://main.knesset.gov.il",
+      "report_status": null,
+      "topic_ids": ["security"],
+      "agenda": [
+        {
+          "id": 40,
+          "item_id": 40,
+          "ordinal": 1,
+          "name": "הקמת הרשות הלאומית לטיפול ושיקום פצועי צה\"ל וכוחות הביטחון",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ],
+      "items": [
+        {
+          "id": 40,
+          "item_id": 40,
+          "ordinal": 1,
+          "name": "הקמת הרשות הלאומית לטיפול ושיקום פצועי צה\"ל וכוחות הביטחון",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "committee_id": 3,
+      "committee_name": "ועדת הכלכלה",
+      "knesset_num": 26,
+      "number": null,
+      "starts_at": "2026-12-25T08:30:00Z",
+      "finished_at": null,
+      "location": "אולם הוועדה",
+      "note": null,
+      "knesset_status_id": 1,
+      "is_cancelled": false,
+      "is_demo": false,
+      "change_state": "none",
+      "changed_fields": [],
+      "changed_at": null,
+      "source_url": "https://main.knesset.gov.il",
+      "report_status": null,
+      "topic_ids": ["economy"],
+      "agenda": [
+        {
+          "id": 50,
+          "item_id": 50,
+          "ordinal": 1,
+          "name": "הצעה לדיון מהיר בנושא: היעדר פיקוח פרלמנטרי על מחירי השירותים הבנקאיים",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ],
+      "items": [
+        {
+          "id": 50,
+          "item_id": 50,
+          "ordinal": 1,
+          "name": "הצעה לדיון מהיר בנושא: היעדר פיקוח פרלמנטרי על מחירי השירותים הבנקאיים",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "committee_id": 4,
+      "committee_name": "ועדת החינוך התרבות והספורט",
+      "knesset_num": 26,
+      "number": null,
+      "starts_at": "2026-12-25T09:40:00Z",
+      "finished_at": null,
+      "location": "אולם הוועדה",
+      "note": null,
+      "knesset_status_id": 1,
+      "is_cancelled": false,
+      "is_demo": false,
+      "change_state": "none",
+      "changed_fields": [],
+      "changed_at": null,
+      "source_url": "https://main.knesset.gov.il",
+      "report_status": null,
+      "topic_ids": ["education"],
+      "agenda": [
+        {
+          "id": 60,
+          "item_id": 60,
+          "ordinal": 1,
+          "name": "המחסור במורים במערכת החינוך",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ],
+      "items": [
+        {
+          "id": 60,
+          "item_id": 60,
+          "ordinal": 1,
+          "name": "המחסור במורים במערכת החינוך",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "committee_id": 5,
+      "committee_name": "הוועדה המיוחדת לענייני הצעירים",
+      "knesset_num": 26,
+      "number": null,
+      "starts_at": "2026-12-25T11:00:00Z",
+      "finished_at": null,
+      "location": "אולם הוועדה",
+      "note": null,
+      "knesset_status_id": 1,
+      "is_cancelled": false,
+      "is_demo": false,
+      "change_state": "none",
+      "changed_fields": [],
+      "changed_at": null,
+      "source_url": "https://main.knesset.gov.il",
+      "report_status": null,
+      "topic_ids": ["welfare"],
+      "agenda": [
+        {
+          "id": 70,
+          "item_id": 70,
+          "ordinal": 1,
+          "name": "טראומה, אלימות וגזענות כלפי צעירים ערבים",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ],
+      "items": [
+        {
+          "id": 70,
+          "item_id": 70,
+          "ordinal": 1,
+          "name": "טראומה, אלימות וגזענות כלפי צעירים ערבים",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "committee_id": 6,
+      "committee_name": "ועדת המדע והטכנולוגיה",
+      "knesset_num": 26,
+      "number": null,
+      "starts_at": "2026-12-28T08:30:00Z",
+      "finished_at": null,
+      "location": "אולם הוועדה",
+      "note": null,
+      "knesset_status_id": 1,
+      "is_cancelled": false,
+      "is_demo": false,
+      "change_state": "none",
+      "changed_fields": [],
+      "changed_at": null,
+      "source_url": "https://main.knesset.gov.il",
+      "report_status": null,
+      "topic_ids": ["welfare"],
+      "agenda": [
+        {
+          "id": 80,
+          "item_id": 80,
+          "ordinal": 1,
+          "name": "הצלת חיים ומניעת אלימות כלפי נשים באמצעות חדשנות וטכנולוגיה",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ],
+      "items": [
+        {
+          "id": 80,
+          "item_id": 80,
+          "ordinal": 1,
+          "name": "הצלת חיים ומניעת אלימות כלפי נשים באמצעות חדשנות וטכנולוגיה",
+          "item_type_id": 1,
+          "item_status_id": null,
+          "removed_at": null
+        }
+      ]
+    }
+  ],
+  "committees": [
+    {
+      "id": 1,
+      "knesset_num": 26,
+      "name": "הוועדה הזמנית לענייני חוץ וביטחון",
+      "type_id": 1,
+      "type_desc": "ועדה זמנית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": null,
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 2,
+      "knesset_num": 26,
+      "name": "הוועדה הזמנית לענייני כספים",
+      "type_id": 1,
+      "type_desc": "ועדה זמנית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": null,
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 3,
+      "knesset_num": 26,
+      "name": "ועדת הכלכלה",
+      "type_id": 1,
+      "type_desc": "ועדה קבועה",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": null,
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4,
+      "knesset_num": 26,
+      "name": "ועדת החינוך התרבות והספורט",
+      "type_id": 1,
+      "type_desc": "ועדה קבועה",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": null,
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 5,
+      "knesset_num": 26,
+      "name": "הוועדה המיוחדת לענייני הצעירים",
+      "type_id": 1,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": null,
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 6,
+      "knesset_num": 26,
+      "name": "ועדת המדע והטכנולוגיה",
+      "type_id": 1,
+      "type_desc": "ועדה קבועה",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": null,
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 7,
+      "knesset_num": 26,
+      "name": "הוועדה לענייני ביקורת המדינה",
+      "type_id": 1,
+      "type_desc": "ועדה קבועה",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": null,
+      "finish_date": null,
+      "is_demo": false
+    }
+  ],
+  "topics": [
+    {
+      "id": "economy",
+      "name_he": "כלכלה ותקציב",
+      "sort_order": 0
+    },
+    {
+      "id": "health",
+      "name_he": "בריאות",
+      "sort_order": 1
+    },
+    {
+      "id": "education",
+      "name_he": "חינוך",
+      "sort_order": 2
+    },
+    {
+      "id": "security",
+      "name_he": "ביטחון",
+      "sort_order": 3
+    },
+    {
+      "id": "justice",
+      "name_he": "משפט וחוקה",
+      "sort_order": 4
+    },
+    {
+      "id": "welfare",
+      "name_he": "רווחה ועבודה",
+      "sort_order": 5
+    },
+    {
+      "id": "housing",
+      "name_he": "דיור ובינוי",
+      "sort_order": 6
+    },
+    {
+      "id": "environment",
+      "name_he": "סביבה ואנרגיה",
+      "sort_order": 7
+    }
+  ],
+  "talkbacks": [
+    {
+      "body": "שהיו״ר יפרסם מראש מה עולה לדיון, ולא יום לפני.",
+      "support": 412,
+      "oppose": 12,
+      "unsure": 8
+    },
+    {
+      "body": "לשתף את הציבור לפני ההחלטות, לא אחריהן.",
+      "support": 300,
+      "oppose": 20,
+      "unsure": 15
+    },
+    {
+      "body": "שהדיון יתקיים גם בערבית.",
+      "support": 180,
+      "oppose": 9,
+      "unsure": 22
+    },
+    {
+      "body": "לבדוק מה עובד בעולם לפני שמשקיעים.",
+      "support": 50,
+      "oppose": 3,
+      "unsure": 10
+    }
+  ]
+}

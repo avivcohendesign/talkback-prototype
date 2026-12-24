@@ -1,0 +1,191 @@
+.stack h1,
+.draft h1,
+.invitation {
+  font: 900 clamp(2rem, 5vw, 3.5rem)/1.08 var(--font-display);
+  color: var(--brand-blue);
+}
+.stack article {
+  border-block-start: var(--space-3) solid var(--brand-blue);
+  padding-block-start: var(--space-4);
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* A draft must never look like the final document. */
+.draft {
+  border: 2px dashed var(--color-text-muted);
+  background-color: var(--brand-paper);
+}
+
+.invitation {
+  font-size: clamp(1.5rem, 5vw, var(--text-2xl));
+}
+
+.badge {
+  inline-size: fit-content;
+  margin-block-end: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  font-size: var(--type-support);
+  font-weight: 700;
+}
+.draftBadge {
+  background-color: var(--brand-yellow);
+}
+.sentBadge {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+/* Digits of one width, so the text beside them doesn't shake. */
+.countdown {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.partnership {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-success);
+  background-color: var(--color-success-subtle);
+  font-weight: 700;
+}
+.partnership p {
+  margin: 0;
+  flex: 1 1 16rem;
+}
+
+.banner {
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: var(--space-1) solid var(--brand-blue);
+  background-color: var(--color-surface);
+}
+
+.committee,
+.title {
+  margin-block-start: var(--space-2);
+  font-size: var(--type-reading);
+  font-weight: 700;
+}
+
+.facts {
+  border-block: var(--rule);
+  padding-block: var(--space-3);
+  font: 700 var(--text-base) var(--font-label);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  margin-block: var(--space-3);
+  padding-inline: 0;
+  list-style: none;
+}
+.facts li {
+  margin: 0;
+}
+
+.disclaimer,
+.support {
+  font-size: var(--type-support);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.points {
+  margin-block-start: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.point {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.rank {
+  font: 900 var(--text-3xl) / 1 var(--font-display);
+  color: var(--brand-blue);
+  text-align: center;
+}
+
+/* Each line follows its own language, as in TalkbackPanel.module.css. */
+.text {
+  unicode-bidi: plaintext;
+  text-align: start;
+  white-space: pre-line;
+  font-size: var(--type-reading);
+}
+
+.support {
+  margin-block-start: var(--space-1);
+}
+
+.mine {
+  inline-size: fit-content;
+  margin-block-start: var(--space-2);
+  padding-inline: var(--space-2);
+  border-inline-start: var(--space-1) solid var(--color-success);
+  background-color: var(--color-success-subtle);
+  color: var(--color-success);
+  font-size: var(--type-support);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media print {
+  .point {
+    break-inside: avoid;
+  }
+}
+
+@media screen {
+  .facts a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target-size);
+  }
+  .point {
+    border-block-start: var(--brand-card-border);
+  }
+  .support {
+    font: 500 var(--text-base)/1.5 var(--font-label);
+  }
+}
+@media screen and (min-width: 78rem) {
+  main:has(> .stack article) {
+    max-inline-size: var(--page-wide);
+  }
+  .stack article {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--page-gutter);
+  }
+  .stack h1 {
+    font-size: clamp(2.5rem, 3.5vw, 3.5rem);
+  }
+
+  .stack .point:first-child {
+    border: 0;
+    padding-block-start: 0;
+  }
+  .stack .points {
+    margin: 0;
+    border-inline-start: var(--rule);
+    padding-inline-start: var(--page-gutter);
+  }
+}

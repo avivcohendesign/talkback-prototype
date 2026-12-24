@@ -1,0 +1,99 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  font: 500 var(--text-base) var(--font-label);
+}
+.account p {
+  margin: 0;
+}
+
+.invitation {
+  max-inline-size: var(--reading-width);
+  border-block-start: var(--space-2) solid var(--brand-coral);
+  font-size: var(--text-xl);
+}
+
+.page > header {
+  padding: var(--page-gutter);
+  background: var(--brand-blue);
+  color: var(--brand-paper);
+  border-block-end: var(--space-3) solid var(--brand-coral);
+}
+.page > header h1 {
+  margin: 0 0 var(--space-4);
+  font: 900 var(--type-section)/1.05 var(--font-display);
+}
+.account button {
+  background: var(--brand-paper);
+}
+.page h2 {
+  font: 900 clamp(1.6rem, 4vw, 2.25rem)/1.15 var(--font-display);
+}
+.page :where([role="alert"]) {
+  background: var(--brand-paper);
+  color: var(--color-danger);
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--border-width);
+  background: var(--brand-ink);
+  border: var(--brand-card-border);
+}
+.shortcuts a {
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-2);
+  font: 700 var(--text-base)/1.35 var(--font-label);
+  color: var(--brand-ink);
+  background: var(--brand-paper);
+  text-decoration: none;
+}
+.shortcuts a:is(:focus-visible, :hover) {
+  position: relative;
+  background: var(--brand-yellow);
+  text-decoration: underline;
+}
+.dashboard,
+.column {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+.column,
+.column > div {
+  scroll-margin-block-start: var(--space-4);
+}
+.column h2 {
+  margin-block: 0;
+}
+@media screen and (min-width: 42rem) {
+  .shortcuts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media screen and (min-width: 78rem) {
+  .page:has(.dashboard) {
+    max-inline-size: var(--page-wide);
+  }
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: var(--page-gutter);
+  }
+  .column + .column {
+    border-inline-start: var(--brand-card-border);
+    padding-inline-start: var(--page-gutter);
+  }
+}

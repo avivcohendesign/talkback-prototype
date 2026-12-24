@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+  lang and dir set the language and text direction for the whole app.
+  Talkback is Hebrew and right-to-left.
+  (client/lib/config.ts keeps a matching copy for the components that need it.)
+-->
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>טוקבק</title>
+
+    <!-- Icons. The files are in client/public/ - replace them with your own. -->
+    <link rel="icon" href="/icons/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- The heading font (--font-titles in client/styles/tokens.css). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+    />
+  </head>
+  <body>
+    <!-- React draws the whole app inside this one empty div. -->
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

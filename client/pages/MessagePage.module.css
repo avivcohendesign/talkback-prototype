@@ -1,0 +1,17 @@
+.message.message {
+  max-inline-size: var(--reading-width);
+  padding: var(--section-gap);
+  margin-block: var(--section-gap);
+  border-block-start: var(--space-3) solid var(--brand-coral);
+  background: var(--brand-paper);
+}
+.message h1 {
+  font: 900 var(--type-section)/1 var(--font-display);
+  color: var(--brand-blue);
+}
+.message a {
+  background: var(--brand-ink);
+  color: var(--brand-paper);
+  font: 700 var(--text-base) var(--font-label);
+  padding: var(--space-3);
+}

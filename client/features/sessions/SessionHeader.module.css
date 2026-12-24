@@ -1,0 +1,103 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--page-gutter);
+  background: var(--brand-paper);
+  border-block-start: var(--space-3) solid var(--brand-blue);
+}
+.header :where(p, h2, ol) {
+  margin: 0;
+}
+.committee {
+  font: 700 var(--type-section)/1.04 var(--font-reading);
+}
+.committee a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+  text-decoration: none;
+}
+.committee a:hover {
+  text-decoration: underline;
+}
+.header time,
+.badges {
+  font: 700 var(--text-base)/1.35 var(--font-label);
+}
+.jump {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+  padding-inline: var(--space-4);
+  background: var(--brand-blue);
+  color: var(--brand-paper);
+  font: 900 var(--text-lg) var(--font-display);
+  text-decoration: none;
+}
+.jump:hover {
+  background: var(--brand-ink);
+}
+.header h2 {
+  inline-size: 100%;
+  border-block-start: var(--rule);
+  padding-block-start: var(--space-4);
+  font-family: var(--font-display);
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.badges span {
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--type-label);
+  border: var(--brand-card-border);
+}
+.badgeCancelled {
+  background: var(--brand-coral);
+}
+.badgeUpdated {
+  background: var(--brand-yellow);
+}
+.badgeDemo {
+  background: var(--brand-cream);
+}
+.agenda li {
+  white-space: pre-line;
+}
+.agenda li::marker {
+  color: var(--brand-blue);
+  font: 900 var(--text-lg) var(--font-display);
+}
+/* Knesset notes keep their line breaks. */
+.note {
+  white-space: pre-line;
+}
+
+.agenda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-inline-start: var(--space-6);
+}
+
+.removed > span:first-child {
+  text-decoration: line-through;
+}
+
+.removedLabel {
+  font-size: var(--type-label);
+  color: var(--color-text-muted);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.header a[target] {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+}

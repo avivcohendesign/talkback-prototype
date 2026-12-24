@@ -1,0 +1,141 @@
+/*
+  Every value here comes from client/styles/tokens.css.
+  No hard-coded colours, sizes or radii - that is the rule for this folder.
+  Note `padding-inline` and `margin-inline-end` rather than left/right, so
+  the button mirrors correctly in Hebrew and Arabic.
+*/
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-label);
+  min-block-size: var(--target-size);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+/* Keyboard users must always be able to see where they are. */
+.button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.button:disabled,
+.button[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* --- Sizes --- */
+.sm {
+  padding-block: var(--space-1);
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+}
+.md {
+  min-block-size: var(--target-size);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  font-size: var(--text-base);
+}
+.lg {
+  padding-block: var(--space-3);
+  padding-inline: var(--space-6);
+  font-size: var(--text-lg);
+}
+
+/* --- Variants --- */
+.editorial:hover:not([data-disabled]) {
+  background-color: var(--brand-blue);
+}
+.editorial {
+  font-family: var(--font-display);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  min-block-size: var(--brand-button-height);
+  border-radius: var(--brand-radius);
+  background-color: var(--brand-ink);
+  color: var(--brand-white);
+  font-size: var(--brand-button-size);
+  font-weight: 700;
+  line-height: normal;
+}
+
+.primary {
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+.primary:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+.primary:active:not(:disabled) {
+  background-color: var(--color-accent-active);
+}
+
+.secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+.secondary:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+}
+.secondary:active:not(:disabled) {
+  background-color: var(--color-surface-active);
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--color-text);
+}
+.ghost:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+}
+
+.danger {
+  background-color: var(--color-danger);
+  color: var(--color-text-on-accent);
+}
+.danger:hover:not(:disabled) {
+  background-color: var(--color-danger-hover);
+}
+.danger:active:not(:disabled) {
+  background-color: var(--color-danger-hover);
+}
+
+/* --- Loading spinner --- */
+.spinner {
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: var(--radius-full);
+  animation: spin var(--duration-base) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Some people get motion sick. Respect their OS setting. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}

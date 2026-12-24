@@ -1,0 +1,252 @@
+.bell {
+  position: relative;
+  inline-size: var(--target-size);
+  block-size: var(--target-size);
+  color: inherit;
+}
+.bell svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-end: 0.125rem;
+  min-inline-size: 1.25rem;
+  padding-inline: var(--space-1);
+  border-radius: var(--radius-full);
+  background-color: var(--color-danger);
+  color: var(--brand-white);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+/* === The panel ============================================================ */
+
+.popup.popup {
+  inset: 0;
+  inset-inline-end: auto;
+  margin: 0;
+  inline-size: min(100%, 26rem);
+  block-size: fit-content;
+  max-block-size: 100dvh;
+  overflow: auto;
+  border: var(--rule);
+  border-block-start: var(--space-2) solid var(--brand-blue);
+  padding: var(--space-4);
+  background: var(--brand-paper);
+  overscroll-behavior: contain;
+}
+.popup h2 {
+  font: 900 var(--text-2xl)/1.2 var(--font-display);
+  padding-inline-end: var(--target-size);
+}
+.close {
+  position: absolute;
+  inset-inline-end: var(--space-3);
+  inset-block-start: var(--space-3);
+  display: grid;
+  place-items: center;
+  inline-size: var(--target-size);
+  block-size: var(--target-size);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--brand-coral);
+}
+.panel {
+  display: grid;
+  gap: var(--space-3);
+  inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.centered {
+  display: grid;
+  justify-items: center;
+  padding: var(--space-6);
+}
+
+.message {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+}
+.message p {
+  margin: 0;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list li {
+  margin: 0;
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.item {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-inline-start: var(--space-1) solid transparent;
+  color: inherit;
+  font: 400 var(--type-reading)/1.4 var(--font-reading);
+  text-decoration: none;
+}
+.item:hover {
+  background-color: var(--color-surface-hover);
+}
+.item time {
+  color: var(--color-text-muted);
+}
+.unread {
+  border-inline-start-color: var(--brand-blue);
+  background: var(--brand-cream);
+}
+
+/* The accent is only visual, so this says it to a screen reader. */
+.unreadLabel {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.settingsLink {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-block-size: var(--target-size);
+}
+
+/* === Settings ============================================================= */
+
+.settings {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.setting {
+  align-items: start;
+  min-block-size: var(--target-size);
+}
+.setting small {
+  display: block;
+  margin-block-start: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--type-support);
+  line-height: 1.5;
+}
+
+.hint {
+  margin: 0;
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--space-1) solid var(--brand-yellow);
+  font-size: var(--type-support);
+  line-height: 1.5;
+}
+
+/* === Push ================================================================= */
+
+.banner,
+.device {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--type-support);
+  line-height: 1.5;
+}
+.banner p,
+.device p {
+  margin: 0;
+}
+.banner {
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+}
+.device {
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+/* Twice, to win over the dialog's own place in the middle of the screen. */
+.sheet.sheet {
+  inset-block-start: auto;
+  margin-block-end: 0;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  padding-block-end: max(var(--space-6), env(safe-area-inset-bottom));
+  border-block-start: var(--space-2) solid var(--brand-coral);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.sheetContent {
+  display: grid;
+  gap: var(--space-4);
+}
+.sheetContent p {
+  margin: 0;
+}
+
+.steps svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-inline-start: var(--space-6);
+}
+
+.sheetButtons {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.all,
+.settingsLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+  font: 700 var(--type-label) var(--font-label);
+}
+.all {
+  margin-inline-start: var(--space-2);
+  color: var(--brand-blue);
+}
+.history,
+.settings.settings {
+  padding: var(--page-gutter);
+  border: 0;
+  border-block-start: var(--rule);
+  background: var(--brand-paper);
+}
+.settings h2 {
+  margin: 0;
+}
+.history summary {
+  font: 900 var(--text-xl)/1.35 var(--font-display);
+}
+.item time {
+  font: 500 var(--text-base)/1.4 var(--font-label);
+}
+.section,
+.history {
+  scroll-margin-block-start: var(--space-4);
+}

@@ -1,0 +1,146 @@
+import { TopicIcon } from "../topics/TopicIcon";
+import { israelToday, ISRAEL_TIME_ZONE } from "@shared/knesset";
+import type { SessionListItem } from "@shared/schemas/sessions";
+import type { Topic } from "@shared/schemas/topics";
+import { Link } from "react-router";
+import { Card } from "../../components";
+import { formatSessionDate } from "../../lib/dates";
+import styles from "./SessionCard.module.css";
+
+const calendar = new Intl.DateTimeFormat("he-IL", {
+  timeZone: ISRAEL_TIME_ZONE,
+  weekday: "short",
+  day: "2-digit",
+  month: "2-digit",
+  year: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+type SessionCardProps = {
+  session: SessionListItem;
+  asOf: number;
+  topics?: Topic[];
+};
+
+const dayLabel = new Intl.DateTimeFormat("he-IL", {
+  timeZone: ISRAEL_TIME_ZONE,
+  weekday: "long",
+  day: "numeric",
+  month: "numeric",
+});
+
+export function SessionList({
+  sessions,
+  asOf,
+  topics,
+}: Omit<SessionCardProps, "session"> & { sessions: SessionListItem[] }) {
+  const days = new Map<string, SessionListItem[]>();
+  for (const session of sessions) {
+    const date = israelToday(new Date(session.starts_at));
+    const group = days.get(date);
+    if (group) group.push(session);
+    else days.set(date, [session]);
+  }
+  return (
+    <div className={styles.days}>
+      {[...days].map(([date, rows]) => (
+        <section key={date}>
+          <time className={styles.date} dir="auto" dateTime={date}>
+            {dayLabel.format(new Date(rows[0].starts_at))}
+          </time>
+          <ul className={styles.list}>
+            {rows.map((session) => (
+              <li key={session.id}>
+                <SessionCard session={session} asOf={asOf} topics={topics} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
+  const updated =
+    session.change_state === "updated" && asOf < Date.parse(session.starts_at);
+  const date = formatSessionDate(session.starts_at);
+  const parts = calendar.formatToParts(new Date(session.starts_at));
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value;
+  const [first, ...remaining] = session.agenda ?? [];
+  const labels = topics.filter((topic) =>
+    session.topic_ids?.includes(topic.id),
+  );
+
+  return (
+    <Card variant="editorial" padding="none" className={styles.card}>
+      {labels.length > 0 && (
+        <ul className={styles.labels} aria-label="נושאים">
+          {labels.map((topic) => (
+            <li key={topic.id}>
+              <TopicIcon id={topic.id} compact />
+              <span>{topic.name_he}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className={styles.content}>
+        <time
+          className={styles.calendar}
+          dateTime={session.starts_at}
+          aria-label={date}
+        >
+          <span className={styles.dayBlock}>
+            <bdi dir="ltr">
+              {part("day")}|{part("month")}|{part("year")}
+            </bdi>
+            <strong>{part("weekday")?.replace(/^יום /, "")}</strong>
+          </span>
+          <bdi dir="ltr">
+            {part("hour")}:{part("minute")}
+          </bdi>
+        </time>
+        <h2 className={styles.title}>{first?.name ?? "סדר היום טרם פורסם."}</h2>
+        <div className={styles.meta}>
+          <span>{session.committee_name}</span>
+
+          {session.is_cancelled ? (
+            <strong className={styles.cancelled}>בוטלה</strong>
+          ) : updated ? (
+            <strong className={styles.updated}>עודכנה</strong>
+          ) : null}
+          {session.report_status === "locked" && (
+            <strong className={styles.reportLocked}>הדו״ח כבר נחתם</strong>
+          )}
+          {session.is_demo && <span>נתוני הדגמה</span>}
+        </div>
+        {remaining.length > 0 && (
+          <ul className={styles.agenda}>
+            {remaining.map((item) => (
+              <li key={item.id}>{item.name}</li>
+            ))}
+          </ul>
+        )}
+        {session.report_status === "locked" && (
+          <Link
+            className={styles.report}
+            to={`/sessions/${session.id}/report`}
+            aria-label={`לצפייה בדו״ח של ${session.committee_name}, ${date}`}
+          >
+            לצפייה בדו״ח
+          </Link>
+        )}
+        <Link
+          className={styles.link}
+          to={`/sessions/${session.id}`}
+          aria-label={`לפרטי הישיבה של ${session.committee_name}, ${date}`}
+        >
+          <span>לפרטי הישיבה</span>
+          <img src="/art/arrow.svg" alt="" />
+        </Link>
+      </div>
+    </Card>
+  );
+}

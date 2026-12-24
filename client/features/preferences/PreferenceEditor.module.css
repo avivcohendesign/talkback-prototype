@@ -1,0 +1,45 @@
+.editor {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.summary {
+  color: var(--color-text-muted);
+}
+
+.tiles,
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-3);
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.tiles {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.tiles label {
+  min-block-size: 3.75rem;
+}
+
+.tiles legend,
+.options legend {
+  padding-block-end: var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.error {
+  color: var(--color-danger);
+}

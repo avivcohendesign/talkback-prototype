@@ -1,0 +1,184 @@
+.summary {
+  margin-block-start: var(--space-3);
+  font-size: var(--type-reading);
+}
+
+.failure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.failure p {
+  margin: 0;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.list > li {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  border: 0;
+  border-block-start: var(--rule);
+  padding: var(--space-4);
+  gap: var(--space-2);
+}
+.card p {
+  margin: 0;
+}
+.card:has(.cardLink:hover) {
+  background-color: var(--color-surface-hover);
+}
+
+/* Nothing was published, so the card stays in the background. */
+.quiet {
+  border-style: dashed;
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+}
+
+.pill {
+  justify-self: start;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid currentColor;
+  font-size: var(--type-support);
+  font-weight: 700;
+}
+.live {
+  background-color: var(--brand-yellow);
+}
+.entered {
+  background-color: var(--color-success-subtle);
+  color: var(--color-success);
+}
+
+.committee {
+  font: 700 clamp(1.75rem, 4vw, 2.5rem)/1.05 var(--font-reading);
+}
+
+/* The link covers the whole card. */
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+.cardLink::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.cardLink:hover {
+  text-decoration: underline;
+}
+
+.title {
+  font-size: var(--type-reading);
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font: 500 var(--text-base)/1.5 var(--font-label);
+}
+
+/* Digits of one width, so the text beside them doesn't shake. */
+.countdown {
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  font-size: var(--type-support);
+}
+
+/* Above the card's own link. */
+.secondaryLink {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-block-size: var(--target-size);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+}
+.chip {
+  min-block-size: var(--target-size);
+  padding-inline: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  font: 700 var(--text-base) var(--font-label);
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] {
+  background-color: var(--color-accent);
+  color: var(--color-text-on-accent);
+}
+
+.more {
+  margin-block-start: var(--space-4);
+}
+
+.skeleton {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-surface-active);
+}
+.skeleton span {
+  block-size: var(--space-4);
+  background-color: var(--color-surface-active);
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+.skeleton span:first-child {
+  inline-size: 30%;
+}
+.skeleton span:last-child {
+  inline-size: 60%;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton span {
+    animation: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    align-items: start;
+  }
+}
+.card:has(.cardLink:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--brand-blue);
+  outline-offset: var(--focus-ring-offset);
+}
+.secondaryLink {
+  font: 700 var(--text-base) var(--font-label);
+  color: var(--brand-blue);
+}

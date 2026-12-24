@@ -1,0 +1,18 @@
+.icon,
+.compact {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  flex: none;
+  inline-size: 3.0625rem;
+  aspect-ratio: 1;
+}
+.compact {
+  inline-size: 1.875rem;
+}
+.helmet {
+  position: absolute;
+  inset-inline-start: 13.33%;
+  inset-block-start: 20%;
+  max-inline-size: 70%;
+}

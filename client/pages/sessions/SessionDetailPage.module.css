@@ -1,0 +1,19 @@
+.page,
+.context {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-4);
+}
+.page {
+  max-inline-size: var(--reading-width);
+  gap: var(--section-gap);
+}
+@media screen and (min-width: 78rem) {
+  .page {
+    max-inline-size: var(--page-wide);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: var(--page-gutter);
+  }
+}

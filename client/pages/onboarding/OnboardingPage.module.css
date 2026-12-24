@@ -1,0 +1,104 @@
+.page.page {
+  --edge: max(var(--space-4), env(safe-area-inset-bottom));
+  --inset: clamp(var(--space-4), 4vw, var(--space-8));
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  max-inline-size: none;
+  padding: 0;
+  background: var(--brand-paper);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  background: var(--brand-paper);
+  border-block-end: var(--rule);
+  padding: var(--space-1) max(var(--page-gutter), (100% - var(--page-wide)) / 2);
+}
+
+.logo {
+  composes: logo from "../Layout.module.css";
+}
+
+.top .back {
+  order: -1;
+  margin-inline-end: var(--space-1);
+  padding-inline: var(--space-2);
+  border-inline-end: var(--brand-card-border);
+}
+.counter {
+  margin-inline-start: auto;
+  font: 500 var(--type-label)/1.4 var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Use the same spread and breakpoint as sign-in. */
+.step,
+.failed,
+.centered {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  inline-size: min(calc(100% - 2 * var(--page-gutter)), 32rem);
+  margin: auto;
+  background: var(--brand-paper);
+}
+.page:not(:has([data-step="topics"])) {
+  gap: var(--page-gutter);
+  padding-block-end: var(--edge);
+}
+.step:not([data-step="topics"]),
+.failed {
+  border: var(--brand-card-border);
+  border-block-end: var(--space-2) solid var(--brand-coral);
+}
+.step:focus-visible {
+  outline: none;
+}
+.centered,
+.failed {
+  padding: var(--inset);
+  justify-items: center;
+  gap: var(--space-4);
+}
+.failed {
+  border-block-start: var(--space-3) solid var(--brand-blue);
+  color: var(--color-danger);
+  text-align: center;
+}
+.buttons {
+  color: var(--brand-ink);
+  display: grid;
+  gap: var(--space-2);
+  inline-size: 100%;
+}
+
+.step[data-step="topics"] {
+  inline-size: 100%;
+  margin: 0;
+  background: transparent;
+  grid-template-rows: 1fr auto;
+  flex: 1;
+}
+
+/* Reserve a real row for actions. Only the catalog scrolls, including its
+   heading, so even a multi-line save error cannot cover a focused choice. */
+@media (min-height: 30rem) {
+  .page:has([data-step="topics"]) {
+    block-size: 100dvh;
+  }
+  .step[data-step="topics"] {
+    min-block-size: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+}
+@media (min-width: 52rem) {
+  .step:not([data-step="topics"]) {
+    inline-size: min(calc(100% - 2 * var(--page-gutter)), 64rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+    min-block-size: 25rem;
+  }
+}

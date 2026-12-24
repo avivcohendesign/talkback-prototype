@@ -1,0 +1,105 @@
+.root {
+  inline-size: 100%;
+}
+
+.list {
+  /* Keep the moving indicator inside the list during a large resize. */
+  overflow: clip;
+  position: relative;
+  display: flex;
+  gap: var(--space-1);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+.tab {
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border: none;
+  background: none;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.tab:hover:not([data-disabled]) {
+  color: var(--color-text);
+}
+
+.tab:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+  border-radius: var(--radius-sm);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.tab[data-disabled] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Base UI measures from the physical left edge, including in RTL. */
+.indicator {
+  position: absolute;
+  inset-block-end: calc(var(--border-width) * -1);
+  left: 0;
+  block-size: 2px;
+  inline-size: var(--active-tab-width);
+  background-color: var(--color-accent);
+  translate: var(--active-tab-left) 0;
+  transition:
+    translate var(--duration-base) var(--ease-out),
+    inline-size var(--duration-base) var(--ease-out);
+}
+
+/* Scope the chip treatment to this list so nested tabs keep their own style. */
+
+.editorial > .list {
+  overflow: visible;
+  flex-wrap: wrap;
+  gap: 0;
+  border: var(--brand-tab-border);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  border-radius: var(--radius-full);
+}
+.editorial > .list > .indicator {
+  display: none;
+}
+.editorial > .list > .tab {
+  min-block-size: var(--target-size);
+  border-radius: var(--radius-full);
+  color: var(--brand-ink);
+  font: 900 var(--type-label)/1.1 var(--font-display);
+  outline-offset: var(--focus-ring-offset);
+  overflow-wrap: anywhere;
+}
+.editorial > .list > .tab[aria-selected="true"] {
+  background: var(--brand-ink);
+  color: var(--tab-active, var(--brand-paper));
+}
+.editorial > .list > .tab:hover:not([data-disabled]) {
+  text-decoration: underline;
+}
+.editorial > .list > .tab[data-disabled] {
+  opacity: 0.55;
+}
+.panel {
+  padding-block-start: var(--space-4);
+}
+
+.panel:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition-duration: 1ms;
+  }
+}

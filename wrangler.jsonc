@@ -1,0 +1,67 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+
+  // Your app's name. It becomes part of the URL: <name>.<your-subdomain>.workers.dev
+  // Change this to your team's app name. It must match the Worker name in the
+  // Cloudflare dashboard exactly, or the automatic deploy fails.
+  "name": "open-knesset",
+
+  // Which version of the Cloudflare runtime to use. Leave this alone unless you
+  // know why you're changing it.
+  "compatibility_date": "2026-09-21",
+
+  // Lets Node-style imports work. @supabase/supabase-js needs this.
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The server entry point. This file runs on Cloudflare, NOT in the browser.
+  "main": "./server/index.ts",
+  "vars": {
+    "GEMINI_MODEL": "gemini-3.1-flash-lite",
+    "SHOW_DEMO_DATA": "false",
+    // Only the Workers Builds production branch overrides this in the deploy artifact.
+    "KNESSET_SYNC_WRITE": "false",
+    // Explanations are generated after each Knesset sync (knesset-sync.yml).
+    "EXPLANATION_WRITE": "true",
+    // Posting suggestions and voting on them, together. Turning it on is a
+    // separate, approved release step.
+    "TALKBACK_WRITE": "true",
+    // "true" emails every report to REPORT_RECIPIENT as soon as it's locked.
+    "REPORT_AUTO_SEND": "false",
+    // TEMPORARY, for team testing: the fewest people for a report. Remove this
+    // line before the public launch to go back to 5 (shared/participation.ts).
+    "REPORT_MIN_PARTICIPANTS": "2",
+    // This site's address: for links in scheduled emails, and as the contact
+    // address for the push services.
+    "APP_URL": "https://open-knesset.open-knesset.workers.dev",
+    // "true" sends no push messages, and marks the waiting ones as skipped.
+    // Set it to "true" to stop sending. See docs/04-deploy.md.
+    "PUSH_DRY_RUN": "false",
+  },
+
+  "assets": {
+    // Note: there is deliberately no "directory" here. The Vite plugin fills it
+    // in when it builds. This also means plain `npx wrangler deploy` will refuse
+    // to run - that is on purpose, because it would bundle the server a second,
+    // different way. Cloudflare deploys with `npm run deploy` instead.
+
+    // Any URL that isn't a real file and isn't /api/* serves index.html, so that
+    // React Router can handle it. This is what makes deep links work.
+    "not_found_handling": "single-page-application",
+
+    // Anything matching these patterns goes to the Worker FIRST, instead of being
+    // treated as a missing static file.
+    // The report page needs the Worker for its link preview (server/index.ts).
+    "run_worker_first": ["/api/*", "/sessions/*/report"],
+
+    // Lets the Worker read the built files itself, as c.env.ASSETS.
+    "binding": "ASSETS",
+  },
+
+  // Scheduled jobs, in UTC. The free plan allows 5 triggers. Each line must be a
+  // key of CRON_JOBS in server/scheduled.ts, which says what it does.
+  "triggers": {
+    "crons": ["*/5 * * * *", "3-59/10 * * * *", "0,30 * * * *"],
+  },
+
+  "observability": { "enabled": true },
+}

@@ -1,0 +1,49 @@
+.explanation h2 {
+  margin-block: 0;
+  font: 900 clamp(1.75rem, 5vw, 2.75rem)/1.15 var(--font-display);
+  background: var(--brand-yellow);
+  padding: var(--space-4);
+  border: var(--brand-card-border);
+  border-block-end: 0;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.heading {
+  margin: 0;
+  margin-block-start: var(--space-2);
+  font-size: var(--text-xl);
+  color: var(--brand-blue);
+  font-weight: 700;
+}
+
+.heading:first-child {
+  margin-block-start: 0;
+}
+
+.paragraph {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.list {
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-8);
+}
+
+.missing {
+  margin: 0;
+  color: var(--color-text-muted);
+}
