@@ -65,6 +65,7 @@ export function Layout() {
           <Outlet />
         </Suspense>
       </div>
+      <TabBar />
       <footer className={styles.footer} data-print="hide">
         <p>טוקבק: להשמיע את קול הציבור בוועדות הכנסת.</p>
         <p>הסדנא לידע ציבורי</p>
@@ -92,6 +93,22 @@ function Navigation() {
       <div className={styles.account}>
         <AuthAction />
       </div>
+    </nav>
+  );
+}
+
+/** The bottom tab bar on phones. Hidden where the side rail shows. */
+function TabBar() {
+  return (
+    <nav className={styles.tabBar} aria-label="ניווט תחתון" data-print="hide">
+      <NavLink to="/mine">
+        <InterfaceIcon name="person" />
+        אזור אישי
+      </NavLink>
+      <NavLink to="/" end>
+        <InterfaceIcon name="calendar" />
+        השבוע בכנסת
+      </NavLink>
     </nav>
   );
 }

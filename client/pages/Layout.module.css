@@ -160,6 +160,45 @@
 .desktop {
   display: none;
 }
+/* Bottom tab bar (phones). */
+.shell {
+  --tab-bar-height: 4.25rem;
+  padding-block-end: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
+}
+.tabBar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--z-dropdown);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-block-end: env(safe-area-inset-bottom);
+  background: var(--brand-paper);
+  border-block-start: var(--rule);
+}
+.tabBar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-block-size: var(--tab-bar-height);
+  font: 900 0.875rem/1 var(--font-display);
+  letter-spacing: 0.05em;
+  color: var(--brand-ink);
+  text-decoration: none;
+}
+.tabBar a + a {
+  border-inline-start: var(--rule);
+}
+.tabBar [aria-current] {
+  background: var(--brand-blue);
+  color: var(--brand-cream);
+}
+.tabBar a:focus-visible {
+  outline-offset: calc(-1 * var(--space-1));
+  outline-color: currentColor;
+}
 /* Design: no footer. */
 .footer {
   display: none !important;
@@ -176,7 +215,11 @@
   margin: 0;
 }
 @media screen and (min-width: 62rem) {
+  .tabBar {
+    display: none;
+  }
   .shell {
+    padding-block-end: 0;
     grid-template-columns: var(--rail-width) minmax(0, 1fr);
     grid-template-rows: 1fr auto;
   }
@@ -205,6 +248,9 @@
   }
 }
 @media print {
+  .tabBar {
+    display: none;
+  }
   .shell {
     display: block;
   }
