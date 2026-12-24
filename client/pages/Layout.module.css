@@ -16,6 +16,7 @@
   inset-block-start: var(--space-3);
 }
 .content {
+  position: relative;
   min-inline-size: 0;
 }
 .content:focus {

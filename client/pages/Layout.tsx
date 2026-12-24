@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { InterfaceIcon } from "../components/InterfaceIcon";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { Dialog, Spinner } from "../components";
+import { PosterBubbles } from "./PosterBubbles";
 import { NotificationBell } from "../features/notifications/NotificationBell";
 import { InstalledPushOffer } from "../features/onboarding/InstalledPushOffer";
 import { OnboardingRedirect } from "../features/onboarding/OnboardingRedirect";
@@ -55,6 +56,7 @@ export function Layout() {
         </div>
       </header>
       <div id="content" tabIndex={-1} className={styles.content}>
+        <PosterBubbles key={key} />
         <Suspense
           fallback={
             <main>
