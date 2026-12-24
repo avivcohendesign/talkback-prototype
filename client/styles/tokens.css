@@ -179,6 +179,9 @@
   --ds-section: var(--space-8); /* between sections */
   --ds-button-h: 3rem; /* primary actions */
   --ds-button-h-sm: 2.5rem; /* secondary actions and choices */
+  --ds-tail-x: 1.5rem; /* the banner's speech tail: same size and place on every screen */
+  --ds-tail-w: 39px;
+  --ds-tail-h: 74px;
   --ds-line: 1px solid color-mix(in oklab, var(--brand-ink) 18%, transparent);
 }
 

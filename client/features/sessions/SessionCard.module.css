@@ -370,3 +370,19 @@
   color: var(--brand-blue);
   text-decoration: none;
 }
+
+/* Design: "בנושאים שלך" sits in the card's top left corner, opposite the time. */
+.card.card.card {
+  position: relative;
+}
+.match.match {
+  position: absolute;
+  inset-block-start: var(--ds-card-pad);
+  inset-inline-end: var(--ds-card-pad);
+  margin: 0;
+}
+.match.match::after {
+  inset-inline-start: auto;
+  inset-inline-end: 0.7rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}

@@ -242,3 +242,11 @@
   font-size: 0.9375rem;
   letter-spacing: 0;
 }
+
+/* Design: the banner tail, one size and place on every screen. */
+.header.header h2::before {
+  inset-inline-start: var(--ds-tail-x);
+  inset-block-start: calc(2.8rem - var(--ds-tail-h));
+  inline-size: var(--ds-tail-w);
+  block-size: var(--ds-tail-h);
+}

@@ -179,3 +179,16 @@
   min-block-size: var(--ds-button-h);
   border-radius: 0;
 }
+
+/* Design: the banner tail, one size and place on every screen. */
+.title.title::after {
+  inset-inline-start: var(--ds-tail-x);
+  inset-block-end: -2.8rem;
+  inline-size: var(--ds-tail-w);
+  block-size: var(--ds-tail-h);
+}
+
+.title.title {
+  padding: 1.25rem var(--page-gutter) 1.75rem;
+  font: var(--ds-banner-title);
+}

@@ -277,3 +277,11 @@
   min-block-size: 100%;
   background: var(--brand-white);
 }
+
+/* Design: the banner tail, one size and place on every screen. */
+.masthead.masthead.masthead::after {
+  inset-inline-start: var(--ds-tail-x);
+  inset-block-end: -2.8rem;
+  inline-size: var(--ds-tail-w);
+  block-size: var(--ds-tail-h);
+}

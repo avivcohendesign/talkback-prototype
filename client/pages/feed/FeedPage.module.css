@@ -266,3 +266,11 @@
 .views.views {
   margin-block-start: 2rem;
 }
+
+/* Design: the banner tail, one size and place on every screen. */
+.banner.banner.banner::after {
+  inset-inline-start: var(--ds-tail-x);
+  inset-block-end: -2.8rem;
+  inline-size: var(--ds-tail-w);
+  block-size: var(--ds-tail-h);
+}

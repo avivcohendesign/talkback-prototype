@@ -700,3 +700,16 @@
   font: var(--ds-label);
   font-size: 0.9375rem;
 }
+
+/* Design: the banner tail, one size and place on every screen. */
+.catalog.catalog .masthead::after,
+.step.step .masthead::after {
+  inset-inline-start: var(--ds-tail-x);
+  inset-block-end: -2.8rem;
+  inline-size: var(--ds-tail-w);
+  block-size: var(--ds-tail-h);
+}
+
+.catalog.catalog .masthead h1 {
+  font: var(--ds-banner-title);
+}
