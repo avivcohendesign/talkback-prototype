@@ -153,7 +153,7 @@
   --brand-button-size: 1.1875rem;
 
   --font-display: "Talkback Levit", "Rubik", Arial, sans-serif;
-  --font-reading: "Talkback Frank", "Frank Ruhl Libre", "Times New Roman", serif;
+  --font-reading: "Google Sans", "Noto Sans Hebrew", Arial, sans-serif; /* Design: was Frank Ruhl (FrankRe). */
   --font-label: "Rubik", Arial, sans-serif;
   --type-hero: clamp(3.5rem, 17.5cqi, 4.75rem);
   --type-section: clamp(2rem, 5.8vw, 4rem);

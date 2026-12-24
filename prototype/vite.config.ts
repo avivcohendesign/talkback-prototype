@@ -61,6 +61,23 @@ function prototype(): Plugin {
         font-style: normal;
         font-display: swap;
       }
+      /* Design: Google Sans for reading text (OFL, from Fontsource). */
+      @font-face {
+        font-family: "Google Sans";
+        src: url("${base}fonts/google-sans-hebrew-wght-normal.woff2") format("woff2");
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+      }
+      @font-face {
+        font-family: "Google Sans";
+        src: url("${base}fonts/google-sans-latin-wght-normal.woff2") format("woff2");
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
     </style>
     <script>window.__TALKBACK_DATA__=${data};</script>
     <script>window.__TB=${JSON.stringify(base)};window.__TB_TREE=${process.env.PROTOTYPE_TREE === "1"};</script>
@@ -84,6 +101,8 @@ function prototype(): Plugin {
         here("./fonts/levit-1950-black-extended.woff2"),
         out + "fonts/levit-1950-black-extended.woff2",
       );
+      for (const f of ["google-sans-hebrew-wght-normal.woff2", "google-sans-latin-wght-normal.woff2"])
+        copyFileSync(here(`./fonts/${f}`), out + `fonts/${f}`);
       for (const icon of ["favicon", "icon-180", "icon-192", "icon-512"])
         copyFileSync(here(`./icons/${icon}.png`), out + `icons/${icon}.png`);
       manifest.id = base;
