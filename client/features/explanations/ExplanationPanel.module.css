@@ -1,10 +1,15 @@
+/* Design: a Levit section label, as "סדר היום" and the home day labels,
+   and the text in a cream panel. */
 .explanation h2 {
-  margin-block: 0;
-  font: 900 clamp(1.75rem, 5vw, 2.75rem)/1.15 var(--font-display);
-  background: var(--brand-yellow);
-  padding: var(--space-4);
-  border: var(--brand-card-border);
-  border-block-end: 0;
+  margin: 0 0 var(--space-3);
+  font: 900 1rem/1 var(--font-display);
+  letter-spacing: 0.05em;
+}
+.explanation > div {
+  background: var(--brand-cream);
+  border: 0;
+  padding: var(--space-6) 1.375rem;
+  font: 400 1.1875rem/1.3 var(--font-reading);
 }
 .body {
   display: flex;

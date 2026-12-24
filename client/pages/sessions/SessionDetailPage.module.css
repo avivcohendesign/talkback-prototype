@@ -1,13 +1,30 @@
+/* Session page, redesigned to sit with the home screen: a blue banner with a
+   speech tail on top, cream panels and Levit section labels below. */
 .page,
 .context {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: var(--space-4);
 }
 .page {
+  container: session / inline-size;
   max-inline-size: var(--reading-width);
-  gap: var(--section-gap);
+  min-block-size: 100%;
+  padding: 0 0 var(--section-gap);
+  gap: var(--space-10, 2.5rem);
+  background: var(--brand-white);
+}
+.context {
+  gap: var(--space-8);
+}
+/* The rule between the header and the explanation; the panels separate. */
+.context > hr,
+.context > [role="separator"] {
+  display: none;
+}
+.context > :not(:first-child),
+.page > :not(.context) {
+  margin-inline: var(--gutter);
 }
 @media screen and (min-width: 78rem) {
   .page {
@@ -15,5 +32,8 @@
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: start;
     gap: var(--page-gutter);
+  }
+  .page > :not(.context) {
+    margin-block-start: var(--section-gap);
   }
 }

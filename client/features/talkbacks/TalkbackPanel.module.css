@@ -1,20 +1,14 @@
 .participation {
   container-type: inline-size;
 }
+/* Design: Levit in ink, the size of the home title's second line. */
 .participation h2 {
   margin-block: 0 var(--space-4);
-  font: 900 clamp(2.75rem, 19cqi, 5.0625rem)/0.92 var(--font-display);
-  max-inline-size: 5.25em;
+  font: 900 clamp(2.5rem, 13cqi, 3.5rem)/0.92 var(--font-display);
+  max-inline-size: 7em;
   text-wrap: balance;
-  color: var(--brand-blue);
+  color: var(--brand-ink);
   scroll-margin-block: var(--space-4);
-}
-@container (min-width: 28rem) {
-  .participation h2 {
-    max-inline-size: none;
-    font-size: clamp(3rem, 10cqi, 4rem);
-    line-height: 1.04;
-  }
 }
 .composer.composer {
   border: var(--rule);
@@ -61,7 +55,7 @@
   inset-inline-end: calc(var(--space-6) - var(--space-1));
   inline-size: 3.5rem;
   block-size: 3.5rem;
-  background: var(--brand-cream);
+  background: var(--brand-white); /* the page behind */
   clip-path: polygon(0 0, 100% 0, 0 100%);
   z-index: 1;
   pointer-events: none;
