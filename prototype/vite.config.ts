@@ -43,12 +43,12 @@ function prototype(): Plugin {
       const data = readFileSync(here("./data.json"), "utf8");
       const mock = readFileSync(here("./mock.js"), "utf8");
       return html
-        .replace("<title>טוקבק</title>", "<title>טוקבק · אב-טיפוס</title>")
+        .replace("<title>טוקבק</title>", "<title>טוקבק עיצוב</title>")
         .replace(
           "</head>",
           `  <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="טוקבק" />
+    <meta name="apple-mobile-web-app-title" content="טוקבק עיצוב" />
     <script>window.__TALKBACK_DATA__=${data};</script>
     <script>${mock}</script>
   </head>`,
@@ -60,7 +60,12 @@ function prototype(): Plugin {
       copyFileSync(out + "index.html", out + "404.html");
       // Phone home screen: opens like an app, at this site's address.
       const manifest = JSON.parse(readFileSync(out + "manifest.json", "utf8"));
-      manifest.name = "טוקבק · אב-טיפוס";
+      manifest.name = "טוקבק עיצוב";
+      manifest.short_name = "טוקבק עיצוב";
+      manifest.theme_color = "#ff6155";
+      // The prototype's own icon, so it is not mixed up with the real app.
+      for (const icon of ["favicon", "icon-180", "icon-192", "icon-512"])
+        copyFileSync(here(`./icons/${icon}.png`), out + `icons/${icon}.png`);
       manifest.id = base;
       manifest.start_url = base;
       manifest.scope = base;

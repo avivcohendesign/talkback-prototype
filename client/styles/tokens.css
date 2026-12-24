@@ -172,7 +172,7 @@
 .editorial {
   --field-help-size: var(--type-support);
   --font-body: var(--font-reading);
-  --font-titles: var(--font-reading);
+  --font-titles: var(--font-display); /* Design: big titles in Levit. */
   --color-surface: var(--brand-paper);
   --color-bg: var(--brand-cream);
   font: 400 var(--type-reading)/1.42 var(--font-reading);
