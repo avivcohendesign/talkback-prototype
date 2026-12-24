@@ -234,3 +234,32 @@
 .page.page > header + * {
   margin-block-start: 3.25rem; /* clear the tail */
 }
+
+/* Design: the personal area is green. Its banner is the same height as on
+   every screen and holds only the title; the account line and the summary
+   sit below it on the page. */
+.page.page > header {
+  padding-block: 0 var(--space-2);
+  background: linear-gradient(var(--brand-green) 0 var(--ds-banner-h), transparent 0);
+  color: var(--brand-ink);
+}
+.page.page > header h1 {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  block-size: var(--ds-banner-h);
+  margin: 0 0 calc(3rem + var(--space-2));
+  color: var(--brand-cream);
+}
+.page.page > header::after {
+  inset-block-end: auto;
+  inset-block-start: calc(var(--ds-banner-h) - var(--ds-tail-h) + 2.8rem);
+  background: var(--brand-green);
+}
+.account.account button {
+  border-color: var(--brand-ink);
+  color: var(--brand-ink);
+}
+.page.page > header + * {
+  margin-block-start: var(--space-6);
+}

@@ -285,3 +285,13 @@
   inline-size: var(--ds-tail-w);
   block-size: var(--ds-tail-h);
 }
+
+/* Design: every banner is the same height; the title sits in the middle. */
+.masthead.masthead.masthead {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: var(--ds-banner-h);
+  padding-block: var(--space-4);
+}
