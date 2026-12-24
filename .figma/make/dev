@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# The design prototype (sample data, demo sign-in), served at the root.
+export PROTOTYPE_BASE=/
+exec npx vite -c prototype/vite.config.ts --port "$PORT" --host "${FIGMA_DEV_SERVER_HOST:-0.0.0.0}" --strictPort
