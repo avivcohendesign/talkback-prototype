@@ -82,7 +82,7 @@ export default function FeedPage() {
     <main className={styles.feed}>
       <header className={styles.banner}>
         <h1>
-          <span>השבוע</span> <span>בכנסת</span>
+          השבוע <span>בכנסת</span>
         </h1>
         <div className={styles.summary}>
           {from && to ? (
