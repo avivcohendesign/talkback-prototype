@@ -243,3 +243,12 @@
     block-size: 47px;
   }
 }
+
+/* Design: no "all / mine" switch on the home screen. The list always shows
+   every session; matching sessions will be marked on the card instead. */
+.views > [role="tablist"] {
+  display: none;
+}
+.views.views {
+  margin-block-start: 1.75rem; /* room under the banner's tail */
+}
