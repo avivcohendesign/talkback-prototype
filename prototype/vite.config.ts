@@ -2,7 +2,7 @@
 // for GitHub Pages. It does not change any of the app's files. Everything it
 // adds (sample data, the /api stand-in, the site's address) happens only in
 // this build:  npm run prototype
-import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, URL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
@@ -49,6 +49,18 @@ function prototype(): Plugin {
           `  <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="טוקבק עיצוב" />
+    <style>
+      /* Prototype: ship Levit with the site, so phones without the font
+         installed show it too. Overrides the local()-only face in tokens.css. */
+      @font-face {
+        font-family: "Talkback Levit";
+        src: local("Levit_1950 Black Extended"), local("Levit_1950-BlackExtended"),
+          url("${base}fonts/levit-1950-black-extended.woff2") format("woff2");
+        font-weight: 900;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
     <script>window.__TALKBACK_DATA__=${data};</script>
     <script>${mock}</script>
   </head>`,
@@ -64,6 +76,11 @@ function prototype(): Plugin {
       manifest.short_name = "טוקבק עיצוב";
       manifest.theme_color = "#ff6155";
       // The prototype's own icon, so it is not mixed up with the real app.
+      mkdirSync(out + "fonts", { recursive: true });
+      copyFileSync(
+        here("./fonts/levit-1950-black-extended.woff2"),
+        out + "fonts/levit-1950-black-extended.woff2",
+      );
       for (const icon of ["favicon", "icon-180", "icon-192", "icon-512"])
         copyFileSync(here(`./icons/${icon}.png`), out + `icons/${icon}.png`);
       manifest.id = base;
