@@ -1,5 +1,8 @@
 .page {
+  min-block-size: 100%;
+  background: var(--brand-white); /* as the home screen */
   display: grid;
+  align-content: start;
   gap: var(--space-6);
   grid-template-columns: minmax(0, 1fr);
 }
@@ -16,24 +19,78 @@
   margin: 0;
 }
 
-.invitation {
+/* Design: guests get a cream panel with one black speech-bubble button. */
+.invitation.invitation {
   max-inline-size: var(--reading-width);
-  border-block-start: var(--space-2) solid var(--brand-coral);
-  font-size: var(--text-xl);
+  margin-block-start: var(--space-4);
+  padding: 3rem 1.375rem var(--space-8);
+  border: 0;
+  border-radius: 0;
+  background: var(--brand-cream);
+  font: 400 1.375rem/1.25 var(--font-reading);
+}
+.invitation a {
+  position: relative;
+  align-self: flex-start;
+  min-block-size: 3rem;
+  margin-block-start: var(--space-4);
+  padding-inline: var(--space-6);
+  border: 0;
+  border-radius: 0;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+  font: 900 1.375rem/1 var(--font-display);
+  text-decoration: none;
+}
+.invitation a::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: var(--space-6);
+  inline-size: 1.75rem;
+  block-size: 0.875rem;
+  background: var(--brand-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.invitation a:is(:hover, :focus-visible) {
+  color: var(--brand-yellow);
 }
 
+/* Design: the header is the home screen's blue banner, with its tail. */
 .page > header {
-  padding: var(--page-gutter);
+  position: relative;
+  padding: 1.5625rem 1.375rem 1.75rem;
   background: var(--brand-blue);
-  color: var(--brand-paper);
-  border-block-end: var(--space-3) solid var(--brand-coral);
+  color: var(--brand-cream);
+}
+.page > header::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: clamp(1.3rem, 7.5vw, 4rem);
+  inset-block-end: -2.8rem;
+  inline-size: 39px;
+  block-size: 74px;
+  background: var(--brand-blue);
+  mask: url(/art/tail.svg) center/contain no-repeat;
+  transform: scale(-1) rotate(-34.31deg);
+  pointer-events: none;
 }
 .page > header h1 {
-  margin: 0 0 var(--space-4);
-  font: 900 var(--type-section)/1.05 var(--font-display);
+  margin: 0 0 var(--space-3);
+  font: 900 clamp(2.75rem, 14vw, 4rem)/0.88 var(--font-display);
+}
+.page > header + * {
+  margin-block-start: var(--space-4);
 }
 .account button {
-  background: var(--brand-paper);
+  min-block-size: 2.125rem;
+  padding-inline: var(--space-4);
+  border: 2px solid var(--brand-cream);
+  border-radius: 1.125rem;
+  background: transparent;
+  color: var(--brand-cream);
+  font: 900 0.875rem/1 var(--font-display);
+  letter-spacing: 0.05em;
 }
 .page h2 {
   font: 900 clamp(1.6rem, 4vw, 2.25rem)/1.15 var(--font-display);
