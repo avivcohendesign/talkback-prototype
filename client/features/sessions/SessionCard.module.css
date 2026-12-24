@@ -84,7 +84,9 @@
   align-items: center;
   gap: var(--space-2);
 }
+/* Figma: the card shows no date or time; the day heads the list. */
 .calendar {
+  display: none;
   font: 900 0.875rem/1.5rem var(--font-display);
   letter-spacing: 0.05em;
   font-variant-numeric: tabular-nums;

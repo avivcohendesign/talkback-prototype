@@ -42,7 +42,9 @@
 .banner h1 span {
   display: block;
 }
+/* Figma: the banner has only the title, no date range or count. */
 .summary {
+  display: none;
   position: relative;
   z-index: 1;
   font: 500 var(--type-label)/1.4 var(--font-label);
@@ -100,7 +102,9 @@
   background: var(--brand-paper);
   border-inline-start: var(--space-2) solid var(--brand-ink);
 }
+/* Figma: no filter button on the home screen. */
 .filtersPanel {
+  display: none;
   min-inline-size: 0;
 }
 .filtersPanel[open] {
