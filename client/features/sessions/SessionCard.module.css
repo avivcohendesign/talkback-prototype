@@ -99,7 +99,7 @@
 .title {
   white-space: pre-line;
   text-wrap: balance;
-  font: 500 3.125rem/0.98 var(--font-reading); /* 50px */
+  font: 500 var(--type-headline)/1 var(--font-reading);
 }
 .meta {
   font: 400 1rem/1.4375rem var(--font-reading); /* 16px / 23px */
