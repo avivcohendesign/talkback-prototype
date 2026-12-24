@@ -401,3 +401,173 @@
   display: grid;
   gap: var(--space-1);
 }
+
+/* ---------- Design refresh (home-screen language) ---------- */
+/* Banner: big Levit on a flat colour, with the home screen's speech tail. */
+.story .masthead,
+.step .masthead,
+.catalog .masthead {
+  --tail: var(--brand-blue);
+  align-content: end;
+  min-block-size: 0;
+  padding: 1.5625rem 1.375rem 1.75rem;
+  border: 0;
+}
+.story .masthead h1,
+.catalog .masthead h1 {
+  font: 900 clamp(2.75rem, 13vw, 4rem)/0.9 var(--font-display);
+  word-spacing: normal;
+  text-wrap: balance;
+}
+.story .masthead::after,
+.step .masthead::after,
+.catalog .masthead::after {
+  display: block;
+  content: "";
+  position: absolute;
+  inset-inline-start: clamp(1.3rem, 7.5vw, 4rem);
+  inset-inline-end: auto;
+  inset-block-end: -2.8rem;
+  inline-size: 39px;
+  block-size: 74px;
+  background: var(--tail);
+  mask: url(/art/tail.svg) center/contain no-repeat;
+  clip-path: none;
+  transform: scale(-1) rotate(-34.31deg);
+  z-index: 1;
+}
+.story[data-slide="1"] .masthead {
+  --tail: var(--brand-coral);
+}
+.story[data-slide="2"] .masthead {
+  --tail: var(--brand-ink);
+}
+.story[data-slide="1"] .masthead::after,
+.story[data-slide="2"] .masthead::after {
+  display: block;
+  block-size: 74px;
+  inset-block-end: -2.8rem;
+  transform: scale(-1) rotate(-34.31deg);
+}
+.story[data-slide="0"] .art {
+  background: transparent;
+  padding: 0;
+}
+
+/* Text: Frank, and a quiet progress line in Levit. */
+.story .reading {
+  align-content: start;
+  padding: 3.5rem 1.375rem var(--space-6);
+  gap: var(--space-4);
+}
+.story .text,
+.step .text {
+  font: 400 1.375rem/1.3 var(--font-reading);
+}
+.progress {
+  gap: var(--space-1);
+  max-inline-size: 10rem;
+}
+.position {
+  order: 9;
+  margin-inline-start: var(--space-2);
+  font: 900 0.875rem/1 var(--font-display);
+  letter-spacing: 0.05em;
+}
+.progress span {
+  block-size: 4px;
+  border: 0;
+  background: var(--brand-cream);
+}
+
+/* Actions at the bottom: the black speech bubble, and "דילוג" as a pill. */
+.actions.actions {
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) 1.375rem max(var(--space-6), env(safe-area-inset-bottom));
+  background: transparent;
+}
+.actions.actions button:first-of-type {
+  position: relative;
+  flex: 0 0 auto;
+  min-block-size: 3rem;
+  padding-inline: var(--space-6);
+  border: 0;
+  border-radius: 0;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+  font: 900 1.375rem/1 var(--font-display);
+}
+.actions.actions button:first-of-type::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: var(--space-6);
+  inline-size: 1.75rem;
+  block-size: 0.875rem;
+  background: var(--brand-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.actions.actions button:first-of-type:is(:hover, :focus-visible) {
+  color: var(--brand-yellow);
+}
+.actions.actions button + button {
+  flex: 0 0 auto;
+  min-block-size: 2.125rem;
+  padding-inline: var(--space-4);
+  border: 2px solid var(--brand-ink);
+  border-radius: 1.125rem;
+  background: transparent;
+  color: var(--brand-ink);
+  font: 900 0.875rem/1 var(--font-display);
+  letter-spacing: 0.05em;
+}
+
+/* Topics: the blue banner, then the topics as cream cards (as the home
+   screen's session cards); a chosen topic turns black. */
+.catalog .masthead {
+  padding-inline: max(1.375rem, (100% - var(--page-wide)) / 2);
+}
+.catalog .masthead .text {
+  font: 400 1.0625rem/1.35 var(--font-reading);
+  color: var(--brand-cream);
+}
+.catalog .options {
+  padding-block-start: 3.5rem;
+}
+.tiles.tiles {
+  gap: var(--space-2);
+}
+.tiles.tiles label {
+  min-block-size: 4.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: 0;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+}
+.tiles.tiles label > span:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font: 900 0.9375rem/1.15 var(--font-display);
+  letter-spacing: 0.02em;
+}
+.tiles.tiles label:has([data-checked]) {
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+}
+.tiles.tiles [role="checkbox"] {
+  border-radius: 50%;
+  border-color: currentColor;
+}
+.tiles.tiles label:hover:not(:has([data-checked], [data-disabled])) {
+  background: var(--brand-yellow);
+}
+.catalog + .actions.actions {
+  padding: var(--space-4) max(1.375rem, (100% - var(--page-wide)) / 2)
+    max(var(--space-6), env(safe-area-inset-bottom));
+  border-block-start: 2px solid var(--brand-ink);
+  background: var(--brand-white);
+}

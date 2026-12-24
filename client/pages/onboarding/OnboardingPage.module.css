@@ -6,7 +6,7 @@
   min-block-size: 100dvh;
   max-inline-size: none;
   padding: 0;
-  background: var(--brand-paper);
+  background: var(--brand-white); /* Design: as the home screen */
 }
 
 .top {
@@ -100,5 +100,28 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: 1fr auto;
     min-block-size: 25rem;
+  }
+}
+
+/* Design: each step fills the screen (banner, text, actions at the bottom)
+   instead of floating in a bordered box. */
+.page:not(:has([data-step="topics"])) {
+  gap: 0;
+  padding-block-end: 0;
+}
+.step.step:not([data-step="topics"]) {
+  inline-size: 100%;
+  max-inline-size: 34rem;
+  margin: 0 auto;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  grid-template-rows: auto 1fr auto;
+}
+@media (min-width: 52rem) {
+  .step.step:not([data-step="topics"]) {
+    max-inline-size: 64rem;
+    grid-template-rows: 1fr auto;
+    margin-block: var(--space-8);
   }
 }
