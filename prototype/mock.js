@@ -205,7 +205,21 @@
       var answer = me(p, init);
       if (answer) return Promise.resolve(answer);
     }
-    if (p === "/api/sessions") return Promise.resolve(json(D.sessions));
+    if (p === "/api/sessions") {
+      var ids = [];
+      try {
+        ids = new URL(url, location.href).searchParams.getAll("committee_id").map(Number);
+      } catch (e) {}
+      return Promise.resolve(
+        json(
+          ids.length
+            ? D.sessions.filter(function (x) {
+                return ids.indexOf(x.committee_id) >= 0;
+              })
+            : D.sessions,
+        ),
+      );
+    }
     if ((m = p.match(/^\/api\/sessions\/(-?\d+)\/talkbacks$/)))
       return Promise.resolve(
         json({ posting_enabled: true, talkbacks: talkbacks(+m[1]) }),
