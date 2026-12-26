@@ -174,7 +174,7 @@
   position: fixed;
   inset-inline: 0;
   inset-block-end: 0;
-  z-index: var(--z-dropdown);
+  z-index: 19; /* below the screen-transition posters (20-21) so they cover the bar */
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   padding-block-end: env(safe-area-inset-bottom);
