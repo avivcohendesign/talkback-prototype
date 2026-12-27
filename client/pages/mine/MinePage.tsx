@@ -71,6 +71,14 @@ function MyArea({ email }: { email: string }) {
           </div>
         </dl>
         <div className={styles.detailActions}>
+          <Button
+            variant="ghost"
+            size="sm"
+            nativeButton={false}
+            render={<Link to="/mine/talkbacks" />}
+          >
+            הטוקבקים שלי
+          </Button>
           <Button variant="ghost" size="sm" type="button">
             שינוי סיסמה
           </Button>
