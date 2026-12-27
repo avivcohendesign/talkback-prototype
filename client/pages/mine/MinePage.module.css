@@ -272,10 +272,10 @@
 }
 .page.page::after {
   content: "";
-  position: absolute;
-  inset: 0 0 auto;
+  position: fixed;
+  inset: 0;
   z-index: 20;
-  block-size: min(100%, calc(100svh - 3.375rem));
+  block-size: 100dvh;
   background: var(--banner, var(--brand-green));
   pointer-events: none;
   animation: posterLift 2.2s cubic-bezier(0.7, 0, 0.2, 1) both;
