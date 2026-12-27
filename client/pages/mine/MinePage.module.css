@@ -241,7 +241,7 @@
    sit below it on the page. */
 .page.page > header {
   padding-block: 0 var(--space-2);
-  background: linear-gradient(var(--brand-green) 0 var(--ds-banner-h), transparent 0);
+  background: linear-gradient(var(--banner, var(--brand-green)) 0 var(--ds-banner-h), transparent 0);
   color: var(--brand-ink);
 }
 .page.page > header h1 {
@@ -255,7 +255,7 @@
 .page.page > header::after {
   inset-block-end: auto;
   inset-block-start: calc(var(--ds-banner-h) - var(--ds-tail-h) + 2.8rem);
-  background: var(--brand-green);
+  background: var(--banner, var(--brand-green));
 }
 .account.account button {
   border-color: var(--brand-ink);
@@ -276,7 +276,7 @@
   inset: 0 0 auto;
   z-index: 20;
   block-size: min(100%, calc(100svh - 3.375rem));
-  background: var(--brand-green);
+  background: var(--banner, var(--brand-green));
   pointer-events: none;
   animation: posterLift 2.2s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
@@ -335,4 +335,9 @@
   font: var(--ds-label);
   font-size: 0.9375rem;
   letter-spacing: 0;
+}
+
+/* Design: the talkbacks screen has the blue of the bubbles. */
+.page.talkbacks {
+  --banner: var(--brand-blue);
 }

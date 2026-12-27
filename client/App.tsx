@@ -24,6 +24,7 @@ const SessionReportPage = lazy(
   () => import("./pages/report/SessionReportPage"),
 );
 const MinePage = lazy(() => import("./pages/mine/MinePage"));
+const MyTalkbacksPage = lazy(() => import("./pages/mine/MyTalkbacksPage"));
 const OnboardingPage = lazy(() => import("./pages/onboarding/OnboardingPage"));
 const SignInPage = lazy(() => import("./pages/signin/SignInPage"));
 const AuthCallbackPage = lazy(() => import("./pages/auth/AuthCallbackPage"));
@@ -129,6 +130,10 @@ export function App() {
 
                       {/* Guests get an invitation to sign in (spec 13). */}
                       <Route path="/mine" element={<MinePage />} />
+                      <Route
+                        path="/mine/talkbacks"
+                        element={<MyTalkbacksPage />}
+                      />
 
                       {demoRoutes}
 

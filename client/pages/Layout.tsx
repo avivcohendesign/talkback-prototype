@@ -27,6 +27,13 @@ export function Layout() {
       <InstalledPushOffer />
       <header className={styles.header} data-print="hide">
         <div className={styles.brand}>
+          <NavLink
+            to="/mine/talkbacks"
+            className={`${styles.profile} ${styles.mytalkbacks}`}
+            aria-label="הטוקבקים שלי"
+          >
+            <InterfaceIcon name="talkbacks" />
+          </NavLink>
           <Dialog
             title={APP_NAME}
             className={styles.drawer}
@@ -52,6 +59,7 @@ export function Layout() {
           <div className={styles.actions}>
             <NavLink
               to="/mine"
+              end
               className={styles.profile}
               aria-label="אזור אישי"
             >

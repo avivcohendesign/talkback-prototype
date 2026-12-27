@@ -44,6 +44,24 @@
 .brand > *:last-child:not(.logo) {
   margin-inline-start: auto;
 }
+/* Design: on phones the logo sits in the middle. The talkbacks icon is at the
+   start (right), the personal area and the bell at the end (left). */
+@media screen and (max-width: 61.999rem) {
+  .brand {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .brand .mytalkbacks {
+    justify-self: start;
+  }
+  .brand .logo {
+    justify-self: center;
+  }
+  .brand .actions {
+    justify-self: end;
+    margin-inline-start: 0;
+  }
+}
 /* Design: the personal area is an icon beside the bell, not a bottom tab. */
 .actions {
   display: flex;

@@ -10,6 +10,7 @@ const paths = {
   bell: "M6 16V10a6 6 0 1 1 12 0v6l2 2H4l2-2Zm4 5h4",
   back: "M3 12h18m-8-8 8 8-8 8",
   exit: "M10 3H3v18h7m-2-9h13m-6-6 6 6-6 6",
+  talkbacks: "M2 4h20v12h-6l-3 5v-5H2Z",
 };
 /** Filled glyphs from the Figma icon set (section אייקונים). Names without
     a glyph keep the line drawing above. */
@@ -64,6 +65,17 @@ const glyphs: Partial<
       "M169.101 49.2585H159.601V117.463H169.101V49.2585Z",
       "M182.401 127.569H7.60059V144.62H182.401V127.569Z",
     ],
+  },
+  person: {
+    viewBox: "0.00 0.00 190.00 190.00",
+    d: [
+      "M95 6L129 21L135 58L113 89L78 87L57 56L63 19Z",
+      "M16 184L23 141L55 108L95 100L139 108L169 141L174 184Z",
+    ],
+  },
+  talkbacks: {
+    viewBox: "-1.00 -1.00 28.00 27.00",
+    d: ["M0 3L26 0V19L18 19.5L15 25L12.5 19.8L0 20Z"],
   },
   back: {
     viewBox: "0.00 -17.50 190.00 190.00",

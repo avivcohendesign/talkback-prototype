@@ -1,11 +1,5 @@
-import { NotificationHistory } from "../../features/notifications/NotificationPanel";
 import { Link } from "react-router";
 import { Button, Card } from "../../components";
-import {
-  ActivitySummary,
-  ActivityView,
-} from "../../features/activity/ActivityView";
-import { NotificationSettingsCard } from "../../features/notifications/NotificationSettingsCard";
 import { PreferenceStrip } from "../../features/preferences/PreferenceStrip";
 import { useAuth } from "../../lib/auth";
 import { useSignOut } from "../../lib/useSignOut";
@@ -28,7 +22,7 @@ export default function MinePage() {
   );
 }
 
-function Invitation() {
+export function Invitation({ from = "/mine" }: { from?: string }) {
   return (
     <>
       <header>
@@ -41,7 +35,7 @@ function Invitation() {
         </p>
         <Button
           nativeButton={false}
-          render={<Link to="/signin" state={{ from: "/mine" }} />}
+          render={<Link to="/signin" state={{ from }} />}
         >
           להתחברות
         </Button>
@@ -59,7 +53,6 @@ function MyArea({ email }: { email: string }) {
         {signOut.failed && (
           <p role="alert">ההתנתקות לא הושלמה. אפשר לנסות שוב.</p>
         )}
-        <ActivitySummary />
       </header>
       <section aria-labelledby="my-details" className={styles.details}>
         <h2 id="my-details">הפרטים שלי</h2>
@@ -101,20 +94,12 @@ function MyArea({ email }: { email: string }) {
       </section>
       <nav aria-label="קיצורי דרך באזור האישי" className={styles.shortcuts}>
         <a href="#preferences">העדפות</a>
-        <a href="#activity">הפעילות שלי</a>
-        <a href="#notification-settings">הגדרות התראות</a>
-        <Link to="#notifications">כל ההתראות</Link>
       </nav>
       <div className={styles.dashboard}>
         <div className={styles.column}>
           <div id="preferences" tabIndex={-1}>
             <PreferenceStrip />
           </div>
-          <NotificationSettingsCard />
-          <NotificationHistory />
-        </div>
-        <div id="activity" tabIndex={-1} className={styles.column}>
-          <ActivityView />
         </div>
       </div>
     </>
