@@ -1,6 +1,7 @@
 import type { NotificationItem } from "@shared/schemas/notifications";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
+import { NotificationSettingsCard } from "./NotificationSettingsCard";
 import { Button, Spinner } from "../../components";
 import { cx } from "../../lib/cx";
 import { useNow } from "../../lib/useNow";
@@ -23,6 +24,8 @@ export function NotificationPanel({
   push?: PushActions;
 }) {
   const pages = query.data?.pages;
+  // Design: the settings open inside the panel, with a way back to the list.
+  const [showSettings, setShowSettings] = useState(false);
   // A new notification moves the pages by one, so one may come twice.
   const items = [
     ...new Map(
@@ -30,17 +33,26 @@ export function NotificationPanel({
     ).values(),
   ];
 
+  if (showSettings)
+    return (
+      <div className={styles.panel}>
+        <button
+          type="button"
+          className={styles.settingsLink}
+          onClick={() => setShowSettings(false)}
+        >
+          חזרה להתראות
+        </button>
+        <NotificationSettingsCard />
+      </div>
+    );
+
   return (
     <>
       {(pages?.[0]?.unread_count ?? 0) > 0 && (
         <Button variant="ghost" size="sm" onClick={() => onRead("all")}>
           סימון הכול כנקרא
         </Button>
-      )}
-      {push && (
-        <Link to="/mine#notifications" onClick={onClose} className={styles.all}>
-          לכל ההתראות
-        </Link>
       )}
       <div className={styles.panel}>
         {push && <PushBanner {...push} />}
@@ -92,13 +104,13 @@ export function NotificationPanel({
           </Button>
         )}
         {push && (
-          <Link
-            to="/mine#notification-settings"
+          <button
+            type="button"
             className={styles.settingsLink}
-            onClick={onClose}
+            onClick={() => setShowSettings(true)}
           >
             הגדרות התראות
-          </Link>
+          </button>
         )}
       </div>
     </>
