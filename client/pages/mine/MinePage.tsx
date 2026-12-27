@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { InterfaceIcon } from "../../components/InterfaceIcon";
 import { Button, Card } from "../../components";
 import { PreferenceStrip } from "../../features/preferences/PreferenceStrip";
 import { useAuth } from "../../lib/auth";
@@ -54,52 +55,21 @@ function MyArea({ email }: { email: string }) {
           <p role="alert">ההתנתקות לא הושלמה. אפשר לנסות שוב.</p>
         )}
       </header>
-      <section aria-labelledby="my-details" className={styles.details}>
-        <h2 id="my-details">הפרטים שלי</h2>
-        <dl>
-          <div>
-            <dt>שם משתמש:</dt>
-            <dd>
-              <bdi>aviv cohen</bdi>
-            </dd>
-          </div>
-          <div>
-            <dt>אימייל:</dt>
-            <dd>
-              <bdi>{email}</bdi>
-            </dd>
-          </div>
-        </dl>
-        <div className={styles.detailActions}>
-          <Button
-            variant="ghost"
-            size="sm"
-            nativeButton={false}
-            render={<Link to="/mine/talkbacks" />}
-          >
-            הטוקבקים שלי
-          </Button>
-          <Button variant="ghost" size="sm" type="button">
-            שינוי סיסמה
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            type="button"
-            aria-label="עריכת פרטים"
-          >
-            עריכה
-          </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            loading={signOut.pending}
-            onClick={() => void signOut.run()}
-          >
-            התנתקות
-          </Button>
+      <section aria-labelledby="my-details" className={styles.profile}>
+        <span className={styles.avatar} aria-hidden="true">
+          <InterfaceIcon name="person" />
+        </span>
+        <div className={styles.identity}>
+          <h2 id="my-details">החשבון שלי</h2>
+          <p>
+            <bdi>{email}</bdi>
+          </p>
         </div>
       </section>
+      <Link to="/mine/talkbacks" className={styles.tile}>
+        <InterfaceIcon name="talkbacks" />
+        <span>הטוקבקים שלי</span>
+      </Link>
       <nav aria-label="קיצורי דרך באזור האישי" className={styles.shortcuts}>
         <a href="#preferences">העדפות</a>
       </nav>
@@ -110,6 +80,17 @@ function MyArea({ email }: { email: string }) {
           </div>
         </div>
       </div>
+      <section aria-labelledby="my-settings" className={styles.settings}>
+        <h2 id="my-settings">הגדרות</h2>
+        <Button
+          variant="ghost"
+          className={styles.signOut}
+          loading={signOut.pending}
+          onClick={() => void signOut.run()}
+        >
+          התנתקות
+        </Button>
+      </section>
     </>
   );
 }

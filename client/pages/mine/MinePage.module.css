@@ -202,8 +202,7 @@
 .account.account {
   font: var(--ds-meta);
 }
-.account.account button,
-.detailActions :is(button, a) {
+.account.account button {
   min-block-size: var(--ds-button-h-sm);
   padding-inline: var(--space-4);
   border-radius: 0;
@@ -241,7 +240,10 @@
    sit below it on the page. */
 .page.page > header {
   padding-block: 0 var(--space-2);
-  background: linear-gradient(var(--banner, var(--brand-green)) 0 var(--ds-banner-h), transparent 0);
+  background: linear-gradient(
+    var(--banner, var(--brand-green)) 0 var(--ds-banner-h),
+    transparent 0
+  );
   color: var(--brand-ink);
 }
 .page.page > header h1 {
@@ -281,7 +283,8 @@
   animation: posterLift 2.2s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 @keyframes posterLift {
-  0%, 72% {
+  0%,
+  72% {
     clip-path: inset(0 0 0 0);
   }
   100% {
@@ -294,46 +297,84 @@
   }
 }
 
-/* Design: "הפרטים שלי" is a section like the others: same title, plain
-   label-and-value lines, and the small actions as the page's small buttons
-   (the label ends in a colon on its own side, the value is isolated). */
-.details {
-  display: grid;
+/* Design: the personal area as an app's profile screen: who you are, the one
+   place you go from here, your topics, then settings and sign-out. */
+.profile {
+  display: flex;
+  align-items: center;
   gap: var(--space-3);
 }
-.details h2 {
-  margin: 0;
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 3.75rem;
+  block-size: 3.75rem;
+  border: 2px solid var(--brand-ink);
+  border-radius: 50%;
+  background: var(--brand-green);
+  color: var(--brand-cream);
 }
-.details dl {
+.avatar svg {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+}
+.identity {
   display: grid;
   gap: var(--space-1);
+  min-inline-size: 0;
+}
+.identity h2 {
   margin: 0;
+  font: var(--ds-meta);
+  letter-spacing: 0;
+  color: var(--color-text-muted);
 }
-.details dl > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  font: var(--ds-body);
-}
-.details dt {
-  font-weight: 700;
-}
-.details dd {
+.identity p {
   margin: 0;
+  overflow-wrap: anywhere;
+  font: 800 1.1875rem/1.25 var(--font-label);
 }
-.detailActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-.detailActions :is(button, a) {
-  padding-inline: var(--space-4);
+.tile {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-4);
+  min-block-size: 6.25rem;
+  margin-block-start: var(--space-6);
+  padding: var(--space-3);
   border: 2px solid var(--brand-ink);
+  background: var(--brand-blue);
+  color: var(--brand-cream);
+  font: 800 1.1875rem/1.2 var(--font-label);
+  text-decoration: none;
+}
+.tile svg {
+  inline-size: 1.875rem;
+  block-size: 1.875rem;
+}
+.tile:is(:hover, :focus-visible) {
+  background: var(--brand-yellow);
+  color: var(--brand-ink);
+}
+.settings {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-8);
+}
+.settings h2 {
+  margin: 0;
+}
+.settings .signOut {
+  justify-content: flex-start;
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  padding-inline: 0;
+  border: 0;
+  border-block: 2px solid var(--brand-ink);
   border-radius: 0;
   background: transparent;
-  color: var(--brand-ink);
-  font: var(--ds-label);
-  font-size: 0.9375rem;
+  color: var(--color-danger);
+  font: 700 1.0625rem/1 var(--font-label);
   letter-spacing: 0;
 }
 
