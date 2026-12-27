@@ -502,11 +502,10 @@
 
 /* Design: suggestions as speech bubbles, cut from the supplied SVG: a flat top,
    a bottom edge that rises a little towards the tail, and a small flag-shaped
-   tail at the top of the inline-start side. Blue while the suggestion is in the
-   report, black for the rest. Cream text; the vote row is plain text with a
+   tail at the top of the inline-start side. Blue, with cream text; the vote row is plain text with a
    hand-cut icon, no boxes. */
 .suggestion.suggestion {
-  --bubble: var(--brand-ink);
+  --bubble: #4b6cc9;
   --on-bubble: var(--brand-cream);
   --tail: 21.3px;
   grid-template-columns: minmax(0, 1fr);
@@ -532,9 +531,6 @@
 .suggestion.suggestion::before,
 .suggestion.suggestion::after {
   display: none;
-}
-.list:has(.cutoff) > li:has(~ li .cutoff) .suggestion.suggestion {
-  --bubble: #4b6cc9;
 }
 .list.list {
   gap: var(--space-6, 1.5rem);
