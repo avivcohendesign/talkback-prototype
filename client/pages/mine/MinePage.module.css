@@ -202,7 +202,8 @@
 .account.account {
   font: var(--ds-meta);
 }
-.account.account button {
+.account.account button,
+.detailActions button {
   min-block-size: var(--ds-button-h-sm);
   padding-inline: var(--space-4);
   border-radius: 0;
@@ -291,4 +292,47 @@
   .page.page::after {
     display: none;
   }
+}
+
+/* Design: "הפרטים שלי" is a section like the others: same title, plain
+   label-and-value lines, and the small actions as the page's small buttons
+   (the label ends in a colon on its own side, the value is isolated). */
+.details {
+  display: grid;
+  gap: var(--space-3);
+}
+.details h2 {
+  margin: 0;
+}
+.details dl {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+.details dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font: var(--ds-body);
+}
+.details dt {
+  font-weight: 700;
+}
+.details dd {
+  margin: 0;
+}
+.detailActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.detailActions button {
+  padding-inline: var(--space-4);
+  border: 2px solid var(--brand-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--brand-ink);
+  font: var(--ds-label);
+  font-size: 0.9375rem;
+  letter-spacing: 0;
 }

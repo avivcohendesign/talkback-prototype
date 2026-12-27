@@ -44,6 +44,27 @@
 .brand > *:last-child:not(.logo) {
   margin-inline-start: auto;
 }
+/* Design: the personal area is an icon beside the bell, not a bottom tab. */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.profile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--target-size);
+  block-size: var(--target-size);
+  color: var(--brand-ink);
+}
+.profile svg {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+.profile[aria-current] {
+  color: var(--brand-blue);
+}
 .logo,
 .drawer.drawer h2 {
   font: 900 clamp(2rem, 3.1vw, 2.625rem)/1 var(--font-display);
@@ -176,7 +197,7 @@
   inset-block-end: 0;
   z-index: 19; /* below the screen-transition posters (20-21) so they cover the bar */
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   padding-block-end: env(safe-area-inset-bottom);
   background: var(--brand-paper);
   border-block-start: var(--rule);

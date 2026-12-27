@@ -49,7 +49,16 @@ export function Layout() {
           <Link to="/" className={styles.logo}>
             {APP_NAME}
           </Link>
-          <NotificationBell />
+          <div className={styles.actions}>
+            <NavLink
+              to="/mine"
+              className={styles.profile}
+              aria-label="אזור אישי"
+            >
+              <InterfaceIcon name="person" />
+            </NavLink>
+            <NotificationBell />
+          </div>
         </div>
         <div className={styles.desktop}>
           <Navigation />
@@ -110,10 +119,6 @@ function TabBar() {
       <NavLink to="/committees">
         <InterfaceIcon name="house" />
         ועדות
-      </NavLink>
-      <NavLink to="/mine">
-        <InterfaceIcon name="person" />
-        אזור אישי
       </NavLink>
     </nav>
   );

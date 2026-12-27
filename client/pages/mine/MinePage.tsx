@@ -56,10 +56,39 @@ function MyArea({ email }: { email: string }) {
     <>
       <header>
         <h1>אזור אישי</h1>
-        <div className={styles.account}>
-          <p>
-            <bdi>{email}</bdi>
-          </p>
+        {signOut.failed && (
+          <p role="alert">ההתנתקות לא הושלמה. אפשר לנסות שוב.</p>
+        )}
+        <ActivitySummary />
+      </header>
+      <section aria-labelledby="my-details" className={styles.details}>
+        <h2 id="my-details">הפרטים שלי</h2>
+        <dl>
+          <div>
+            <dt>שם משתמש:</dt>
+            <dd>
+              <bdi>aviv cohen</bdi>
+            </dd>
+          </div>
+          <div>
+            <dt>אימייל:</dt>
+            <dd>
+              <bdi>{email}</bdi>
+            </dd>
+          </div>
+        </dl>
+        <div className={styles.detailActions}>
+          <Button variant="ghost" size="sm" type="button">
+            שינוי סיסמה
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            type="button"
+            aria-label="עריכת פרטים"
+          >
+            עריכה
+          </Button>
           <Button
             variant="ghost"
             size="sm"
@@ -69,11 +98,7 @@ function MyArea({ email }: { email: string }) {
             התנתקות
           </Button>
         </div>
-        {signOut.failed && (
-          <p role="alert">ההתנתקות לא הושלמה. אפשר לנסות שוב.</p>
-        )}
-        <ActivitySummary />
-      </header>
+      </section>
       <nav aria-label="קיצורי דרך באזור האישי" className={styles.shortcuts}>
         <a href="#preferences">העדפות</a>
         <a href="#activity">הפעילות שלי</a>
