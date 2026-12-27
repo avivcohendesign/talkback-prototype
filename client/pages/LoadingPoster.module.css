@@ -1,0 +1,212 @@
+.poster {
+  position: fixed;
+  inset: 0;
+  z-index: 22;
+  block-size: 100dvh;
+  display: grid;
+  pointer-events: none;
+  animation: posterLift 2.2s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+.svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+.levit {
+  font-family: "Talkback Levit", "Arial Black", sans-serif;
+  font-weight: 900;
+  font-size: 300px;
+  fill: #f3f0e9;
+}
+.small {
+  font-size: 144px;
+}
+.quote {
+  font-size: 154px;
+  fill: #000;
+  direction: rtl;
+  text-anchor: start;
+}
+.serif {
+  font-family: "Frank Ruhl Libre", serif;
+  font-weight: 700;
+  font-size: 122px;
+  fill: #f3f0e9;
+  direction: rtl;
+  text-anchor: start;
+}
+.sign {
+  font-size: 118px;
+}
+
+@keyframes posterLift {
+  0%,
+  74% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(140px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes drop {
+  0% {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(18px);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes popTail {
+  from {
+    transform: scale(0) rotate(-10deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(-640px) rotate(-14deg);
+    opacity: 0;
+  }
+  70% {
+    transform: translateX(20px) rotate(2deg);
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fromRight {
+  from {
+    transform: translateX(90px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes fadeUp {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes unfurl {
+  from {
+    transform: scaleY(0.05) scaleX(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes raise {
+  0% {
+    transform: translateY(1000px) rotate(var(--tilt));
+  }
+  70% {
+    transform: translateY(-30px) rotate(calc(var(--tilt) * -0.4));
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.fade {
+  animation: fade 0.4s ease-out both;
+}
+.rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.drop {
+  animation: drop 0.6s cubic-bezier(0.3, 1, 0.5, 1) both;
+}
+.popTail {
+  animation: popTail 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.slideIn {
+  animation: slideIn 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.fromRight {
+  animation: fromRight 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.fadeUp {
+  animation: fadeUp 0.4s ease-out both;
+}
+.unfurl {
+  animation: unfurl 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.grow {
+  animation: grow 0.35s cubic-bezier(0.3, 1.2, 0.5, 1) both;
+}
+.raise {
+  animation: raise 0.7s cubic-bezier(0.3, 1, 0.4, 1) both;
+}
+.pop {
+  animation: pop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster {
+    display: none;
+  }
+}
