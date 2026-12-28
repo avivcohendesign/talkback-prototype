@@ -289,3 +289,19 @@ button.settingsLink {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* Design (Figma, Dec 28): no outlines in the panel. No frame or blue top
+   edge, no lines between notifications, no blue bar on an unread one (it
+   keeps its cream fill, and its screen-reader label); the X is cream. */
+.popup.popup.popup {
+  border: 0;
+}
+.list.list li {
+  border-block-start: 0;
+}
+.item.item {
+  border-inline-start: 0;
+}
+.close.close {
+  color: var(--brand-cream);
+}
