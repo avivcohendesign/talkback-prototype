@@ -95,16 +95,7 @@
   align-items: center;
   min-block-size: var(--target-size);
 }
-.logo::after {
-  content: "";
-  align-self: flex-end;
-  inline-size: 0.35em;
-  block-size: 0.35em;
-  margin-block-end: 0.23em;
-  margin-inline-start: 0.08em;
-  background: var(--brand-coral);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 72%, 0 72%);
-}
+/* Design: the logo is the word alone, without the red tail. */
 .trigger,
 .close,
 .linkButton {
