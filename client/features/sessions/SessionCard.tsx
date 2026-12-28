@@ -103,7 +103,6 @@ export function SessionCard({ session, asOf, topics = [], interests }: SessionCa
         </ul>
       )}
       <div className={styles.content}>
-        {matches && <p className={styles.match}>בנושאים שלך</p>}
         <time
           className={styles.calendar}
           dateTime={session.starts_at}

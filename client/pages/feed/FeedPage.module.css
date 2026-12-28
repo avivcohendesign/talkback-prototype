@@ -326,3 +326,9 @@
 .banner.banner.banner h1 {
   font: 900 4.5rem/0.88 var(--font-display);
 }
+/* Design: the home title is the one exception to the three text sizes,
+   a little bigger than every other screen title. */
+.banner.banner.banner h1,
+.banner.banner.banner h1 span {
+  font-size: 4.5rem !important;
+}
