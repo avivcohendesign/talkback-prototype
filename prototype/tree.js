@@ -98,14 +98,14 @@
     W +
     "px;height:" +
     H +
-    "px;transform-origin:0 0;font-family:'Talkback Levit',Rubik,sans-serif;direction:rtl}" +
-    ".tb-row-title{position:absolute;font:900 44px/1 'Talkback Levit',Rubik,sans-serif;color:#080606}" +
+    "px;transform-origin:0 0;font-family:'Talkback Levit','Narkis Block',sans-serif;direction:rtl}" +
+    ".tb-row-title{position:absolute;font:900 44px/1 'Talkback Levit','Narkis Block',sans-serif;color:#080606}" +
     ".tb-screen{position:absolute;width:" +
     PHONE_W +
     "px}" +
     ".tb-screen h3{margin:0 0 18px;height:" +
     (LABEL - 18) +
-    "px;display:flex;align-items:flex-end;font:900 26px/1 'Talkback Levit',Rubik,sans-serif;color:#080606}" +
+    "px;display:flex;align-items:flex-end;font:900 26px/1 'Talkback Levit','Narkis Block',sans-serif;color:#080606}" +
     ".tb-screen iframe{display:block;width:" +
     PHONE_W +
     "px;height:" +
@@ -113,7 +113,7 @@
     "px;border:0;border-radius:28px;background:#fff;box-shadow:0 0 0 3px #080606}" +
     ".tb-lines{position:absolute;inset:0;pointer-events:none}" +
     ".tb-zoom{position:fixed;inset-block-end:16px;inset-inline-start:16px;display:flex;gap:8px;z-index:9;direction:rtl}" +
-    ".tb-zoom button{min-width:44px;height:44px;border:2px solid #080606;border-radius:22px;background:#f9f6ee;font:900 16px 'Talkback Levit',Rubik,sans-serif;cursor:pointer;padding:0 14px}";
+    ".tb-zoom button{min-width:44px;height:44px;border:2px solid #080606;border-radius:22px;background:#f9f6ee;font:900 16px 'Talkback Levit','Narkis Block',sans-serif;cursor:pointer;padding:0 14px}";
   document.head.appendChild(css);
 
   var start = function () {

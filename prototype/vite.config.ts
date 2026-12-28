@@ -61,39 +61,34 @@ function prototype(): Plugin {
         font-style: normal;
         font-display: swap;
       }
-      /* Design: Google Sans for reading text (OFL, from Fontsource). */
+      /* Design: Narkis Block for all text except Levit titles. */
       @font-face {
-        font-family: "Google Sans";
-        src: url("${base}fonts/google-sans-hebrew-wght-normal.woff2") format("woff2");
-        font-weight: 400 700;
+        font-family: "Narkis Block";
+        src: url("${base}fonts/NarkisBlock-Regular.otf") format("opentype");
+        font-weight: 400;
         font-style: normal;
         font-display: swap;
-        unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
       }
       @font-face {
-        font-family: "Google Sans";
-        src: url("${base}fonts/google-sans-latin-wght-normal.woff2") format("woff2");
-        font-weight: 400 700;
+        font-family: "Narkis Block";
+        src: url("${base}fonts/NarkisBlock-Medium.otf") format("opentype");
+        font-weight: 500;
         font-style: normal;
         font-display: swap;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-      }
-      /* Design: Frank Ruhl Libre for card titles and committee names (OFL, Fontsource). */
-      @font-face {
-        font-family: "Frank Ruhl Libre";
-        src: url("${base}fonts/frank-ruhl-libre-hebrew-wght-normal.woff2") format("woff2");
-        font-weight: 300 900;
-        font-style: normal;
-        font-display: swap;
-        unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
       }
       @font-face {
-        font-family: "Frank Ruhl Libre";
-        src: url("${base}fonts/frank-ruhl-libre-latin-wght-normal.woff2") format("woff2");
-        font-weight: 300 900;
+        font-family: "Narkis Block";
+        src: url("${base}fonts/NarkisBlock-Bold.otf") format("opentype");
+        font-weight: 700;
         font-style: normal;
         font-display: swap;
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Narkis Block";
+        src: url("${base}fonts/NarkisBlock-Black.otf") format("opentype");
+        font-weight: 900;
+        font-style: normal;
+        font-display: swap;
       }
     </style>
     <script>window.__TALKBACK_DATA__=${data};</script>
@@ -119,10 +114,10 @@ function prototype(): Plugin {
         out + "fonts/levit-1950-black-extended.woff2",
       );
       for (const f of [
-        "google-sans-hebrew-wght-normal.woff2",
-        "google-sans-latin-wght-normal.woff2",
-        "frank-ruhl-libre-hebrew-wght-normal.woff2",
-        "frank-ruhl-libre-latin-wght-normal.woff2",
+        "NarkisBlock-Regular.otf",
+        "NarkisBlock-Medium.otf",
+        "NarkisBlock-Bold.otf",
+        "NarkisBlock-Black.otf",
       ])
         copyFileSync(here(`./fonts/${f}`), out + `fonts/${f}`);
       for (const icon of ["favicon", "icon-180", "icon-192", "icon-512"])

@@ -84,12 +84,10 @@
     load - a slow network, a blocked CDN - these are what actually draw
     Hebrew and Arabic. Do not remove them.
   */
-  --font-body:
-    system-ui, -apple-system, "Segoe UI", "Noto Sans Hebrew", "Noto Sans Arabic", "Arial Hebrew",
-    "Geeza Pro", sans-serif;
+  --font-body: "Narkis Block", Arial, sans-serif;
   /* Headings. Rubik is loaded from Google Fonts in client/index.html - if you
      change it here, change that link too. */
-  --font-titles: "Rubik", var(--font-body);
+  --font-titles: "Narkis Block", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --text-xs: 0.75rem;
@@ -152,12 +150,10 @@
   --brand-tab-size: 1.5rem;
   --brand-button-size: 1.1875rem;
 
-  --font-display: "Talkback Levit", "Rubik", Arial, sans-serif;
-  --font-reading:
-    "Google Sans", "Noto Sans Hebrew", Arial, sans-serif; /* Design: was Frank Ruhl (FrankRe). */
-  --font-label: "Rubik", Arial, sans-serif;
-  --font-frank:
-    "Talkback Frank", "Frank Ruhl Libre", "Times New Roman", serif; /* Design: card titles and committee names. */
+  --font-display: "Talkback Levit", "Narkis Block", Arial, sans-serif;
+  --font-reading: "Narkis Block", Arial, sans-serif;
+  --font-label: "Narkis Block", Arial, sans-serif;
+  --font-frank: "Narkis Block", Arial, sans-serif;
   --type-hero: clamp(3.5rem, 17.5cqi, 4.75rem);
   --type-section: clamp(2rem, 5.8vw, 4rem);
   --type-headline: clamp(2rem, 1.5rem + 2.5cqi, 2.5rem);
