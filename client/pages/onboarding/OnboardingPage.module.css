@@ -142,3 +142,8 @@
 .step.step:has(> [data-slide]) {
   grid-template-rows: auto 1fr auto;
 }
+
+/* Design (Figma, Dec 28): slide 3 is a plain cream poster, ink text. */
+.page.page.page:has([data-slide="2"]) {
+  background: var(--brand-cream);
+}

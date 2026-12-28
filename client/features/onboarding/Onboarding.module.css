@@ -713,3 +713,44 @@
 .catalog.catalog .masthead h1 {
   font: var(--ds-banner-title);
 }
+
+/* Design (Figma, Dec 28): the intro slides lose their decorations. No yellow
+   bubble on slide 1; slide 2's title has no cream box, quote mark or reply
+   bubbles; slide 3's title has no yellow strips and its progress line is ink. */
+.story[data-slide="0"] .reading::after {
+  display: none;
+}
+.story[data-slide="1"] .masthead h1 {
+  padding: 0;
+  background: none;
+}
+.story[data-slide="1"] .masthead h1::before,
+.story[data-slide="1"] .masthead h1::after,
+.story[data-slide="1"] .art {
+  display: none;
+}
+.story[data-slide="2"] .masthead h1 {
+  background: none;
+  padding: 0;
+}
+.story[data-slide="2"] .reading .progress {
+  color: var(--brand-ink);
+}
+
+/* Design (Figma, Dec 28): the topics banner is the home banner's height,
+   holds only the title, and has no tail. */
+.catalog.catalog .masthead {
+  align-content: start;
+  min-block-size: 11.5rem;
+}
+.catalog.catalog .masthead .text,
+.catalog.catalog .masthead::after {
+  display: none;
+}
+.story[data-slide="2"] + .actions button + button {
+  border-color: var(--brand-ink);
+  color: var(--brand-ink);
+}
+.story[data-slide="2"] .rank {
+  border: 2px solid var(--brand-ink);
+}

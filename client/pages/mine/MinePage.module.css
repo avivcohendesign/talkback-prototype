@@ -385,3 +385,23 @@
 .page.talkbacks {
   --banner: var(--brand-blue);
 }
+
+/* Design (Figma, Dec 28): the profile starts right under the banner, the
+   account label is ink, and settings sit further down with sign-out close
+   to their heading. */
+.page.page > header h1 {
+  margin-block-end: 0;
+}
+.page.page > header + * {
+  margin-block-start: var(--space-3);
+}
+.identity.identity h2 {
+  color: var(--brand-ink);
+}
+.settings.settings {
+  gap: 0;
+  margin-block-start: calc(var(--space-8) + 5.375rem);
+}
+.settings.settings .signOut {
+  min-block-size: 2.125rem;
+}
