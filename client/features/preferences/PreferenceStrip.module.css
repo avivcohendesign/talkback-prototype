@@ -58,3 +58,27 @@
   font: 500 0.875rem/1.4 var(--font-label);
   letter-spacing: 0;
 }
+
+/* Design (Figma, Dec 28): in the personal area, "עריכה" is a plain text
+   button under the chips, on the reading side. */
+section:has(> .header.header) {
+  display: flex;
+  flex-direction: column;
+}
+.header.header {
+  display: contents;
+}
+.header.header button {
+  order: 3;
+  align-self: flex-start;
+  min-block-size: 0;
+  margin-block-start: 0.6875rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: var(--ds-label);
+}
+.chips.chips {
+  margin-block-start: 1.6875rem;
+}
