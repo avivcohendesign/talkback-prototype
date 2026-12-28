@@ -312,6 +312,7 @@
 .title.title {
   margin: 0 0 var(--space-1);
   font: var(--ds-card-title);
+  font-size: var(--size-title-sm) !important; /* small title */
   text-wrap: pretty;
 }
 .meta.meta {

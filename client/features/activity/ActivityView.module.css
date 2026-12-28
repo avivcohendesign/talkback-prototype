@@ -424,6 +424,7 @@
 }
 .committee.committee {
   font: var(--ds-card-title);
+  font-size: var(--size-title-sm) !important; /* small title */
 }
 .title.title {
   font: var(--ds-body);

@@ -221,6 +221,7 @@
 }
 .detail.detail section section > ul > li > div h2 {
   font: var(--ds-card-title);
+  font-size: var(--size-title-sm) !important; /* small title */
 }
 .detail.detail section section > ul > li > div a {
   align-self: stretch;
@@ -253,6 +254,7 @@
 }
 .entry.entry strong {
   font: var(--ds-card-title);
+  font-size: var(--size-title-sm) !important; /* small title */
 }
 .entry.entry span {
   font: var(--ds-meta);

@@ -1,0 +1,22 @@
+/* Design: the whole interface uses three text sizes only.
+   1. Big title: screen titles (h1).
+   2. Small title: section and card titles (h2–h6).
+   3. Body: running text, buttons, labels, dates and everything else.
+   Artwork (the logo, loading posters and SVG illustrations) keeps its own size. */
+:root {
+  --size-title-lg: 3rem; /* 48px */
+  --size-title-sm: 1.375rem; /* 22px */
+  --size-body: 1.0625rem; /* 17px */
+}
+
+/* All three rules have zero specificity; the later one wins, so a title's
+   inner spans take the title size. */
+:where(body *:not(svg, svg *, [class*="logo"], [class*="logo"] *, [class*="poster"], [class*="poster"] *)) {
+  font-size: var(--size-body) !important;
+}
+:where(:is(h2, h3, h4, h5, h6), :is(h2, h3, h4, h5, h6) *:not(svg, svg *)):not(:where([class*="poster"] *)) {
+  font-size: var(--size-title-sm) !important;
+}
+:where(h1, h1 *:not(svg, svg *)):not(:where([class*="poster"] *)) {
+  font-size: var(--size-title-lg) !important;
+}
