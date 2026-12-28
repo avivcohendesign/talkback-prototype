@@ -332,3 +332,7 @@
 .banner.banner.banner h1 span {
   font-size: 4.5rem !important;
 }
+/* Design (Figma, Dec 28): the home title sits a little higher in its banner. */
+.banner.banner.banner h1 {
+  translate: 0 -0.5625rem;
+}
