@@ -30,7 +30,7 @@
   position: relative;
   display: grid;
   border: 0;
-  border-block-start: var(--rule);
+  border-block-start: 0;
   padding: var(--space-4);
   gap: var(--space-2);
 }

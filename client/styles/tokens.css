@@ -101,8 +101,8 @@
   --text-3xl: 2.5rem;
 
   /* === ELEVATION ======================================================== */
-  --shadow-md: 0 2px 4px rgb(27 28 31 / 0.06), 0 4px 12px rgb(27 28 31 / 0.08);
-  --shadow-lg: 0 4px 8px rgb(27 28 31 / 0.06), 0 12px 32px rgb(27 28 31 / 0.12);
+  --shadow-md: 0 2px 4px rgb(33 22 74 / 0.06), 0 4px 12px rgb(33 22 74 / 0.08);
+  --shadow-lg: 0 4px 8px rgb(33 22 74 / 0.06), 0 12px 32px rgb(33 22 74 / 0.12);
 
   /* === LAYERS =========================================================== */
   /* Named so you never have to guess whether 9999 is enough. */
@@ -126,25 +126,25 @@
   /* Talkback editorial palette, Figma 4:8 and 5:114. */
   --brand-paper: #f9f6ee;
   --brand-cream: #f3f0e9;
-  --brand-coral: #ff6155;
-  --topic-social: #4b6cc9;
+  --brand-coral: var(--brand-red); /* Palette: coral folded into the red */
+  --topic-social: var(--brand-blue);
   --topic-economy: var(--brand-yellow);
   --topic-security: var(--brand-green);
-  --topic-justice: var(--brand-coral);
-  --topic-health: #ff796a;
+  --topic-justice: var(--brand-red);
+  --topic-health: var(--brand-pink);
   --topic-transport: var(--brand-ink);
-  --brand-ink: #000000;
+  --brand-ink: #21164a; /* Palette: the dark navy replaces black */
   --brand-white: #ffffff;
-  --brand-blue: #315cd4;
+  --brand-blue: #3766e6;
   --brand-green: #007c40;
-  --brand-yellow: #fcd37b;
-  --brand-red: #ea1d24;
-  --brand-brown: #b2966f;
-  --brand-pink: #f2a6b9;
+  --brand-yellow: #fdf76c;
+  --brand-red: #fd5c57;
+  --brand-brown: var(--brand-pink); /* Palette: brown retired */
+  --brand-pink: #ee7bcb;
   --brand-muted: #6b6b6b;
 
   --brand-radius: 0;
-  --brand-card-border: 1px solid var(--brand-ink);
+  --brand-card-border: 1px solid transparent; /* Palette: no outlines between blocks */
   --brand-tab-border: 2px solid var(--brand-ink);
   --brand-tab-gap: 0.875rem; /* 14px */
   --brand-tab-height: 3rem;
@@ -153,9 +153,11 @@
   --brand-button-size: 1.1875rem;
 
   --font-display: "Talkback Levit", "Rubik", Arial, sans-serif;
-  --font-reading: "Google Sans", "Noto Sans Hebrew", Arial, sans-serif; /* Design: was Frank Ruhl (FrankRe). */
+  --font-reading:
+    "Google Sans", "Noto Sans Hebrew", Arial, sans-serif; /* Design: was Frank Ruhl (FrankRe). */
   --font-label: "Rubik", Arial, sans-serif;
-  --font-frank: "Talkback Frank", "Frank Ruhl Libre", "Times New Roman", serif; /* Design: card titles and committee names. */
+  --font-frank:
+    "Talkback Frank", "Frank Ruhl Libre", "Times New Roman", serif; /* Design: card titles and committee names. */
   --type-hero: clamp(3.5rem, 17.5cqi, 4.75rem);
   --type-section: clamp(2rem, 5.8vw, 4rem);
   --type-headline: clamp(2rem, 1.5rem + 2.5cqi, 2.5rem);

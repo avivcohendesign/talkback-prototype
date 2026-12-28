@@ -19,6 +19,7 @@
   color: var(--brand-cream);
 }
 .banner::after {
+  display: none;
   content: "";
   position: absolute;
   inset-inline-start: clamp(1.3rem, 7.5cqi, 9rem);
@@ -237,6 +238,7 @@
 
 @container feed (max-width: 23rem) {
   .banner::after {
+    display: none;
     inset-inline-start: 0.875rem;
     inset-block-end: -1.8rem;
     inline-size: 25px;
@@ -269,6 +271,7 @@
 
 /* Design: the banner tail, one size and place on every screen. */
 .banner.banner.banner::after {
+  display: none;
   inset-inline-start: var(--ds-tail-x);
   inset-block-end: -2.8rem;
   inline-size: var(--ds-tail-w);
@@ -301,7 +304,8 @@
   animation: posterLift 2.2s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 @keyframes posterLift {
-  0%, 72% {
+  0%,
+  72% {
     clip-path: inset(0 0 0 0);
   }
   100% {

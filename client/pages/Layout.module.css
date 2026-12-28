@@ -29,7 +29,7 @@
   color: var(--brand-ink);
 }
 .header {
-  border-block-end: var(--rule);
+  border-block-end: 0;
 }
 .brand {
   display: flex;
@@ -218,7 +218,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding-block-end: env(safe-area-inset-bottom);
   background: var(--brand-paper);
-  border-block-start: var(--rule);
+  border-block-start: 0;
 }
 .tabBar a {
   display: flex;
@@ -233,7 +233,7 @@
   text-decoration: none;
 }
 .tabBar a + a {
-  border-inline-start: var(--rule);
+  border-inline-start: 0;
 }
 .tabBar [aria-current] {
   background: var(--brand-blue);

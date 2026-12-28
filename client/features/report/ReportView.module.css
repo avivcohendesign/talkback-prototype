@@ -76,7 +76,7 @@
 }
 
 .facts {
-  border-block: var(--rule);
+  border-block: 0;
   padding-block: var(--space-3);
   font: 700 var(--text-base) var(--font-label);
   display: flex;

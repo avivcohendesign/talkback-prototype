@@ -11,7 +11,7 @@
   font: 900 1rem/1 var(--font-display);
   letter-spacing: 1px;
   font-feature-settings: "calt" 0;
-  color: #080606;
+  color: var(--brand-ink);
 }
 .list,
 .labels {
@@ -240,6 +240,7 @@
   color: var(--brand-cream);
 }
 .date::after {
+  display: none;
   content: "";
   position: absolute;
   inset-block-start: 100%;
@@ -257,12 +258,13 @@
   inline-size: fit-content;
   margin: 0 0 var(--space-3);
   padding: 0.2rem 0.55rem 0.1rem;
-  background: var(--brand-yellow);
+  background: var(--brand-pink); /* pink = "yours": matches your topics */
   color: var(--brand-ink);
   font: 900 1rem/1.2 var(--font-display);
   letter-spacing: 0.03em;
 }
 .match::after {
+  display: none;
   content: "";
   position: absolute;
   inset-block-start: 100%;
@@ -382,6 +384,7 @@
   margin: 0;
 }
 .match.match::after {
+  display: none;
   inset-inline-start: auto;
   inset-inline-end: 0.7rem;
   clip-path: polygon(0 0, 100% 0, 100% 100%);

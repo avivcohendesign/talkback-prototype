@@ -81,6 +81,7 @@
   text-decoration: none;
 }
 .jump::after {
+  display: none;
   content: "";
   position: absolute;
   inset-block-start: 100%;
@@ -141,6 +142,7 @@
 }
 /* The banner's tail, pointing into the panel. */
 .header h2::before {
+  display: none;
   content: "";
   position: absolute;
   inset-block-start: calc(2.8rem - 74px);
@@ -227,6 +229,7 @@
 }
 .jump.jump::after {
   display: none;
+  display: none;
 }
 .header.header h2 {
   padding-block-start: 3rem;
@@ -245,6 +248,7 @@
 
 /* Design: the banner tail, one size and place on every screen. */
 .header.header h2::before {
+  display: none;
   inset-inline-start: var(--ds-tail-x);
   inset-block-start: calc(2.8rem - var(--ds-tail-h));
   inline-size: var(--ds-tail-w);

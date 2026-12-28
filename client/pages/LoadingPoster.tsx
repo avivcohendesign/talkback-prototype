@@ -7,9 +7,9 @@ import styles from "./LoadingPoster.module.css";
  *  posters with their own motion. Decorative only (aria-hidden). */
 
 const CREAM = "#f3f0e9";
-const YELLOW = "#fcd37b";
-const BLUE = "#4b6cc9";
-const RED = "#ea1d24";
+const YELLOW = "#fdf76c";
+const BLUE = "#3766e6";
+const RED = "#fd5c57";
 const GREEN = "#007c40";
 
 const delay = (s: number): CSSProperties => ({ animationDelay: `${s}s` });
@@ -190,7 +190,7 @@ function QuoteRed() {
       <path
         className={`${styles.fromRight}`}
         style={delay(0.45)}
-        fill="#000"
+        fill="#21164a"
         d="M627 150h58l-45 105h-47zM696 150h56l-50 105h-47z"
       />
       <rect
@@ -198,7 +198,7 @@ function QuoteRed() {
         y={1472}
         width={138}
         height={13}
-        fill="#000"
+        fill="#21164a"
         className={styles.fade}
         style={delay(0.95)}
       />
@@ -207,12 +207,12 @@ function QuoteRed() {
         y={1556}
         width={138}
         height={13}
-        fill="#000"
+        fill="#21164a"
         className={styles.fade}
         style={delay(0.95)}
       />
       <Pillars
-        color="#000"
+        color="#21164a"
         x0={118}
         step={19}
         y0={1492}
@@ -235,7 +235,7 @@ function QuoteBlue() {
       <path
         className={styles.unfurl}
         style={{ ...delay(0.05), transformOrigin: "404px 1418px" }}
-        fill="#000"
+        fill="#21164a"
         d="M336 252 780 226 780 1072 404 1418 668 953 379 969z"
       />
       {QuoteBlueLines.map((t, i) => (
@@ -304,7 +304,7 @@ function Signs() {
         y={y + h - 10}
         width={36}
         height={1688 - y - h + 40}
-        fill="#000"
+        fill="#21164a"
         stroke={RED}
         strokeWidth={8}
       />
@@ -313,7 +313,7 @@ function Signs() {
         y={y}
         width={w}
         height={h}
-        fill="#000"
+        fill="#21164a"
         stroke={RED}
         strokeWidth={10}
       />

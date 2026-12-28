@@ -234,7 +234,7 @@
 .settings.settings {
   padding: var(--page-gutter);
   border: 0;
-  border-block-start: var(--rule);
+  border-block-start: 0;
   background: var(--brand-paper);
 }
 .settings h2 {
@@ -256,7 +256,7 @@
 .settings.settings {
   padding: var(--space-4) 0;
   border: 0;
-  border-block-start: 2px solid var(--brand-ink);
+  border-block-start: 0;
   background: transparent;
 }
 .settings h2 {

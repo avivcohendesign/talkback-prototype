@@ -76,6 +76,7 @@
 }
 /* The bubble's tail, on the left as on the home buttons. */
 .suggestion::after {
+  display: none;
   content: "";
   position: absolute;
   inset-block-start: 100%;
@@ -344,6 +345,7 @@
   text-decoration: none;
 }
 .participation a[href$="/signin"]::after {
+  display: none;
   content: "";
   position: absolute;
   inset-block-start: 100%;
@@ -505,7 +507,7 @@
    tail at the top of the inline-start side. Blue, with cream text; the vote row is plain text with a
    hand-cut icon, no boxes. */
 .suggestion.suggestion {
-  --bubble: #4b6cc9;
+  --bubble: var(--brand-blue);
   --on-bubble: var(--brand-cream);
   --tail: 21.3px;
   grid-template-columns: minmax(0, 1fr);
@@ -514,16 +516,7 @@
   color: var(--on-bubble);
   margin-block-end: 0;
   padding-block: 28px 34px;
-  padding-inline: calc(20px + var(--tail)) 20px;
-  clip-path: polygon(
-    0 0,
-    calc(100% - var(--tail)) 0,
-    calc(100% - var(--tail)) 46.5px,
-    100% 36px,
-    calc(100% - var(--tail)) 76.4px,
-    calc(100% - var(--tail)) calc(100% - 9.4px),
-    0 100%
-  );
+  padding-inline: 20px;
 }
 .suggestion.suggestion > * {
   grid-column: 1;

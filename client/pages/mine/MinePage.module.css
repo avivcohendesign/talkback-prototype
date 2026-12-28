@@ -55,6 +55,7 @@
   color: var(--brand-cream);
 }
 .page > header::after {
+  display: none;
   content: "";
   position: absolute;
   inset-inline-start: clamp(1.3rem, 7.5vw, 4rem);
@@ -226,6 +227,7 @@
 
 /* Design: the banner tail, one size and place on every screen. */
 .page.page > header::after {
+  display: none;
   inset-inline-start: var(--ds-tail-x);
   inset-block-end: -2.8rem;
   inline-size: var(--ds-tail-w);
@@ -255,6 +257,7 @@
   color: var(--brand-cream);
 }
 .page.page > header::after {
+  display: none;
   inset-block-end: auto;
   inset-block-start: calc(var(--ds-banner-h) - var(--ds-tail-h) + 2.8rem);
   background: var(--banner, var(--brand-green));
@@ -370,7 +373,7 @@
   min-block-size: 3.5rem;
   padding-inline: 0;
   border: 0;
-  border-block: 2px solid var(--brand-ink);
+  border-block: 0;
   border-radius: 0;
   background: transparent;
   color: var(--color-danger);

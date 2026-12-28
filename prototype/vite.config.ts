@@ -111,14 +111,19 @@ function prototype(): Plugin {
       const manifest = JSON.parse(readFileSync(out + "manifest.json", "utf8"));
       manifest.name = "טוקבק עיצוב";
       manifest.short_name = "טוקבק עיצוב";
-      manifest.theme_color = "#ff6155";
+      manifest.theme_color = "#3766e6";
       // The prototype's own icon, so it is not mixed up with the real app.
       mkdirSync(out + "fonts", { recursive: true });
       copyFileSync(
         here("./fonts/levit-1950-black-extended.woff2"),
         out + "fonts/levit-1950-black-extended.woff2",
       );
-      for (const f of ["google-sans-hebrew-wght-normal.woff2", "google-sans-latin-wght-normal.woff2", "frank-ruhl-libre-hebrew-wght-normal.woff2", "frank-ruhl-libre-latin-wght-normal.woff2"])
+      for (const f of [
+        "google-sans-hebrew-wght-normal.woff2",
+        "google-sans-latin-wght-normal.woff2",
+        "frank-ruhl-libre-hebrew-wght-normal.woff2",
+        "frank-ruhl-libre-latin-wght-normal.woff2",
+      ])
         copyFileSync(here(`./fonts/${f}`), out + `fonts/${f}`);
       for (const icon of ["favicon", "icon-180", "icon-192", "icon-512"])
         copyFileSync(here(`./icons/${icon}.png`), out + `icons/${icon}.png`);
