@@ -7,7 +7,7 @@ import styles from "./LoadingPoster.module.css";
  *  posters with their own motion. Decorative only (aria-hidden). */
 
 const CREAM = "#f3f0e9";
-const YELLOW = "#fdf76c";
+const YELLOW = "#fcd37b";
 const BLUE = "#3766e6";
 const RED = "#fd5c57";
 const GREEN = "#007c40";

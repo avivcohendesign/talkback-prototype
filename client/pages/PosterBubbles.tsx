@@ -58,7 +58,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.36s" }}
-            fill="#fdf76c"
+            fill="#fcd37b"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
