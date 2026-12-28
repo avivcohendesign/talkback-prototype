@@ -257,12 +257,16 @@
   text-underline-offset: 0.3em;
 }
 .secondaryLink.secondaryLink::after {
-  content: "↖";
-  font-size: 1.25rem;
-  text-decoration: none;
+  content: "";
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
+  background: currentColor;
+  mask: url(/art/arrow.svg) center/contain no-repeat;
+  transform: rotate(90deg); /* our arrow, pointing up and away (RTL) */
 }
 .secondaryLink.secondaryLink:dir(ltr)::after {
-  content: "↗";
+  transform: rotate(90deg) scaleY(-1);
 }
 .secondaryLink.secondaryLink:is(:hover, :focus-visible) {
   color: var(--brand-blue);
