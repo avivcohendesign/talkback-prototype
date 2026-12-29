@@ -167,6 +167,7 @@ function List({
           <Link
             to={item.url}
             className={cx(styles.item, !item.is_read && styles.unread)}
+            data-type={item.type}
             onClick={() => {
               if (!item.is_read) onRead(item);
               onClose?.();

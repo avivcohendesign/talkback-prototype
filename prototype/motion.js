@@ -1028,6 +1028,43 @@
     })();
   }
 
+  // ---- 14. The notifications sheet closes with a swipe up --------------
+  (function () {
+    var y0 = null,
+      sheet = null;
+    document.addEventListener(
+      "touchstart",
+      function (e) {
+        sheet = e.target.closest && e.target.closest('[role="dialog"]');
+        if (!sheet || !sheet.querySelector('[aria-label="סגירת התראות"]')) return (sheet = null);
+        y0 = e.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    document.addEventListener(
+      "touchmove",
+      function (e) {
+        if (!sheet || y0 == null) return;
+        var dy = e.touches[0].clientY - y0;
+        if (dy < 0 && sheet.scrollTop + sheet.clientHeight >= sheet.scrollHeight - 2)
+          sheet.style.translate = "0 " + dy + "px";
+      },
+      { passive: true },
+    );
+    document.addEventListener("touchend", function (e) {
+      if (!sheet || y0 == null) return;
+      var dy = (e.changedTouches[0] || {}).clientY - y0;
+      var s = sheet;
+      sheet = null;
+      y0 = null;
+      if (s.style.translate && dy < -70) {
+        var close = s.querySelector('[aria-label="סגירת התראות"]');
+        s.style.translate = "";
+        if (close) close.click();
+      } else s.style.translate = "";
+    });
+  })();
+
   // ---- Watching the page --------------------------------------------------
   var queued = false;
   function sweep() {
