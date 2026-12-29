@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Button } from "../../components";
-import { IllustrationIcon } from "../topics/TopicIcon";
+import { InterfaceIcon } from "../../components/InterfaceIcon";
 import { INTRO_SLIDES } from "./text";
 import styles from "./Onboarding.module.css";
 
@@ -45,44 +45,38 @@ export function IntroStep({ onDone }: { onDone: () => void }) {
         aria-live="polite"
         aria-atomic="true"
       >
-        <header className={styles.masthead}>
-          <h1>{slide.title}</h1>
-          <div className={styles.art} aria-hidden="true">
-            {index === 0 && (
-              <>
-                <IllustrationIcon name="education" />
-                <IllustrationIcon name="justice" />
-                <IllustrationIcon name="transport" />
-              </>
-            )}
-            {index === 1 && (
-              <>
-                <span className={styles.reply}>...</span>
-                <span className={styles.reply}>!</span>
-              </>
-            )}
-            {index === 2 &&
-              [1, 2, 3, 4, 5].map((rank) => (
-                <span key={rank} className={styles.rank}>
-                  {rank}
-                </span>
-              ))}
+        {/* Design (Figma, Dec 29): each slide is a poster with one speech
+            bubble. The Knesset mark sits by the tail on slides 1 and 3. */}
+        {index === 2 && (
+          <span className={styles.knesset} aria-hidden="true">
+            <InterfaceIcon name="house" />
+          </span>
+        )}
+        <div className={styles.speech}>
+          <div className={styles.bubble}>
+            <h1>{slide.title}</h1>
+            <p className={styles.text}>{slide.text}</p>
           </div>
-        </header>
-        <div className={styles.reading}>
-          <div className={styles.progress}>
-            <p dir="ltr" className={styles.position}>
-              {index + 1}/{INTRO_SLIDES.length}
-            </p>
-            {INTRO_SLIDES.map((item, i) => (
-              <span
-                key={item.title}
-                data-active={i <= index}
-                aria-hidden="true"
-              />
-            ))}
-          </div>
-          <p className={styles.text}>{slide.text}</p>
+          <span className={styles.tail} aria-hidden="true" />
+        </div>
+        {index === 0 && (
+          <span className={styles.knesset} aria-hidden="true">
+            <InterfaceIcon name="house" />
+          </span>
+        )}
+        <div className={styles.dots}>
+          <p dir="ltr" className={styles.position}>
+            {index + 1}/{INTRO_SLIDES.length}
+          </p>
+          {INTRO_SLIDES.map((item, i) => (
+            <span
+              key={item.title}
+              data-active={i === index}
+              aria-hidden="true"
+            >
+              <InterfaceIcon name="talkbacks" />
+            </span>
+          ))}
         </div>
       </div>
       <div className={styles.actions}>
@@ -90,7 +84,7 @@ export function IntroStep({ onDone }: { onDone: () => void }) {
           variant="editorial"
           onClick={() => (isLast ? onDone() : go(index + 1))}
         >
-          {isLast ? "בואו נתחיל" : "הבא"}
+          {isLast ? "לישיבות השבוע" : "הבא"}
         </Button>
         {/* From any slide, straight to the next step. */}
         <Button variant="ghost" onClick={onDone}>

@@ -336,3 +336,25 @@
 .banner.banner.banner h1 {
   translate: 0 -0.5625rem;
 }
+
+/* Design: the title banner is a speech bubble again. A small triangle tail,
+   centred under the banner; the banner's height still follows its title. */
+.banner.banner.banner.banner::after {
+  display: block;
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% - 1px);
+  inset-block-end: auto;
+  inline-size: 3.125rem;
+  block-size: 2.875rem;
+  margin-inline: auto;
+  background: var(--brand-blue);
+  mask: none;
+  transform: none;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}
+.banner.banner.banner.banner {
+  margin-block-end: 3rem; /* clear the tail */
+}

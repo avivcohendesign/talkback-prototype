@@ -754,3 +754,197 @@
 .story[data-slide="2"] .rank {
   border: 2px solid var(--brand-ink);
 }
+
+/* ---------- Design (Figma, Dec 29): the intro as three bubble posters ----------
+   One flat colour per slide (red, blue, green) and one big speech bubble with
+   the title and the line under it. Slide 1 and 2 have the tail at the bottom,
+   slide 3 at the top, pointing at the Knesset mark. Ink, never black. */
+.story.story.story[data-slide] {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-block-size: 0;
+  padding: 4.25rem 1.25rem 0;
+  color: var(--brand-ink);
+}
+.bubble {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: 3.5rem 1.875rem 3.5rem 1.5rem;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+  min-block-size: 29rem;
+}
+.bubble h1 {
+  margin: 0;
+  word-spacing: 100vw; /* one word per line, as on the posters */
+  font: 900 3rem/1.2 var(--font-display);
+  letter-spacing: normal;
+}
+.bubble .text {
+  margin: 0;
+  max-inline-size: 17rem;
+  font: 400 1.0625rem/1.45 var(--font-reading);
+  color: inherit;
+}
+.speech {
+  position: relative;
+}
+.tail {
+  position: absolute;
+  background: var(--brand-cream);
+  pointer-events: none;
+}
+.story[data-slide="2"] .tail {
+  background: var(--brand-yellow);
+}
+.knesset {
+  display: block;
+  color: var(--brand-ink);
+  line-height: 0;
+}
+.knesset svg {
+  inline-size: 4.25rem;
+  block-size: 4.25rem;
+}
+.dots {
+  display: flex;
+  justify-content: flex-start; /* RTL: the first slide's bubble is on the right */
+  align-items: center;
+  gap: 0.6rem;
+  margin-block: auto 1.25rem;
+  padding-block-start: var(--space-4);
+}
+.dots .position {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.dots span {
+  display: block;
+  line-height: 0;
+  opacity: 0.35;
+}
+.dots span[data-active="true"] {
+  opacity: 1;
+}
+.dots svg {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+}
+
+/* 1 · Red: the tail drops down to the Knesset mark at the bottom left. */
+.story[data-slide="0"] .bubble {
+  clip-path: none;
+  margin-block-start: 0;
+}
+.story[data-slide="0"] .bubble::before,
+.story[data-slide="1"] .bubble::before,
+.story[data-slide="2"] .bubble::before {
+  content: none;
+}
+.story[data-slide="0"] .bubble {
+  min-block-size: 29.375rem;
+  /* slanted top edge, straight sides */
+  clip-path: polygon(0 5.5%, 100% 0, 97.7% 100%, 4% 100%);
+  overflow: visible;
+}
+.story[data-slide="0"] .tail {
+  inset-block-start: calc(100% - 1px);
+  inset-inline-end: 23.8%;
+  inline-size: 6.625rem;
+  block-size: 7.125rem;
+  clip-path: polygon(18.9% 0, 100% 0, 0 100%);
+}
+.story[data-slide="0"] .knesset {
+  align-self: flex-end; /* RTL: the left side */
+  margin-block-start: 6.5rem;
+  margin-inline-end: 0.75rem;
+}
+
+/* 2 · Blue: the tail drops down on the right. */
+.story[data-slide="1"] .bubble {
+  min-block-size: 31.25rem;
+  clip-path: polygon(2.8% 0, 97.7% 4.4%, 100% 100%, 0 97.6%);
+}
+.story[data-slide="1"] .tail {
+  inset-block-start: calc(100% - 0.4rem);
+  inset-inline-end: 58.4%;
+  inline-size: 6.5625rem;
+  block-size: 7.4rem;
+  clip-path: polygon(0 0, 89.5% 0, 100% 100%);
+}
+
+/* 3 · Green: a yellow bubble, its tail up at the Knesset mark. */
+.story[data-slide="2"] {
+  --tail-up: 5.625rem;
+}
+.story[data-slide="2"] .knesset {
+  align-self: flex-start; /* RTL: the right side */
+  margin-inline-start: 1.875rem;
+  margin-block: 2.25rem 0;
+  color: var(--brand-white);
+}
+.story[data-slide="2"] .knesset svg {
+  inline-size: 4.875rem;
+  block-size: 4.875rem;
+}
+.story[data-slide="2"] .bubble {
+  min-block-size: 24.5rem;
+  background: var(--brand-yellow);
+  clip-path: polygon(0 3%, 100% 0, 97.7% 100%, 3.4% 96%);
+}
+.story[data-slide="2"] .tail {
+  inset-block-end: calc(100% - 0.75rem);
+  inset-inline-end: 45.3%;
+  inline-size: 6.375rem;
+  block-size: calc(var(--tail-up) + 0.25rem);
+  clip-path: polygon(0 100%, 100% 0, 92% 100%);
+}
+
+/* Skip is a quiet word in the top corner (left in Hebrew); the main button is
+   a full-width ink block. */
+.story[data-slide="1"] ~ .actions button + button,
+.story[data-slide="2"] ~ .actions button + button,
+.story[data-slide="1"] .dots,
+.story[data-slide="2"] .dots {
+  color: var(--brand-cream);
+}
+.story[data-slide] + .actions.actions.actions {
+  position: static;
+  padding: 0 1.5rem max(1.25rem, env(safe-area-inset-bottom));
+  border: 0;
+  background: none;
+}
+.story[data-slide] + .actions.actions.actions button:first-of-type {
+  inline-size: 100%;
+  min-block-size: 3.375rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+  font: 400 1.0625rem/1 var(--font-reading);
+}
+.story[data-slide] + .actions.actions.actions button + button {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  min-block-size: var(--target-size);
+  padding-inline: 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: 400 1.0625rem/1 var(--font-reading);
+  text-decoration: none;
+}
+.story[data-slide="2"] .speech {
+  margin-block-start: calc(var(--tail-up) - 0.5rem);
+}
+.story[data-slide="1"] + .actions.actions.actions button + button,
+.story[data-slide="2"] + .actions.actions.actions button + button {
+  color: var(--brand-cream);
+}

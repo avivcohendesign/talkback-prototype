@@ -343,3 +343,22 @@
   font: 700 var(--size-body, 1.0625rem) / 1.4 var(--font-reading);
   color: color-mix(in oklab, var(--brand-ink), transparent 30%);
 }
+
+/* Design: the title banner is a speech bubble again. A small triangle tail,
+   centred under the banner; the banner's height still follows its title. */
+.masthead.masthead.masthead.masthead::after {
+  display: block;
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% - 1px);
+  inset-block-end: auto;
+  inline-size: 3.125rem;
+  block-size: 2.875rem;
+  margin-inline: auto;
+  background: var(--brand-coral);
+  mask: none;
+  transform: none;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}

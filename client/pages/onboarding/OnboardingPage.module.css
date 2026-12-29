@@ -147,3 +147,25 @@
 .page.page.page:has([data-slide="2"]) {
   background: var(--brand-cream);
 }
+
+/* Design (Figma, Dec 29): the intro posters are red, blue and green, full
+   screen, without the logo bar; "דילוג" sits in the top corner instead. */
+.page.page.page.page:has([data-slide="0"]) {
+  background: var(--brand-red);
+}
+.page.page.page.page:has([data-slide="1"]) {
+  background: var(--brand-blue);
+}
+.page.page.page.page:has([data-slide="2"]) {
+  background: var(--brand-green);
+}
+.page.page:has([data-slide]) .top {
+  display: none;
+}
+.step.step.step:has(> [data-slide]) {
+  position: relative;
+  max-inline-size: 34rem;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  margin: 0 auto;
+}

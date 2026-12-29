@@ -501,3 +501,26 @@
   min-block-size: 2.75rem;
   font-weight: 700;
 }
+
+/* Design: the title banner is a speech bubble again. A small triangle tail,
+   centred under the banner; the banner's height still follows its title. */
+.page.page.page > header::after {
+  display: block;
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--ds-banner-h) - 1px);
+  inset-block-end: auto;
+  inline-size: 3.125rem;
+  block-size: 2.875rem;
+  margin-inline: auto;
+  background: var(--banner, var(--brand-green));
+  mask: none;
+  transform: none;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}
+/* Design: the summary under the talkbacks banner starts below its tail. */
+.page.talkbacks.talkbacks > header h1 {
+  margin-block-end: calc(2.875rem + var(--space-3));
+}
