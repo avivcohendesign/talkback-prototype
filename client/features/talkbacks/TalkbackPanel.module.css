@@ -688,3 +688,15 @@
   mask: url(/art/arrow.svg) center / contain no-repeat;
   rotate: 45deg;
 }
+
+/* Design (demo, Dec 29): numbers on the session page in Narkis Block, not
+   Levit, whose figures don't sit well. */
+.choiceCount.choiceCount {
+  font: 700 var(--size-title-sm, 1.375rem) / 1 var(--font-reading);
+  font-size: var(--size-title-sm, 1.375rem) !important;
+  font-variant-numeric: tabular-nums;
+}
+.list.list > li[data-rank]::after {
+  padding-block-start: 0;
+  font: 900 var(--size-title-lg, 3rem) / 1 var(--font-reading);
+}
