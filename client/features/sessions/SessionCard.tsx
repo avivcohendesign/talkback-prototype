@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { TopicIcon } from "../topics/TopicIcon";
 import { illustrationFor } from "../topics/artwork";
 import { ILLUSTRATION_COLOR } from "../topics/colors";
@@ -74,6 +74,39 @@ export function SessionList({
   const today = israelToday(new Date());
   const [picked, setPicked] = useState<string | undefined>();
   const [dir, setDir] = useState<"next" | "back" | undefined>();
+  const pickerRef = useRef<HTMLDivElement>(null);
+  // Design (Dec 29): the page banner's tail points at the chosen day. The
+  // page reads --day-tail, the tail's distance from the banner's start edge.
+  useLayoutEffect(() => {
+    const picker = pickerRef.current;
+    const page = picker?.closest("main");
+    if (!picker || !page) return;
+    const aim = () => {
+      const day = picker.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!day) return;
+      const box = page.getBoundingClientRect();
+      const at = day.getBoundingClientRect();
+      const half = picker.getBoundingClientRect();
+      const center = Math.min(
+        Math.max(at.left + at.width / 2, half.left + 25),
+        half.right - 25,
+      );
+      page.style.setProperty("--day-tail", `${box.right - center}px`);
+    };
+    aim();
+    picker.addEventListener("scroll", aim, { passive: true });
+    window.addEventListener("resize", aim);
+    return () => {
+      picker.removeEventListener("scroll", aim);
+      window.removeEventListener("resize", aim);
+    };
+  });
+  useLayoutEffect(() => {
+    const page = pickerRef.current?.closest("main");
+    return () => {
+      page?.style.removeProperty("--day-tail");
+    };
+  }, []);
   if (pickDay && entries.length > 0) {
     // Every working day (Sunday to Thursday) of each week the list reaches,
     // even with no sessions; Friday and Saturday only when they have one.
@@ -104,7 +137,12 @@ export function SessionList({
     return (
       <div className={styles.days} data-pick-day="">
         {/* One row of days; it scrolls sideways into the next week. */}
-        <div className={styles.dayPicker} role="tablist" aria-label="ימי השבוע">
+        <div
+          ref={pickerRef}
+          className={styles.dayPicker}
+          role="tablist"
+          aria-label="ימי השבוע"
+        >
           {order.map((date, i) => {
             const at = dayAt(date);
             const dayRows = days.get(date) ?? [];
@@ -113,11 +151,18 @@ export function SessionList({
                 key={date}
                 ref={
                   date === current
-                    ? (el) =>
-                        el?.scrollIntoView({
-                          block: "nearest",
-                          inline: "center",
-                        })
+                    ? (el) => {
+                        // Bring the chosen day to the middle of the row,
+                        // without moving the page.
+                        const row = el?.parentElement;
+                        if (!el || !row) return;
+                        row.scrollTo({
+                          left:
+                            el.offsetLeft -
+                            (row.clientWidth - el.offsetWidth) / 2,
+                          behavior: "smooth",
+                        });
+                      }
                     : undefined
                 }
                 type="button"

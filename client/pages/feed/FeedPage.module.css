@@ -363,3 +363,20 @@
   margin-block: 0 var(--space-6, 1.5rem);
   font-size: var(--text-base);
 }
+/* Design (Dec 29): on the week page the tail moves to point at the chosen
+   day; --day-tail is the centre of that day, set by the day picker. */
+.feed:has([data-pick-day]) .banner.banner.banner.banner::after {
+  inset-inline: calc(var(--day-tail, 50%) - 1.5625rem) auto;
+  margin-inline: 0;
+  transition: inset-inline-start 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed:has([data-pick-day]) .banner.banner.banner.banner::after {
+    transition: none;
+  }
+}
+/* The moving tail must never widen the page sideways. clip, not hidden, so
+   the sticky banner keeps working. */
+.feed:has([data-pick-day]) {
+  overflow-x: clip;
+}

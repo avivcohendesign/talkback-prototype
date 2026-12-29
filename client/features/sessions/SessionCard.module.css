@@ -611,3 +611,6 @@
   color: var(--brand-ink);
   font-size: 1rem;
 }
+.dayPicker {
+  position: relative; /* offsetParent for centring the chosen day */
+}
