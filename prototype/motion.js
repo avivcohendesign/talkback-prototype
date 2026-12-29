@@ -456,7 +456,7 @@
     if (t === "ההצעה פורסמה." && backdrop) closeSheet(composer());
   }
 
-  // ---- 5. Touch: swipe between days, pull to refresh ---------------------
+  // ---- 5. Touch: pull to refresh ---------------------
   var ptr = document.createElement("div");
   ptr.className = "tb-ptr";
   ptr.setAttribute("aria-hidden", "true");
@@ -477,11 +477,6 @@
 
   var touch = null;
   var refreshing = false;
-  function days() {
-    var m = main();
-    var list = m && m.querySelector('[class*="_days_"]');
-    return list ? Array.prototype.slice.call(list.children) : [];
-  }
   function onStart(e) {
     if (e.touches.length !== 1 || backdrop || refreshing) return;
     if (e.target.closest && e.target.closest('[class*="_poster_"], input, textarea, select, [data-tb-sheet="open"], [role="dialog"]'))
@@ -502,7 +497,7 @@
     if (!touch.axis) {
       if (Math.abs(touch.dx) < 10 && Math.abs(touch.dy) < 10) return;
       touch.axis = Math.abs(touch.dx) > Math.abs(touch.dy) * 1.3 ? "x" : "y";
-      if (touch.axis === "x" && (!days().length || e.target.closest('[class*="_story_"]'))) {
+      if (touch.axis === "x") {
         touch = null;
         return;
       }
@@ -512,15 +507,13 @@
       }
     }
     e.preventDefault();
-    if (touch.axis === "y") pull(touch.dy);
-    else drag(touch.dx);
+    pull(touch.dy);
   }
   function onEnd() {
     if (!touch) return;
     var t = touch;
     touch = null;
     if (t.axis === "y") release(t.dy);
-    else if (t.axis === "x") swipe(t.dx);
   }
   document.addEventListener("touchstart", onStart, { passive: true });
   document.addEventListener("touchmove", onMove, { passive: false });
@@ -583,68 +576,6 @@
       if (m && !REDUCE)
         m.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 420, easing: "ease-out" });
     }, 1300);
-  }
-
-  function drag(dx) {
-    var list = days()[0] && days()[0].parentElement;
-    if (list) list.style.transform = "translateX(" + dx * 0.35 + "px)";
-  }
-  function swipe(dx) {
-    var all = days();
-    var list = all[0] && all[0].parentElement;
-    if (!list) return;
-    var back = list.style.transform;
-    list.style.transform = "";
-    if (Math.abs(dx) < 60) {
-      if (back)
-        list.animate([{ transform: back }, { transform: "none" }], {
-          duration: 260,
-          easing: "cubic-bezier(0.2, 0.9, 0.3, 1)",
-        });
-      return;
-    }
-    // Hebrew reads right to left: the next day lies to the left, so a
-    // swipe to the right brings it in.
-    var dir = dx > 0 ? 1 : -1;
-    var offset = BAR + 12;
-    var idx = 0;
-    all.forEach(function (s, i) {
-      if (s.getBoundingClientRect().top - offset <= 4) idx = i;
-    });
-    var next = Math.max(0, Math.min(all.length - 1, idx + dir));
-    if (next === idx) {
-      list.animate(
-        [{ transform: back || "none" }, { transform: "translateX(" + dir * 14 + "px)" }, { transform: "none" }],
-        { duration: 320, easing: "ease-out" },
-      );
-      return;
-    }
-    var target = all[next];
-    var top = scrollY + target.getBoundingClientRect().top - offset;
-    if (!REDUCE) {
-      list.animate(
-        [
-          { transform: back || "none", opacity: 1 },
-          { transform: "translateX(" + dir * 40 + "%)", opacity: 0, offset: 0.4 },
-          { transform: "translateX(" + -dir * 30 + "%)", opacity: 0, offset: 0.41 },
-          { transform: "none", opacity: 1 },
-        ],
-        { duration: 560, easing: "cubic-bezier(0.3, 0.7, 0.3, 1)" },
-      );
-      setTimeout(function () {
-        scrollTo({ top: Math.max(0, top), behavior: "auto" });
-      }, 225);
-    } else scrollTo({ top: Math.max(0, top) });
-    var label = target.querySelector("time");
-    if (label && !REDUCE)
-      label.animate(
-        [
-          { transform: "scale(1)" },
-          { transform: "scale(1.12)", offset: 0.5 },
-          { transform: "scale(1)" },
-        ],
-        { duration: 500, delay: 380, easing: "ease-out" },
-      );
   }
 
   // ---- Watching the page --------------------------------------------------
