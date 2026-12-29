@@ -51,7 +51,7 @@ export default function CommitteeDetailPage() {
             what="הישיבות"
             isEmpty={(sessions) => sessions.length === 0}
             empty={
-              <EmptyPoster title="אין ישיבות בקרוב" tone="yellow">
+              <EmptyPoster title="אין ישיבות בקרוב" tone="red">
                 כשהוועדה תקבע ישיבה חדשה, היא תופיע כאן.
               </EmptyPoster>
             }

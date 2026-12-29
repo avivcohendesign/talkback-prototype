@@ -12,7 +12,7 @@ export function EmptyPoster({
 }: {
   title: string;
   children?: ReactNode;
-  tone?: "blue" | "pink" | "yellow" | "green";
+  tone?: "blue" | "red" | "pink" | "yellow" | "green";
 }) {
   return (
     <div className={styles.poster} data-tone={tone}>

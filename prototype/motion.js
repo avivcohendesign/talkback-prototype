@@ -235,11 +235,8 @@
   addEventListener("scroll", onScroll, { passive: true });
 
   // ---- 3. Voting: a bubble pops up and the count rolls -------------------
-  var VOTE_COLOR = {
-    "תומך/ת": "var(--brand-pink, #ee7bcb)",
-    "מתנגד/ת": "var(--brand-coral, #fd5c57)",
-    "לא בטוח/ה": "var(--brand-yellow, #fcd37b)",
-  };
+  // One job per colour: the pop is pink ("now") whatever the choice.
+  var VOTE_COLOR = {};
   document.addEventListener("click", function (e) {
     var btn = e.target.closest && e.target.closest("button[aria-pressed]");
     if (!btn || REDUCE || btn.getAttribute("aria-pressed") === "true") return;
@@ -248,7 +245,7 @@
     var x = e.clientX || r.left + r.width / 2,
       y = e.clientY || r.top + r.height / 2;
     var label = btn.textContent.trim();
-    var color = VOTE_COLOR[label] || VOTE_COLOR["תומך/ת"];
+    var color = VOTE_COLOR[label] || "var(--brand-pink, #ee7bcb)";
     var pop = document.createElement("div");
     pop.className = "tb-pop";
     pop.textContent = "+1";
@@ -506,7 +503,7 @@
   ptr.className = "tb-ptr";
   ptr.setAttribute("aria-hidden", "true");
   var BUBBLE = "M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z";
-  var COLORS = ["#3766e6", "#ee7bcb", "#fd5c57", "#fcd37b", "#007c40", "#3766e6", "#fcd37b", "#ee7bcb"];
+  var COLORS = ["#3766e6", "#3766e6", "#3766e6", "#3766e6", "#3766e6", "#ee7bcb", "#3766e6", "#3766e6"];
   var svg = '<svg viewBox="0 0 95 56">';
   for (var i = 0; i < 8; i++)
     svg +=

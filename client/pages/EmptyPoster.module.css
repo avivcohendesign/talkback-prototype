@@ -15,6 +15,12 @@
   --bubble: var(--brand-cream);
   --bubble-accent: var(--brand-blue);
 }
+.poster[data-tone="red"] {
+  background: var(--brand-coral);
+  color: var(--brand-ink);
+  --bubble: var(--brand-cream);
+  --bubble-accent: var(--brand-ink);
+}
 .poster[data-tone="yellow"] {
   background: var(--brand-yellow);
   color: var(--brand-ink);

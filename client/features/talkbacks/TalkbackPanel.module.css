@@ -626,9 +626,6 @@
   font: 900 var(--size-title-lg, 3rem) / 1 var(--font-titles, var(--font-display));
   pointer-events: none;
 }
-.list.list > li[data-rank="1"]::after {
-  background: var(--brand-pink);
-}
 
 /* Design (demo, Dec 29): the vote is a three-part switch. Each part shows
    its count above its label; my choice fills with cream. While voting is
@@ -677,7 +674,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--brand-blue);
+  color: var(--brand-ink);
   font-weight: 900;
 }
 .participation.participation.participation a[href$="/report"]::after {

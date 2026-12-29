@@ -486,3 +486,19 @@ button.settingsLink {
 .popup .panel > button.settingsLink.settingsLink:first-child::after {
   rotate: -135deg;
 }
+
+/* One job per colour: tomorrow is "now" (pink), a signed report belongs to
+   the sessions (blue), the top five is yellow. New ones: the pink badge. */
+.popup .item[data-type="reminder_24h"]::before {
+  background: var(--brand-pink);
+  color: var(--brand-ink);
+}
+.popup .item[data-type="report_locked"]::before,
+.popup .item[data-type="weekly_digest"]::before {
+  background: var(--brand-blue);
+  color: var(--brand-cream);
+}
+.badge.badge {
+  background-color: var(--brand-pink);
+  color: var(--brand-ink);
+}

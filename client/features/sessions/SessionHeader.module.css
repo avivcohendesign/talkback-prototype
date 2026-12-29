@@ -318,3 +318,27 @@
 .jump.jump:is(:hover, :focus-visible) {
   text-decoration: none;
 }
+
+/* One job per colour: cancelled navy, updated with the pink "new" dot. */
+.badges.badges .badgeCancelled {
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+}
+.badges.badges .badgeUpdated {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+}
+.badges.badges .badgeUpdated::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--brand-pink);
+}
+.jump.jump[data-compose] {
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+}

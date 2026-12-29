@@ -42,8 +42,6 @@ function leftText(ms: number) {
   return `נשארו ${Math.max(1, Math.round(ms / 60_000))} דקות להצביע`;
 }
 
-const BUBBLE = "M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z";
-
 const dayLabel = new Intl.DateTimeFormat("he-IL", {
   timeZone: ISRAEL_TIME_ZONE,
   weekday: "long",
@@ -68,17 +66,9 @@ export function SessionList({
     <div className={styles.days}>
       {[...days].map(([date, rows]) => (
         <section key={date}>
-          <div className={styles.dayHead}>
-            <time className={styles.date} dir="auto" dateTime={date}>
-              {dayLabel.format(new Date(rows[0].starts_at))}
-            </time>
-            <span className={styles.dayCount}>
-              <svg viewBox="0 0 20 25" aria-hidden="true">
-                <path d={BUBBLE} />
-              </svg>
-              {rows.length === 1 ? "ישיבה אחת" : `${rows.length} ישיבות`}
-            </span>
-          </div>
+          <time className={styles.date} dir="auto" dateTime={date}>
+            {dayLabel.format(new Date(rows[0].starts_at))}
+          </time>
           <ul className={styles.list}>
             {rows.map((session) => (
               <li key={session.id}>

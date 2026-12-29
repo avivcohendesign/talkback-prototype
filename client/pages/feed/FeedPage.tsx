@@ -70,7 +70,7 @@ export default function FeedPage() {
       what="הישיבות"
       isEmpty={(sessions) => sessions.length === 0}
       empty={
-        <EmptyPoster title="אין ישיבות כאלה" tone="yellow">
+        <EmptyPoster title="אין ישיבות כאלה">
           אין ישיבות שמתאימות לסינון שנבחר. אפשר לשנות את הסינון ולנסות שוב.
         </EmptyPoster>
       }

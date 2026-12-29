@@ -174,7 +174,7 @@ html.tb-motion [class*="_counts_"] span {
 html.tb-motion [data-tb-sheet="closed"] {
   cursor: pointer;
   padding: 0 !important;
-  background: var(--brand-blue) !important;
+  background: var(--brand-ink) !important;
   color: var(--brand-cream) !important;
   border: 0 !important;
   box-shadow: none !important;

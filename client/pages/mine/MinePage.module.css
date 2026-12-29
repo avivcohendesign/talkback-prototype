@@ -488,3 +488,12 @@
 .voice.voice {
   margin-block: var(--space-4);
 }
+
+/* One job per colour: achievements are yellow. */
+.voice.voice {
+  background: var(--brand-yellow);
+}
+/* Red is the committees: sign-out is navy. */
+.settings.settings .signOut {
+  color: var(--brand-ink);
+}

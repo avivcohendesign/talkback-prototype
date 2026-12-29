@@ -391,29 +391,6 @@
   clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
 
-/* Design (demo): the day heading carries its count, with a small bubble. */
-.dayHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin-block-end: var(--space-4);
-}
-.dayHead .date.date {
-  margin-block-end: 0;
-}
-.dayCount {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--brand-ink);
-}
-.dayCount svg {
-  inline-size: 0.95rem;
-  block-size: auto;
-  fill: var(--brand-blue);
-}
-
 /* Design (demo): a session happening now. */
 .meta > .live.live {
   display: inline-flex;
@@ -475,4 +452,27 @@
   .bar::before {
     animation: none;
   }
+}
+
+/* Design (demo, Dec 29): one job per colour. Red is the committees, so a
+   cancelled session is navy; an update is news, so it gets the pink dot. */
+.meta > .cancelled.cancelled {
+  border: 0;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+}
+.meta > .updated.updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 0;
+  background: var(--brand-white);
+  color: var(--brand-ink);
+}
+.meta > .updated.updated::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--brand-pink);
 }
