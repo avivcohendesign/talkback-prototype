@@ -74,68 +74,130 @@ export function SessionList({
   const today = israelToday(new Date());
   const [picked, setPicked] = useState<string | undefined>();
   const [dir, setDir] = useState<"next" | "back" | undefined>();
-  if (pickDay && entries.length > 1) {
+  if (pickDay && entries.length > 0) {
+    // Every working day (Sunday to Thursday) of each week the list reaches,
+    // even with no sessions; Friday and Saturday only when they have one.
     const keys = entries.map(([date]) => date);
+    const first = keys[0] < today ? keys[0] : today;
+    const last = keys[keys.length - 1] > today ? keys[keys.length - 1] : today;
+    const weeks: string[][] = [];
+    const cursor = dayAt(first);
+    cursor.setUTCDate(cursor.getUTCDate() - cursor.getUTCDay());
+    for (
+      ;
+      cursor.toISOString().slice(0, 10) <= last || cursor.getUTCDay() !== 0;
+    ) {
+      const key = cursor.toISOString().slice(0, 10);
+      if (cursor.getUTCDay() === 0) weeks.push([]);
+      if (cursor.getUTCDay() < 5 || days.has(key))
+        weeks[weeks.length - 1].push(key);
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+    }
+    const order = weeks.flat();
     const current =
-      picked && keys.includes(picked)
+      picked && order.includes(picked)
         ? picked
         : keys.includes(today)
           ? today
-          : keys[0];
+          : (keys.find((key) => key > today) ?? keys[0]);
     const rows = days.get(current) ?? [];
     return (
       <div className={styles.days} data-pick-day="">
-        <div className={styles.dayPicker} role="tablist" aria-label="ימי השבוע">
-          {entries.map(([date, dayRows]) => {
-            const at = new Date(dayRows[0].starts_at);
-            return (
-              <button
-                key={date}
-                type="button"
-                role="tab"
-                aria-selected={date === current}
-                aria-label={dayLabel.format(at)}
-                data-today={date === today ? "" : undefined}
-                className={styles.daySquare}
-                onClick={() => {
-                  setDir(keys.indexOf(date) > keys.indexOf(current) ? "next" : "back");
-                  setPicked(date);
-                }}
-              >
-                <span className={styles.dayLetter}>
-                  {dayLetter.format(at).replace("יום ", "")}
-                </span>
-                <span className={styles.dayDate}>{dayOfMonth.format(at)}</span>
-                {/* One dot per topic discussed that day, in the topic's colour. */}
-                <span className={styles.dayDots} aria-hidden="true">
-                  {[...new Set(dayRows.flatMap((row) => row.topic_ids ?? []))]
-                    .slice(0, 3)
-                    .map((id) => (
-                      <i
-                        key={id}
-                        style={{
-                          background:
-                            ILLUSTRATION_COLOR[illustrationFor(id)] ??
-                            "var(--brand-ink)",
-                        }}
-                      />
-                    ))}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <section key={current} role="tabpanel" data-dir={dir} className={styles.dayPanel}>
+        {weeks.map((week, w) => (
+          <div key={week[0]} className={styles.dayWeek}>
+            {weeks.length > 1 && (
+              <p className={styles.dayWeekLabel}>
+                {week.includes(today)
+                  ? "השבוע"
+                  : w > 0 && weeks[w - 1].includes(today)
+                    ? "שבוע הבא"
+                    : `השבוע של ${dayMonth.format(dayAt(week[0]))}`}
+              </p>
+            )}
+            <div
+              className={styles.dayPicker}
+              role="tablist"
+              aria-label="ימי השבוע"
+            >
+              {week.map((date) => {
+                const at = dayAt(date);
+                const dayRows = days.get(date) ?? [];
+                return (
+                  <button
+                    key={date}
+                    type="button"
+                    role="tab"
+                    aria-selected={date === current}
+                    aria-label={dayLabel.format(at)}
+                    data-today={date === today ? "" : undefined}
+                    data-past={date < today ? "" : undefined}
+                    data-empty={dayRows.length ? undefined : ""}
+                    className={styles.daySquare}
+                    onClick={() => {
+                      setDir(
+                        order.indexOf(date) > order.indexOf(current)
+                          ? "next"
+                          : "back",
+                      );
+                      setPicked(date);
+                    }}
+                  >
+                    <span className={styles.dayLetter}>
+                      {dayLetter.format(at).replace("יום ", "")}
+                    </span>
+                    <span className={styles.dayDate}>
+                      {dayOfMonth.format(at)}
+                    </span>
+                    {/* One dot per topic discussed that day, in the topic's colour. */}
+                    <span className={styles.dayDots} aria-hidden="true">
+                      {[
+                        ...new Set(
+                          dayRows.flatMap((row) => row.topic_ids ?? []),
+                        ),
+                      ]
+                        .slice(0, 3)
+                        .map((id) => (
+                          <i
+                            key={id}
+                            style={{
+                              background:
+                                ILLUSTRATION_COLOR[illustrationFor(id)] ??
+                                "var(--brand-ink)",
+                            }}
+                          />
+                        ))}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+        <section
+          key={current}
+          role="tabpanel"
+          data-dir={dir}
+          className={styles.dayPanel}
+        >
           <time className={styles.date} dir="auto" dateTime={current}>
-            {dayLabel.format(new Date(rows[0].starts_at))}
+            {dayLabel.format(dayAt(current))}
           </time>
-          <ul className={styles.list}>
-            {rows.map((session) => (
-              <li key={session.id}>
-                <SessionCard session={session} asOf={asOf} topics={topics} interests={interests} />
-              </li>
-            ))}
-          </ul>
+          {rows.length ? (
+            <ul className={styles.list}>
+              {rows.map((session) => (
+                <li key={session.id}>
+                  <SessionCard
+                    session={session}
+                    asOf={asOf}
+                    topics={topics}
+                    interests={interests}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={styles.dayEmpty}>אין ישיבות להצגה ביום הזה.</p>
+          )}
         </section>
       </div>
     );
@@ -150,7 +212,12 @@ export function SessionList({
           <ul className={styles.list}>
             {rows.map((session) => (
               <li key={session.id}>
-                <SessionCard session={session} asOf={asOf} topics={topics} interests={interests} />
+                <SessionCard
+                  session={session}
+                  asOf={asOf}
+                  topics={topics}
+                  interests={interests}
+                />
               </li>
             ))}
           </ul>
@@ -163,11 +230,23 @@ const dayLetter = new Intl.DateTimeFormat("he-IL", {
   weekday: "short",
   timeZone: ISRAEL_TIME_ZONE,
 });
+const dayMonth = new Intl.DateTimeFormat("he-IL", {
+  day: "numeric",
+  month: "numeric",
+  timeZone: ISRAEL_TIME_ZONE,
+});
+/** Noon UTC on an Israel calendar date ("YYYY-MM-DD"): the same date in Israel. */
+const dayAt = (date: string) => new Date(`${date}T12:00:00Z`);
 const dayOfMonth = new Intl.DateTimeFormat("he-IL", {
   day: "numeric",
   timeZone: ISRAEL_TIME_ZONE,
 });
-export function SessionCard({ session, asOf, topics = [], interests }: SessionCardProps) {
+export function SessionCard({
+  session,
+  asOf,
+  topics = [],
+  interests,
+}: SessionCardProps) {
   const updated =
     session.change_state === "updated" && asOf < Date.parse(session.starts_at);
   const date = formatSessionDate(session.starts_at);
@@ -198,8 +277,8 @@ export function SessionCard({ session, asOf, topics = [], interests }: SessionCa
 
   const matches = Boolean(
     interests &&
-      (session.topic_ids?.some((id) => interests.topic_ids.includes(id)) ||
-        interests.committee_ids.includes(session.committee_id)),
+    (session.topic_ids?.some((id) => interests.topic_ids.includes(id)) ||
+      interests.committee_ids.includes(session.committee_id)),
   );
 
   return (
@@ -269,7 +348,10 @@ export function SessionCard({ session, asOf, topics = [], interests }: SessionCa
               className={styles.bar}
               aria-hidden="true"
               style={{
-                ["--fill" as string]: Math.min(1, Math.max(0.04, 1 - left / WINDOW)),
+                ["--fill" as string]: Math.min(
+                  1,
+                  Math.max(0.04, 1 - left / WINDOW),
+                ),
               }}
             />
           </div>
