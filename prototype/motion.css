@@ -201,7 +201,7 @@ html.tb-motion [data-tb-sheet="open"] {
   overflow: auto;
   overscroll-behavior: contain;
   padding: 2.25rem 1.375rem calc(1.5rem + env(safe-area-inset-bottom)) !important;
-  border-radius: 1.5rem 1.5rem 0 0 !important;
+  border-radius: 0 !important;
   background: var(--brand-cream) !important;
   box-shadow:
     0 -0.5rem 2rem rgb(33 22 74 / 0.18),
