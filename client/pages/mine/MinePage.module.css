@@ -465,3 +465,26 @@
 .voice dl dd {
   order: -1;
 }
+
+/* Design (demo, Dec 29): one tidy profile card under the banner, no
+   outlines, the single shortcut link gone, even gaps between the blocks. */
+.page.page > header + .profile.profile {
+  margin-block-start: var(--space-4);
+}
+.profile.profile {
+  padding: 1rem;
+  background: var(--brand-cream);
+}
+.avatar.avatar {
+  border: 0;
+}
+.tile.tile {
+  border: 0;
+  margin-block-start: var(--space-4);
+}
+.shortcuts.shortcuts {
+  display: none;
+}
+.voice.voice {
+  margin-block: var(--space-4);
+}

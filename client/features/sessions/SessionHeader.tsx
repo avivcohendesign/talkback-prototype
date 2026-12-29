@@ -4,6 +4,7 @@ import type { ChangedField, SessionDetail } from "@shared/schemas/sessions";
 import { useState } from "react";
 import { QueryState } from "../../components";
 import { formatSessionDate } from "../../lib/dates";
+import { reportLockAt } from "@shared/participation";
 import { useSession } from "./hooks";
 import styles from "./SessionHeader.module.css";
 
@@ -35,18 +36,48 @@ function SessionHeaderView({ session }: { session: SessionDetail }) {
   const showUpdated =
     !session.is_cancelled && session.change_state === "updated" && notStarted;
 
+  // Design (demo): the big title is what the session is about; the
+  // committee is a small line above it.
+  const topic = session.items.find((item) => !item.removed_at)?.name;
+  const left = reportLockAt(session.starts_at).getTime() - now;
+  const open = !session.is_cancelled && !session.report_status && left > 0;
+  const hours = Math.floor(left / 3_600_000);
+  const leftText =
+    hours >= 48
+      ? `נשארו ${Math.floor(hours / 24)} ימים להציע ולהצביע`
+      : hours >= 2
+        ? `נשארו ${hours} שעות להציע ולהצביע`
+        : hours >= 1
+          ? "נשארה שעה להציע ולהצביע"
+          : `נשארו ${Math.max(1, Math.round(left / 60_000))} דקות להציע ולהצביע`;
+
   return (
     <header className={styles.header}>
-      <h1 className={styles.committee}>
-        <Link to={`/committees/${session.committee_id}`}>
+      {topic ? (
+        <Link
+          className={styles.eyebrow}
+          to={`/committees/${session.committee_id}`}
+        >
           {session.committee_name}
         </Link>
+      ) : null}
+      <h1 className={styles.committee} data-topic={topic ? "" : undefined}>
+        {topic ?? (
+          <Link to={`/committees/${session.committee_id}`}>
+            {session.committee_name}
+          </Link>
+        )}
       </h1>
+      {open ? <p className={styles.left}>{leftText}</p> : null}
       <time dateTime={session.starts_at}>
         {formatSessionDate(session.starts_at)}
       </time>
-      <a className={styles.jump} href="#talkbacks-heading">
-        מה חשוב שידונו?
+      <a
+        className={styles.jump}
+        href="#talkbacks-heading"
+        data-compose={open ? "" : undefined}
+      >
+        {open ? "לכתוב נקודה" : "מה חשוב שידונו?"}
       </a>
 
       <div className={styles.badges}>

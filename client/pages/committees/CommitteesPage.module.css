@@ -332,3 +332,14 @@
     display: none;
   }
 }
+
+/* Design (demo, Dec 29): the committee's type is a plain line, not an
+   outlined tag. */
+.detail.detail > div > p {
+  min-block-size: 0;
+  margin: 0 0 var(--space-1);
+  padding: 0;
+  border: 0;
+  font: 700 var(--size-body, 1.0625rem) / 1.4 var(--font-reading);
+  color: color-mix(in oklab, var(--brand-ink), transparent 30%);
+}

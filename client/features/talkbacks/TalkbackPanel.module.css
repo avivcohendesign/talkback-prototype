@@ -629,3 +629,62 @@
 .list.list > li[data-rank="1"]::after {
   background: var(--brand-pink);
 }
+
+/* Design (demo, Dec 29): the vote is a three-part switch. Each part shows
+   its count above its label; my choice fills with cream. While voting is
+   open the counts live in the switch, so the row of counts above it hides. */
+.suggestion.suggestion .counts.counts:has(+ .choices[role="group"]) {
+  display: none;
+}
+.suggestion.suggestion .choices[role="group"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-block-start: var(--space-4);
+}
+.suggestion.suggestion .choices .choice.choice,
+.suggestion.suggestion .choices .choice.choice + .choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-block-size: 4.25rem;
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  background: color-mix(in oklab, var(--on-bubble), transparent 86%);
+  color: var(--on-bubble);
+  text-decoration: none;
+}
+.suggestion.suggestion .choices .choice .mark {
+  display: none;
+}
+.choiceCount {
+  display: inline-block;
+  font: 900 var(--size-title-sm, 1.375rem) / 1 var(--font-titles, var(--font-display));
+  font-size: var(--size-title-sm, 1.375rem) !important;
+}
+.suggestion.suggestion .choices .choice.choice[aria-pressed="true"] {
+  background: var(--on-bubble);
+  color: var(--bubble);
+}
+
+/* Design (demo, Dec 29): the report is a quiet link with our arrow, not an
+   outlined button. */
+.participation.participation.participation a[href$="/report"] {
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-blue);
+  font-weight: 900;
+}
+.participation.participation.participation a[href$="/report"]::after {
+  content: "";
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: url(/art/arrow.svg) center / contain no-repeat;
+  rotate: 45deg;
+}

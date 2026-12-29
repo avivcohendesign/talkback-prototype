@@ -259,3 +259,62 @@
   inline-size: var(--ds-tail-w);
   block-size: var(--ds-tail-h);
 }
+
+/* ---------- Design (demo, Dec 29): what the session is about ----------
+   The committee is a small line; the first agenda item is the title, in the
+   small title size so a long one stays short. Under it, the time left to take
+   part, and the one action: writing a point. */
+.header.header > .eyebrow {
+  order: 3;
+  margin-block: var(--space-2) 0;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.committee.committee[data-topic] {
+  order: 3;
+  margin-block: var(--space-2) var(--space-3);
+  font: 900 var(--size-title-sm, 1.375rem) / 1.15 var(--font-titles, var(--font-display));
+  font-size: var(--size-title-sm, 1.375rem) !important;
+}
+.header.header > .left {
+  order: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+.header.header > .left::before {
+  content: "";
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 50%;
+  background: var(--brand-pink);
+}
+.jump.jump[data-compose] {
+  background: var(--brand-cream);
+  color: var(--brand-blue);
+  border: 0;
+}
+/* No outlined tags in the banner either: a soft cream block. */
+.badges.badges span {
+  border: 0;
+  background: color-mix(in oklab, var(--brand-cream), transparent 82%);
+  color: var(--brand-cream);
+  padding: 0.125rem 0.5rem;
+}
+.badges.badges .badgeCancelled,
+.badges.badges .badgeUpdated {
+  color: var(--brand-ink);
+}
+.badges.badges .badgeCancelled {
+  background: var(--brand-coral);
+}
+.badges.badges .badgeUpdated {
+  background: var(--brand-yellow);
+}
+.jump.jump,
+.jump.jump:is(:hover, :focus-visible) {
+  text-decoration: none;
+}

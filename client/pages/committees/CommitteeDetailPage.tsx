@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { InterfaceIcon } from "../../components/InterfaceIcon";
+import { EmptyPoster } from "../EmptyPoster";
 import styles from "./CommitteesPage.module.css";
 import { israelToday, parseKnessetId } from "@shared/knesset";
 import { useParams } from "react-router";
@@ -49,7 +50,11 @@ export default function CommitteeDetailPage() {
             query={sessionsQuery}
             what="הישיבות"
             isEmpty={(sessions) => sessions.length === 0}
-            empty={<p>אין ישיבות קרובות לוועדה הזו.</p>}
+            empty={
+              <EmptyPoster title="אין ישיבות בקרוב" tone="yellow">
+                כשהוועדה תקבע ישיבה חדשה, היא תופיע כאן.
+              </EmptyPoster>
+            }
           >
             {(sessions) => (
               <SessionList

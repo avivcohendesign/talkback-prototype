@@ -345,7 +345,7 @@
     );
   }
   function watchCounts() {
-    document.querySelectorAll('[class*="_counts_"] span').forEach(function (s) {
+    document.querySelectorAll('[class*="_counts_"] span, [class*="_choiceCount_"]').forEach(function (s) {
       if (!lastText.has(s)) lastText.set(s, s.textContent);
     });
   }
@@ -364,6 +364,14 @@
     },
     true,
   );
+  // The banner's "לכתוב נקודה" opens the sheet straight away.
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-compose]");
+    var c = a && composer();
+    if (!c || c.getAttribute("data-tb-sheet") !== "closed") return;
+    e.preventDefault();
+    openSheet(c);
+  });
   function composer() {
     return document.querySelector('[class*="_composer_"]');
   }
