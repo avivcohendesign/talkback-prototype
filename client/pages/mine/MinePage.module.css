@@ -444,7 +444,7 @@
   flex-direction: column-reverse;
   gap: 0.375rem;
   padding-block-start: 0.625rem;
-  border-block-start: 3px solid var(--brand-ink);
+  border-block-start: 0; /* Design: no lines */
 }
 .voice dd {
   margin: 0;

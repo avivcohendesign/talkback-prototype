@@ -535,4 +535,5 @@ button.settingsLink {
 }
 .popup.popup.popup.popup > h2 {
   position: relative;
+  margin-block-end: 2rem; /* clear the tail */
 }

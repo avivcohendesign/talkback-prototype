@@ -169,3 +169,8 @@
   grid-template-rows: 1fr auto;
   margin: 0 auto;
 }
+
+/* Design: no outlines; the top bar has no line under it. */
+.top.top {
+  border-block-end: 0;
+}

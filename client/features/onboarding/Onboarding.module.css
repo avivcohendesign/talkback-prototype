@@ -968,3 +968,8 @@
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   pointer-events: none;
 }
+
+/* Design: no outlines; the topics action bar has no line above it. */
+.catalog + .actions.actions.actions {
+  border-block-start: 0;
+}

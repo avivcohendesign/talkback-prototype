@@ -234,3 +234,20 @@ a:hover {
     display: none !important;
   }
 }
+
+/* Design (Dec 29): no outlines anywhere in the app. Buttons, fields and
+   check boxes are flat fills; an error still shows its red border, and
+   keyboard focus on buttons and links still shows the focus ring. */
+:is(button, input, textarea, select, [role="checkbox"]):not([aria-invalid="true"]) {
+  border-color: transparent !important;
+}
+:is(input, textarea):focus,
+:is(input, textarea):focus-visible {
+  outline: none !important;
+}
+:is(input, textarea) {
+  background-color: var(--brand-white);
+}
+[role="checkbox"]:not([data-checked]) {
+  background-color: rgb(255 255 255 / 0.7);
+}

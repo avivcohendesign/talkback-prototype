@@ -219,3 +219,10 @@
 .form.form.form {
   margin-block-start: calc(2.875rem + var(--space-4)); /* clear the tail */
 }
+
+/* Design: no lines around "או במייל". */
+.divider.divider > :first-child,
+.divider.divider > :last-child {
+  border-color: transparent;
+  visibility: hidden;
+}
