@@ -414,21 +414,6 @@
   fill: var(--brand-blue);
 }
 
-/* Design (demo): each committee keeps one colour, shown as a small square. */
-.meta > .committee.committee {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 0;
-  padding: 0;
-}
-.committeeMark {
-  flex: none;
-  inline-size: 0.75rem;
-  block-size: 0.75rem;
-  background: var(--committee, var(--brand-blue));
-}
-
 /* Design (demo): a session happening now. */
 .meta > .live.live {
   display: inline-flex;

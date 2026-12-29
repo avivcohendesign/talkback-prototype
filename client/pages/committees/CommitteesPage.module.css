@@ -332,22 +332,3 @@
     display: none;
   }
 }
-
-/* Design (demo): each committee keeps its own colour: the number in the list
-   and the banner of its page. */
-.directory .entry::before {
-  display: inline-grid;
-  place-items: center;
-  inline-size: fit-content;
-  min-inline-size: 2.5rem;
-  padding: 0.3rem 0.45rem 0.2rem;
-  background: var(--committee, transparent);
-  color: var(--committee-ink, var(--brand-blue));
-}
-.detail.detail header.masthead.masthead.masthead[style] {
-  background: var(--committee);
-  color: var(--committee-ink);
-}
-.detail.detail header.masthead.masthead.masthead[style] h1 {
-  color: inherit;
-}

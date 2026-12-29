@@ -7,7 +7,6 @@ import { Card } from "../../components";
 import { formatSessionDate } from "../../lib/dates";
 import { useNow } from "../../lib/useNow";
 import { reportLockAt } from "@shared/participation";
-import { committeeStyle } from "../committees/color";
 import styles from "./SessionCard.module.css";
 
 const calendar = new Intl.DateTimeFormat("he-IL", {
@@ -134,7 +133,6 @@ export function SessionCard({ session, asOf, topics = [], interests }: SessionCa
       className={styles.card}
       data-match={matches || undefined}
       data-live={live || undefined}
-      style={committeeStyle(session.committee_id)}
     >
       {labels.length > 0 && (
         <ul className={styles.labels} aria-label="נושאים">
@@ -164,10 +162,7 @@ export function SessionCard({ session, asOf, topics = [], interests }: SessionCa
         </time>
         <h2 className={styles.title}>{first?.name ?? "סדר היום טרם פורסם."}</h2>
         <div className={styles.meta}>
-          <span className={styles.committee}>
-            <i className={styles.committeeMark} aria-hidden="true" />
-            {session.committee_name}
-          </span>
+          <span>{session.committee_name}</span>
           {live && <strong className={styles.live}>עכשיו</strong>}
 
           {session.is_cancelled ? (
