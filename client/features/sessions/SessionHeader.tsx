@@ -72,14 +72,6 @@ function SessionHeaderView({ session }: { session: SessionDetail }) {
       <time dateTime={session.starts_at}>
         {formatSessionDate(session.starts_at)}
       </time>
-      <a
-        className={styles.jump}
-        href="#talkbacks-heading"
-        data-compose={open ? "" : undefined}
-      >
-        {open ? "לכתוב נקודה" : "מה חשוב שידונו?"}
-      </a>
-
       <div className={styles.badges}>
         {session.is_cancelled ? (
           <span className={styles.badgeCancelled}>בוטלה</span>
