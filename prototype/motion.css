@@ -1,0 +1,267 @@
+/* Prototype only: the motion layer that makes the demo feel like an app.
+   Added to the page by prototype/vite.config.ts; the app's files are not
+   changed. Classes from the app's CSS modules are matched by name part. */
+
+html.tb-motion {
+  overscroll-behavior-y: none; /* our own pull to refresh, not the browser's */
+}
+
+/* ---- Live tab bar: the blue square slides to the chosen tab ---- */
+html.tb-motion [class*="_tabBar_"] {
+  z-index: 23; /* stays put while a screen changes under it */
+}
+html.tb-motion [class*="_tabBar_"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 50%;
+  block-size: var(--tab-bar-height);
+  background: var(--brand-blue);
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.25, 0.45, 1),
+    opacity 0.25s ease;
+  pointer-events: none;
+}
+html.tb-motion [class*="_tabBar_"]:has(a:nth-child(2)[aria-current])::before {
+  transform: translateX(-100%);
+}
+html.tb-motion [class*="_tabBar_"]:not(:has([aria-current]))::before {
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: bottom;
+}
+html.tb-motion [class*="_tabBar_"] a {
+  position: relative;
+  transition: color 0.3s ease 0.08s;
+}
+html.tb-motion [class*="_tabBar_"] [aria-current] {
+  background: transparent !important;
+}
+html.tb-motion [class*="_tabBar_"] a :is(svg, img, span) {
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+html.tb-motion [class*="_tabBar_"] [aria-current] :is(svg, img, span) {
+  transform: translateY(-2px) scale(1.08);
+}
+
+/* ---- Compact title bar, shown when the big banner title scrolls away ---- */
+.tb-compact {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: 0;
+  z-index: 18;
+  display: grid;
+  place-items: center;
+  block-size: 3.25rem;
+  padding-inline: 3.5rem;
+  padding-block-start: env(safe-area-inset-top);
+  box-sizing: content-box;
+  color: var(--brand-cream);
+  font: 900 1.375rem/1 var(--font-titles, "Talkback Levit");
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateY(-100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+  cursor: pointer;
+}
+.tb-compact[data-shown] {
+  transform: none;
+}
+.tb-compact span {
+  display: block;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateY(0.4rem);
+  opacity: 0;
+  transition:
+    transform 0.35s ease 0.05s,
+    opacity 0.3s ease 0.05s;
+}
+.tb-compact[data-shown] span {
+  transform: none;
+  opacity: 1;
+}
+
+/* ---- Vote: a bubble pops up, the count rolls ---- */
+.tb-pop {
+  position: fixed;
+  direction: ltr;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  border-radius: 50%;
+  background: var(--brand-pink, #ee7bcb);
+  color: var(--brand-ink, #21164a);
+  font: 900 1.0625rem/1 var(--font-titles, "Talkback Levit");
+  pointer-events: none;
+}
+.tb-dot {
+  position: fixed;
+  z-index: 40;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin: -0.25rem 0 0 -0.25rem;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.tb-ghost {
+  position: fixed;
+  z-index: 5;
+  margin: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+html.tb-motion [class*="_counts_"] span {
+  display: inline-block;
+}
+
+/* ---- Pull to refresh: the bubble grid from the loading screens ---- */
+.tb-ptr {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-start: 0;
+  z-index: 17;
+  display: grid;
+  place-items: center;
+  block-size: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tb-ptr svg {
+  inline-size: 4.25rem;
+  block-size: auto;
+  overflow: visible;
+}
+.tb-ptr path {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+  transform: scale(0) rotate(-14deg);
+  opacity: 0;
+  transition:
+    transform 0.28s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.2s ease;
+}
+.tb-ptr path[data-on] {
+  transform: none;
+  opacity: 1;
+}
+.tb-ptr[data-loading] path {
+  animation: tbWave 0.9s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+}
+@keyframes tbWave {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: translateY(-18%) scale(1.12);
+  }
+}
+
+/* ---- Writing a point: a sheet that rises from the bottom ---- */
+html.tb-motion [data-tb-sheet="closed"] {
+  cursor: pointer;
+  padding: 0 !important;
+  background: var(--brand-blue) !important;
+  color: var(--brand-cream) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html.tb-motion [data-tb-sheet="closed"] > * {
+  display: none !important;
+}
+html.tb-motion [data-tb-sheet="closed"]::before {
+  content: "לכתוב נקודה";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 3.5rem;
+  font: 900 1.375rem/1 var(--font-titles, "Talkback Levit");
+}
+html.tb-motion [data-tb-sheet="open"] {
+  position: fixed !important;
+  inset-inline: 0 !important;
+  inset-block-end: 0 !important;
+  z-index: 31 !important;
+  margin: 0 !important;
+  max-block-size: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 2.25rem 1.375rem calc(1.5rem + env(safe-area-inset-bottom)) !important;
+  border-radius: 1.5rem 1.5rem 0 0 !important;
+  background: var(--brand-cream) !important;
+  box-shadow:
+    0 -0.5rem 2rem rgb(33 22 74 / 0.18),
+    0 0 0 100vmax rgb(33 22 74 / 0.4) !important;
+  animation: tbDim 0.3s ease both;
+}
+@keyframes tbDim {
+  from {
+    box-shadow:
+      0 -0.5rem 2rem rgb(33 22 74 / 0),
+      0 0 0 100vmax rgb(33 22 74 / 0);
+  }
+}
+html.tb-sheet-open .tb-compact {
+  visibility: hidden;
+}
+html.tb-motion [data-tb-sheet="open"]::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 50%;
+  translate: 50% 0;
+  inline-size: 2.75rem;
+  block-size: 0.3125rem;
+  border-radius: 1rem;
+  background: rgb(33 22 74 / 0.25);
+}
+html.tb-motion [data-tb-sheet="open"] + * {
+  margin-block-start: calc(var(--tb-sheet-gap, 3.5rem) + 1rem);
+}
+.tb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgb(33 22 74 / 0.4);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.tb-backdrop[data-shown] {
+  opacity: 1;
+}
+
+/* ---- Onboarding: slides move with the swipe ---- */
+html.tb-motion [class*="_story_"][data-dir] {
+  animation: tbSlideIn 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+html.tb-motion [class*="_story_"][data-dir="back"] {
+  animation-name: tbSlideBack;
+}
+@keyframes tbSlideIn {
+  from {
+    transform: translateX(-18%);
+    opacity: 0;
+  }
+}
+@keyframes tbSlideBack {
+  from {
+    transform: translateX(18%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.tb-motion *,
+  .tb-compact,
+  .tb-compact span {
+    transition: none !important;
+  }
+}

@@ -4,6 +4,42 @@
 // by prototype/vite.config.ts.
 (function () {
   var D = window.__TALKBACK_DATA__;
+  // Demo: the sample week always lies just ahead, so suggesting and voting are
+  // open. Moves every session by whole weeks, keeping the weekdays.
+  (function shiftWeek() {
+    var WEEK = 7 * 864e5;
+    var first = Math.min.apply(
+      null,
+      D.sessions.map(function (x) {
+        return Date.parse(x.starts_at);
+      }),
+    );
+    var weeks = Math.ceil((Date.now() + 3 * 3600e3 - first) / WEEK);
+    if (weeks <= 0) return;
+    D.sessions.forEach(function (x) {
+      x.starts_at = new Date(Date.parse(x.starts_at) + weeks * WEEK).toISOString();
+    });
+  })();
+  // Demo: votes and suggestions made in this tab (kept until it is closed).
+  var VOTES = {}; // talkback id -> vote
+  var MINE = {}; // session id -> my suggestion ids
+  var ADDED = {}; // session id -> my suggestions
+  var made = 0;
+  var pad = function (n) {
+    return ("000000" + n).slice(-6);
+  };
+  var idOf = function (sid, i) {
+    return "00000000-0000-4000-8000-" + pad(sid) + pad(i + 1);
+  };
+  function counted(t) {
+    var v = VOTES[t.id];
+    var r = Object.assign({}, t);
+    if (v === "support") r.support_count += 1;
+    if (v === "oppose") r.oppose_count += 1;
+    if (v === "unsure") r.unsure_count += 1;
+    r.score = r.support_count - r.oppose_count;
+    return r;
+  }
   function json(v, s) {
     return new Response(JSON.stringify(v), {
       status: s || 200,
@@ -11,9 +47,9 @@
     });
   }
   function talkbacks(sid) {
-    return D.talkbacks.map(function (t, i) {
+    var base = D.talkbacks.map(function (t, i) {
       return {
-        id: "00000000-0000-4000-8000-00000000000" + (i + 1),
+        id: idOf(sid, i),
         session_id: sid,
         body: t.body,
         support_count: t.support,
@@ -23,6 +59,12 @@
         created_at: "2026-12-22T10:00:00Z",
       };
     });
+    return base
+      .concat(ADDED[sid] || [])
+      .map(counted)
+      .sort(function (a, b) {
+        return b.score - a.score;
+      });
   }
   // The demo user's personal area (prototype/fake-supabase.ts signs them in).
   // Kept in this browser; cleared on sign-out (prototype/fake-supabase.ts).
@@ -256,8 +298,60 @@
       );
     }
     if (p === "/api/topics") return Promise.resolve(json(D.topics));
-    if (p.indexOf("/api/talkbacks/mine") === 0)
-      return Promise.resolve(json({ talkback_ids: [], votes: [] }));
+    if (p.indexOf("/api/talkbacks/mine") === 0) {
+      var sidq = 0;
+      try {
+        sidq = +new URL(url, location.href).searchParams.get("session_id");
+      } catch (e) {}
+      var prefix = "00000000-0000-4000-8000-" + pad(sidq);
+      var mineVotes = Object.keys(VOTES)
+        .filter(function (id) {
+          return id.indexOf(prefix) === 0 || (MINE[sidq] || []).indexOf(id) >= 0;
+        })
+        .map(function (id) {
+          return { talkback_id: id, vote: VOTES[id] };
+        });
+      return Promise.resolve(json({ talkback_ids: MINE[sidq] || [], votes: mineVotes }));
+    }
+    var method = ((init && init.method) || (input instanceof Request ? input.method : "GET")).toUpperCase();
+    if ((m = p.match(/^\/api\/talkbacks\/([0-9a-f-]+)\/vote$/))) {
+      if (method === "DELETE") delete VOTES[m[1]];
+      else VOTES[m[1]] = bodyOf(init).vote;
+      return new Promise(function (done) {
+        setTimeout(function () {
+          done(new Response(null, { status: 204 }));
+        }, 250);
+      });
+    }
+    if (p === "/api/talkbacks" && method === "POST") {
+      var input2 = bodyOf(init);
+      var sid2 = +input2.session_id;
+      made += 1;
+      var created = {
+        id: "00000000-0000-4000-9000-" + pad(sid2) + pad(made),
+        session_id: sid2,
+        body: String(input2.body || "").trim(),
+        support_count: 0,
+        oppose_count: 0,
+        unsure_count: 0,
+        score: 0,
+        created_at: new Date().toISOString(),
+      };
+      (ADDED[sid2] = ADDED[sid2] || []).push(created);
+      (MINE[sid2] = MINE[sid2] || []).push(created.id);
+      return Promise.resolve(json(created, 201));
+    }
+    if ((m = p.match(/^\/api\/talkbacks\/([0-9a-f-]+)$/)) && method === "DELETE") {
+      Object.keys(ADDED).forEach(function (k) {
+        ADDED[k] = ADDED[k].filter(function (t) {
+          return t.id !== m[1];
+        });
+        MINE[k] = (MINE[k] || []).filter(function (id) {
+          return id !== m[1];
+        });
+      });
+      return Promise.resolve(new Response(null, { status: 204 }));
+    }
     return Promise.resolve(
       json({ error: { code: "not_found", message: "לא זמין באב-טיפוס" } }, 404),
     );

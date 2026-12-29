@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "../../components";
 import { IllustrationIcon } from "../topics/TopicIcon";
 import { INTRO_SLIDES } from "./text";
@@ -10,13 +10,38 @@ import styles from "./Onboarding.module.css";
  */
 export function IntroStep({ onDone }: { onDone: () => void }) {
   const [index, setIndex] = useState(0);
+  // Demo: swipe between the slides too, not only "הבא". Hebrew reads right to
+  // left, so the next slide comes in from the left: a swipe to the right.
+  const [dir, setDir] = useState<"next" | "back" | undefined>();
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const go = (next: number) => {
+    if (next < 0 || next >= INTRO_SLIDES.length) return;
+    setDir(next > index ? "next" : "back");
+    setIndex(next);
+  };
   const slide = INTRO_SLIDES[index];
   const isLast = index === INTRO_SLIDES.length - 1;
   return (
     <>
       <div
+        key={index}
         className={styles.story}
         data-slide={index}
+        data-dir={dir}
+        onTouchStart={(event) => {
+          const t = event.touches[0];
+          start.current = { x: t.clientX, y: t.clientY };
+        }}
+        onTouchEnd={(event) => {
+          const from = start.current;
+          start.current = null;
+          if (!from) return;
+          const t = event.changedTouches[0];
+          const dx = t.clientX - from.x;
+          const dy = t.clientY - from.y;
+          if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+          go(dx > 0 ? index + 1 : index - 1);
+        }}
         aria-live="polite"
         aria-atomic="true"
       >
@@ -63,7 +88,7 @@ export function IntroStep({ onDone }: { onDone: () => void }) {
       <div className={styles.actions}>
         <Button
           variant="editorial"
-          onClick={() => (isLast ? onDone() : setIndex(index + 1))}
+          onClick={() => (isLast ? onDone() : go(index + 1))}
         >
           {isLast ? "בואו נתחיל" : "הבא"}
         </Button>
