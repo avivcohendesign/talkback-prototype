@@ -81,6 +81,7 @@ export default function FeedPage() {
           asOf={query.dataUpdatedAt}
           topics={topics.data}
           interests={preferences.data}
+          pickDay
         />
       )}
     </QueryState>

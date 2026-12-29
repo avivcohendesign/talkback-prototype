@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { TopicIcon } from "../topics/TopicIcon";
+import { illustrationFor } from "../topics/artwork";
+import { ILLUSTRATION_COLOR } from "../topics/colors";
 import { israelToday, ISRAEL_TIME_ZONE } from "@shared/knesset";
 import type { SessionListItem } from "@shared/schemas/sessions";
 import type { Topic } from "@shared/schemas/topics";
@@ -54,7 +57,12 @@ export function SessionList({
   asOf,
   topics,
   interests,
-}: Omit<SessionCardProps, "session"> & { sessions: SessionListItem[] }) {
+  pickDay = false,
+}: Omit<SessionCardProps, "session"> & {
+  sessions: SessionListItem[];
+  /** Design (demo, Dec 29): one day at a time, chosen from small day squares. */
+  pickDay?: boolean;
+}) {
   const days = new Map<string, SessionListItem[]>();
   for (const session of sessions) {
     const date = israelToday(new Date(session.starts_at));
@@ -62,9 +70,79 @@ export function SessionList({
     if (group) group.push(session);
     else days.set(date, [session]);
   }
+  const entries = [...days];
+  const today = israelToday(new Date());
+  const [picked, setPicked] = useState<string | undefined>();
+  const [dir, setDir] = useState<"next" | "back" | undefined>();
+  if (pickDay && entries.length > 1) {
+    const keys = entries.map(([date]) => date);
+    const current =
+      picked && keys.includes(picked)
+        ? picked
+        : keys.includes(today)
+          ? today
+          : keys[0];
+    const rows = days.get(current) ?? [];
+    return (
+      <div className={styles.days} data-pick-day="">
+        <div className={styles.dayPicker} role="tablist" aria-label="ימי השבוע">
+          {entries.map(([date, dayRows]) => {
+            const at = new Date(dayRows[0].starts_at);
+            return (
+              <button
+                key={date}
+                type="button"
+                role="tab"
+                aria-selected={date === current}
+                aria-label={dayLabel.format(at)}
+                data-today={date === today ? "" : undefined}
+                className={styles.daySquare}
+                onClick={() => {
+                  setDir(keys.indexOf(date) > keys.indexOf(current) ? "next" : "back");
+                  setPicked(date);
+                }}
+              >
+                <span className={styles.dayLetter}>
+                  {dayLetter.format(at).replace("יום ", "")}
+                </span>
+                <span className={styles.dayDate}>{dayOfMonth.format(at)}</span>
+                {/* One dot per topic discussed that day, in the topic's colour. */}
+                <span className={styles.dayDots} aria-hidden="true">
+                  {[...new Set(dayRows.flatMap((row) => row.topic_ids ?? []))]
+                    .slice(0, 3)
+                    .map((id) => (
+                      <i
+                        key={id}
+                        style={{
+                          background:
+                            ILLUSTRATION_COLOR[illustrationFor(id)] ??
+                            "var(--brand-ink)",
+                        }}
+                      />
+                    ))}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <section key={current} role="tabpanel" data-dir={dir} className={styles.dayPanel}>
+          <time className={styles.date} dir="auto" dateTime={current}>
+            {dayLabel.format(new Date(rows[0].starts_at))}
+          </time>
+          <ul className={styles.list}>
+            {rows.map((session) => (
+              <li key={session.id}>
+                <SessionCard session={session} asOf={asOf} topics={topics} interests={interests} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    );
+  }
   return (
     <div className={styles.days}>
-      {[...days].map(([date, rows]) => (
+      {entries.map(([date, rows]) => (
         <section key={date}>
           <time className={styles.date} dir="auto" dateTime={date}>
             {dayLabel.format(new Date(rows[0].starts_at))}
@@ -81,6 +159,14 @@ export function SessionList({
     </div>
   );
 }
+const dayLetter = new Intl.DateTimeFormat("he-IL", {
+  weekday: "short",
+  timeZone: ISRAEL_TIME_ZONE,
+});
+const dayOfMonth = new Intl.DateTimeFormat("he-IL", {
+  day: "numeric",
+  timeZone: ISRAEL_TIME_ZONE,
+});
 export function SessionCard({ session, asOf, topics = [], interests }: SessionCardProps) {
   const updated =
     session.change_state === "updated" && asOf < Date.parse(session.starts_at);
