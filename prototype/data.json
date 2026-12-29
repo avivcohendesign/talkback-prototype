@@ -18,7 +18,10 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["security", "justice"],
+      "topic_ids": [
+        "security",
+        "justice"
+      ],
       "agenda": [
         {
           "id": 10,
@@ -62,7 +65,10 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["economy", "justice"],
+      "topic_ids": [
+        "economy",
+        "justice"
+      ],
       "agenda": [
         {
           "id": 20,
@@ -106,7 +112,10 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["security", "justice"],
+      "topic_ids": [
+        "security",
+        "justice"
+      ],
       "agenda": [
         {
           "id": 30,
@@ -150,7 +159,10 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["security", "welfare"],
+      "topic_ids": [
+        "security",
+        "welfare"
+      ],
       "agenda": [
         {
           "id": 40,
@@ -194,7 +206,9 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["economy"],
+      "topic_ids": [
+        "economy"
+      ],
       "agenda": [
         {
           "id": 50,
@@ -238,7 +252,10 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["education", "welfare"],
+      "topic_ids": [
+        "education",
+        "welfare"
+      ],
       "agenda": [
         {
           "id": 60,
@@ -282,7 +299,10 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["welfare", "education"],
+      "topic_ids": [
+        "welfare",
+        "education"
+      ],
       "agenda": [
         {
           "id": 70,
@@ -326,7 +346,10 @@
       "changed_at": null,
       "source_url": "https://main.knesset.gov.il",
       "report_status": null,
-      "topic_ids": ["welfare", "justice"],
+      "topic_ids": [
+        "welfare",
+        "justice"
+      ],
       "agenda": [
         {
           "id": 80,
@@ -379,34 +402,166 @@
       "is_demo": false
     },
     {
-      "id": 3,
+      "id": 4288,
       "knesset_num": 26,
-      "name": "ועדת הכלכלה",
-      "type_id": 1,
-      "type_desc": "ועדה קבועה",
+      "name": "הוועדה המסדרת",
+      "type_id": 70,
+      "type_desc": "ועדת הכנסת",
       "category_desc": null,
       "parent_committee_id": null,
-      "start_date": null,
+      "start_date": "2026-11-10T22:00:00+00:00",
+      "finish_date": "2026-12-22T22:00:00+00:00",
+      "is_demo": false
+    },
+    {
+      "id": 4289,
+      "knesset_num": 26,
+      "name": "ועדת החוץ והביטחון",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-11-10T22:00:00+00:00",
       "finish_date": null,
       "is_demo": false
     },
     {
-      "id": 4,
+      "id": 4290,
       "knesset_num": 26,
-      "name": "ועדת החינוך התרבות והספורט",
-      "type_id": 1,
-      "type_desc": "ועדה קבועה",
+      "name": "ועדת הכספים",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
       "category_desc": null,
       "parent_committee_id": null,
-      "start_date": null,
+      "start_date": "2026-11-10T22:00:00+00:00",
       "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4291,
+      "knesset_num": 26,
+      "name": "הוועדה המשותפת לתקציב הביטחון",
+      "type_id": 73,
+      "type_desc": "ועדה משותפת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-11-16T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4292,
+      "knesset_num": 26,
+      "name": "ועדת המשנה למודיעין, שירותים חשאיים ושו\"ן",
+      "type_id": 74,
+      "type_desc": "ועדת משנה",
+      "category_desc": null,
+      "parent_committee_id": 4289,
+      "start_date": "2026-11-17T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4293,
+      "knesset_num": 26,
+      "name": "הוועדה המיוחדת לדיון בהצעת חוק התקשורת (שידורים) (תיקון -ביטול החוק), התשפ\"ז-2026 (פ/10/26)",
+      "type_id": 72,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-11-17T22:00:00+00:00",
+      "finish_date": "2026-12-16T22:00:00+00:00",
+      "is_demo": false
+    },
+    {
+      "id": 4294,
+      "knesset_num": 26,
+      "name": "הוועדה המיוחדת לדיון בהצעת חוק-יסוד: השפיטה (פ/59/26) והצעת חוק בתי המשפט (פ/102/26)",
+      "type_id": 72,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-11-17T22:00:00+00:00",
+      "finish_date": "2026-12-08T22:00:00+00:00",
+      "is_demo": false
+    },
+    {
+      "id": 4295,
+      "knesset_num": 26,
+      "name": "הוועדה המיוחדת למיגור הפשיעה והאלימות בחברה הערבית",
+      "type_id": 72,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-11-23T22:00:00+00:00",
+      "finish_date": "2026-12-09T22:00:00+00:00",
+      "is_demo": false
+    },
+    {
+      "id": 3,
+      "knesset_num": 26,
+      "name": "ועדת הכלכלה",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-22T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4297,
+      "knesset_num": 26,
+      "name": "הוועדה המיוחדת לפיקוח על יישום חוק העמדה לדין בשל אירועי טבח 7 באוקטובר 2023 (טבח שמיני עצרת), התשפ\"ו- 2026",
+      "type_id": 72,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-11-22T22:00:00+00:00",
+      "finish_date": "2026-12-09T22:00:00+00:00",
+      "is_demo": false
+    },
+    {
+      "id": 4298,
+      "knesset_num": 26,
+      "name": "הוועדה המיוחדת לדיון בהצעת חוק היועץ המשפטי לממשלה (חוות דעת, ייצוג ופיקוח) (תיקון - ביטול החוק), התשפ\"ז-2026 פ/ 48/26",
+      "type_id": 72,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-11-22T22:00:00+00:00",
+      "finish_date": "2026-12-09T22:00:00+00:00",
+      "is_demo": false
+    },
+    {
+      "id": 4299,
+      "knesset_num": 26,
+      "name": "הועדה המיוחדת לפיקוח על חיזוק הנגב והגליל",
+      "type_id": 72,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-11-22T22:00:00+00:00",
+      "finish_date": "2026-12-09T22:00:00+00:00",
+      "is_demo": false
+    },
+    {
+      "id": 4300,
+      "knesset_num": 26,
+      "name": "הוועדה המיוחדת לשוויון חברתי-כלכלי",
+      "type_id": 72,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-11-22T22:00:00+00:00",
+      "finish_date": "2026-12-09T22:00:00+00:00",
       "is_demo": false
     },
     {
       "id": 5,
       "knesset_num": 26,
       "name": "הוועדה המיוחדת לענייני הצעירים",
-      "type_id": 1,
+      "type_id": 72,
       "type_desc": "ועדה מיוחדת",
       "category_desc": null,
       "parent_committee_id": null,
@@ -415,11 +570,191 @@
       "is_demo": false
     },
     {
+      "id": 4302,
+      "knesset_num": 26,
+      "name": "ועדת המשנה של הוועדה המשותפת לתקציב הביטחון לענייני יחידות הסמך הביטחוניות במשרד ראה\"מ",
+      "type_id": 74,
+      "type_desc": "ועדת משנה",
+      "category_desc": null,
+      "parent_committee_id": 4291,
+      "start_date": "2026-11-24T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4303,
+      "knesset_num": 26,
+      "name": "ועדת האתיקה",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": null,
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4304,
+      "knesset_num": 26,
+      "name": "ועדת הבריאות",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-22T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4305,
+      "knesset_num": 26,
+      "name": "ועדת החוקה, חוק ומשפט",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-22T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4,
+      "knesset_num": 26,
+      "name": "ועדת החינוך התרבות והספורט",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-22T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4308,
+      "knesset_num": 26,
+      "name": "ועדת הכנסת",
+      "type_id": 70,
+      "type_desc": "ועדת הכנסת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-22T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
       "id": 6,
       "knesset_num": 26,
       "name": "ועדת המדע והטכנולוגיה",
-      "type_id": 1,
-      "type_desc": "ועדה קבועה",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": null,
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4310,
+      "knesset_num": 26,
+      "name": "הוועדה המיוחדת לזכויות הילד",
+      "type_id": 72,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-28T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4311,
+      "knesset_num": 26,
+      "name": "הוועדה המיוחדת למאבק בשימוש בסמים ובאלכוהול",
+      "type_id": 72,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-06T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4312,
+      "knesset_num": 26,
+      "name": "הוועדה המיוחדת לעובדים זרים",
+      "type_id": 72,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": null,
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4313,
+      "knesset_num": 26,
+      "name": "הוועדה המיוחדת לפניות הציבור",
+      "type_id": 72,
+      "type_desc": "ועדה מיוחדת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": null,
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4314,
+      "knesset_num": 26,
+      "name": "ועדת העבודה והרווחה",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-22T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4315,
+      "knesset_num": 26,
+      "name": "ועדת העלייה, הקליטה והתפוצות",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-27T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4316,
+      "knesset_num": 26,
+      "name": "ועדת הפנים והגנת הסביבה",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-22T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4317,
+      "knesset_num": 26,
+      "name": "הוועדה לביטחון לאומי",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-22T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4318,
+      "knesset_num": 26,
+      "name": "הוועדה למיזמים ציבוריים",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
       "category_desc": null,
       "parent_committee_id": null,
       "start_date": null,
@@ -430,11 +765,83 @@
       "id": 7,
       "knesset_num": 26,
       "name": "הוועדה לענייני ביקורת המדינה",
-      "type_id": 1,
-      "type_desc": "ועדה קבועה",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
       "category_desc": null,
       "parent_committee_id": null,
-      "start_date": null,
+      "start_date": "2026-12-28T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4320,
+      "knesset_num": 26,
+      "name": "הוועדה לפיקוח על הקרן לאזרחי ישראל",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-22T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4321,
+      "knesset_num": 26,
+      "name": "הוועדה לקידום מעמד האישה ולשוויון מגדרי",
+      "type_id": 71,
+      "type_desc": "ועדה ראשית",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-22T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4322,
+      "knesset_num": 26,
+      "name": "ועדת המשנה (של הוועדה המשותפת לתקציב הביטחון) לענייני שירותים חשאיים",
+      "type_id": 74,
+      "type_desc": "ועדת משנה",
+      "category_desc": null,
+      "parent_committee_id": 4291,
+      "start_date": "2026-12-27T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4323,
+      "knesset_num": 26,
+      "name": "ועדת המשנה (של הוועדה המשותפת לתקציב הביטחון) לתקציב הגופים המיוחדים",
+      "type_id": 74,
+      "type_desc": "ועדת משנה",
+      "category_desc": null,
+      "parent_committee_id": 4291,
+      "start_date": "2026-12-27T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4324,
+      "knesset_num": 26,
+      "name": "הוועדה המשותפת של ועדת הכספים ושל ועדת החוץ והביטחון לתקציב הביטחון",
+      "type_id": 73,
+      "type_desc": "ועדה משותפת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-27T22:00:00+00:00",
+      "finish_date": null,
+      "is_demo": false
+    },
+    {
+      "id": 4325,
+      "knesset_num": 26,
+      "name": "הוועדה המשותפת של ועדת הכנסת ושל ועדת הכספים לתקציב הכנסת",
+      "type_id": 73,
+      "type_desc": "ועדה משותפת",
+      "category_desc": null,
+      "parent_committee_id": null,
+      "start_date": "2026-12-27T22:00:00+00:00",
       "finish_date": null,
       "is_demo": false
     }
