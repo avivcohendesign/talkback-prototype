@@ -11,6 +11,23 @@
   var EASE = "cubic-bezier(0.7, 0, 0.2, 1)";
   var BAR = 52; // the compact title bar, px
 
+  function header() {
+    return document.querySelector('header[data-print="hide"]');
+  }
+  function headerBottom() {
+    var h = header();
+    return h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+  }
+  // A screen change that already has its own motion (a card that grows, a
+  // swipe back, the splash) skips the big loading poster.
+  var skipUntil = 0;
+  function skipPoster(ms) {
+    skipUntil = performance.now() + ms;
+    root.classList.add("tb-skip-poster");
+    setTimeout(function () {
+      if (performance.now() >= skipUntil) root.classList.remove("tb-skip-poster");
+    }, ms + 20);
+  }
   function main() {
     return document.querySelector("#content main");
   }
@@ -68,6 +85,14 @@
     lifts.forEach(function (a) {
       seen.add(a);
     });
+    if (performance.now() < skipUntil) {
+      lifts.forEach(function (a) {
+        try {
+          a.finish();
+        } catch (e) {}
+      });
+      return;
+    }
     if (REDUCE) return;
     // The poster's own motion plays first. A layer that mounts later (with a
     // lazily loaded screen) joins on the same clock.
@@ -147,8 +172,13 @@
   }
 
   // ---- 2. The big title shrinks into a compact bar as you scroll ---------
+  // The bar slides down from under the header, inside a window of its own
+  // height, so it never covers the header.
+  var barWrap = document.createElement("div");
+  barWrap.className = "tb-compact-wrap";
   var bar = document.createElement("div");
   bar.className = "tb-compact";
+  barWrap.appendChild(bar);
   bar.setAttribute("aria-hidden", "true");
   bar.appendChild(document.createElement("span"));
   bar.addEventListener("click", function () {
@@ -163,8 +193,13 @@
     current.main = m;
     current.banner = banner();
     current.title = current.banner && current.banner.querySelector("h1");
+    var color = current.banner
+      ? getComputedStyle(current.banner).backgroundColor
+      : "rgb(243, 240, 233)";
+    statusBar(color);
+    remember(color);
     if (current.banner) {
-      bar.style.background = getComputedStyle(current.banner).backgroundColor;
+      bar.style.background = color;
       bar.firstChild.textContent = (current.title || current.banner).textContent
         .replace(/\s+/g, " ")
         .trim();
@@ -183,15 +218,17 @@
         return;
       }
       var r = b.getBoundingClientRect();
+      var hb = headerBottom();
+      barWrap.style.top = hb + "px";
       var t = current.title;
       if (t && !REDUCE) {
         var travel = Math.max(1, r.height - BAR);
-        var p = Math.min(1, Math.max(0, -r.top / travel));
+        var p = Math.min(1, Math.max(0, (hb - r.top) / travel));
         t.style.transformOrigin = "50% 100%";
         t.style.transform = "scale(" + (1 - 0.32 * p) + ")";
         t.style.opacity = String(1 - 0.85 * p);
       }
-      if (r.bottom < BAR + 4 && scrollY > 10) bar.setAttribute("data-shown", "");
+      if (r.bottom < hb + BAR + 4 && scrollY > 10) bar.setAttribute("data-shown", "");
       else bar.removeAttribute("data-shown");
     });
   }
@@ -486,6 +523,9 @@
       y: e.touches[0].clientY,
       axis: null,
       top: scrollY <= 0,
+      // Hebrew is right to left: back is a swipe in from the right edge.
+      edge: e.touches[0].clientX > innerWidth - 28 && canGoBack(),
+      t0: performance.now(),
       dx: 0,
       dy: 0,
     };
@@ -497,7 +537,7 @@
     if (!touch.axis) {
       if (Math.abs(touch.dx) < 10 && Math.abs(touch.dy) < 10) return;
       touch.axis = Math.abs(touch.dx) > Math.abs(touch.dy) * 1.3 ? "x" : "y";
-      if (touch.axis === "x") {
+      if (touch.axis === "x" && !(touch.edge && touch.dx < 0)) {
         touch = null;
         return;
       }
@@ -507,13 +547,15 @@
       }
     }
     e.preventDefault();
-    pull(touch.dy);
+    if (touch.axis === "x") backDrag(touch.dx);
+    else pull(touch.dy);
   }
   function onEnd() {
     if (!touch) return;
     var t = touch;
     touch = null;
     if (t.axis === "y") release(t.dy);
+    else if (t.axis === "x") backRelease(t.dx, performance.now() - t.t0);
   }
   document.addEventListener("touchstart", onStart, { passive: true });
   document.addEventListener("touchmove", onMove, { passive: false });
@@ -618,6 +660,374 @@
     });
   }
 
+  // ---- 7. Status bar colour follows the screen's banner -----------------
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (!themeMeta) {
+    themeMeta = document.createElement("meta");
+    themeMeta.name = "theme-color";
+    document.head.appendChild(themeMeta);
+  }
+  function statusBar(color) {
+    if (themeMeta.content !== color) themeMeta.content = color;
+  }
+
+  // ---- 8. Each screen is remembered, so a swipe back can show it --------
+  var screens = {};
+  function historyIdx() {
+    var st = history.state;
+    return st && typeof st.idx === "number" ? st.idx : 0;
+  }
+  function remember(color) {
+    var b = current.banner;
+    var t = current.title || b;
+    screens[historyIdx()] = {
+      color: color,
+      title: t ? t.textContent.replace(/\s+/g, " ").trim() : "",
+      height: b ? Math.min(260, b.offsetHeight) : 0,
+      ink: b ? getComputedStyle(t || b).color : "rgb(33, 22, 74)",
+    };
+  }
+  function appPath() {
+    var base = (window.__TB || "/").replace(/\/$/, "");
+    return location.pathname.slice(base.length) || "/";
+  }
+  function canGoBack() {
+    var path = appPath();
+    if (path === "/" || path === "/committees" || path === "/mine") return false;
+    if (path.indexOf("/onboarding") === 0) return false;
+    return historyIdx() > 0;
+  }
+
+  // ---- 9. Swipe in from the edge to go back -----------------------------
+  var peek = null;
+  function shell() {
+    var c = document.getElementById("content");
+    return c && c.parentElement;
+  }
+  function makePeek() {
+    var prev = screens[historyIdx() - 1] || { color: "rgb(55, 102, 230)", title: "", height: 180 };
+    peek = document.createElement("div");
+    peek.className = "tb-peek";
+    var top = document.createElement("div");
+    top.className = "tb-peek-banner";
+    top.style.background = prev.color;
+    top.style.color = prev.ink || "";
+    top.style.blockSize = Math.max(120, prev.height) + "px";
+    top.style.marginBlockStart = headerBottom() + "px";
+    top.textContent = prev.title;
+    peek.appendChild(top);
+    var shade = document.createElement("div");
+    shade.className = "tb-peek-shade";
+    peek.appendChild(shade);
+    document.body.appendChild(peek);
+    var sh = shell();
+    if (sh) sh.style.background = "transparent";
+  }
+  function backDrag(dx) {
+    if (!peek) makePeek();
+    var w = innerWidth;
+    var x = Math.min(0, dx);
+    moving().forEach(function (el) {
+      el.style.transform = "translateX(" + x + "px)";
+      el.style.boxShadow = "0.5rem 0 1.5rem rgb(33 22 74 / 0.18)";
+    });
+    var p = Math.min(1, -x / w);
+    peek.style.transform = "translateX(" + 30 * (1 - p) + "%)";
+    peek.lastChild.style.opacity = String(0.35 * (1 - p));
+  }
+  function endPeek() {
+    moving().forEach(function (el) {
+      el.style.transform = "";
+      el.style.boxShadow = "";
+    });
+    var sh = shell();
+    if (sh) sh.style.background = "";
+    if (peek) peek.remove();
+    peek = null;
+  }
+  function backRelease(dx, ms) {
+    if (!peek) return;
+    var w = innerWidth;
+    var go = -dx > w * 0.33 || (-dx / Math.max(1, ms) > 0.5 && -dx > 40);
+    var ease = "cubic-bezier(0.2, 0.9, 0.3, 1)";
+    var to = go ? -w : 0;
+    var els = moving();
+    var anims = els.map(function (el) {
+      return el.animate(
+        [{ transform: el.style.transform || "none" }, { transform: "translateX(" + to + "px)" }],
+        { duration: 280, easing: ease, fill: "forwards" },
+      );
+    });
+    peek.animate(
+      [{ transform: peek.style.transform || "none" }, { transform: go ? "none" : "translateX(30%)" }],
+      { duration: 280, easing: ease, fill: "forwards" },
+    );
+    anims[0].finished.then(function () {
+      if (go) {
+        skipPoster(1200);
+        history.back();
+        // Let the earlier screen draw before the peek goes.
+        setTimeout(function () {
+          anims.forEach(function (a) {
+            a.cancel();
+          });
+          endPeek();
+        }, 120);
+      } else {
+        anims.forEach(function (a) {
+          a.cancel();
+        });
+        endPeek();
+      }
+    });
+  }
+
+  // ---- 10. A card grows into its screen ---------------------------------
+  document.addEventListener(
+    "click",
+    function (e) {
+      if (REDUCE || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var a = e.target.closest && e.target.closest("main a[href]");
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (!/\/(sessions|committees)\/\d+$/.test(href)) return;
+      var card = a.closest('main [class*="_days_"] li, main [class*="_directory_"] > li');
+      if (!card) return;
+      card = card.firstElementChild || card;
+      var r = card.getBoundingClientRect();
+      var cs = getComputedStyle(card);
+      var ghost = document.createElement("div");
+      ghost.className = "tb-grow";
+      ghost.style.background = cs.backgroundColor;
+      var inner = card.cloneNode(true);
+      inner.style.inlineSize = r.width + "px";
+      inner.style.margin = "0";
+      ghost.appendChild(inner);
+      ghost.style.clipPath =
+        "inset(" + r.top + "px " + (innerWidth - r.right) + "px " + (innerHeight - r.bottom) + "px " + r.left + "px)";
+      inner.style.transform = "translate(" + r.left + "px," + r.top + "px)";
+      document.body.appendChild(ghost);
+      skipPoster(1400);
+      var ease = "cubic-bezier(0.3, 0, 0.1, 1)";
+      ghost.animate(
+        [
+          { clipPath: ghost.style.clipPath },
+          { clipPath: "inset(0px 0px 0px 0px)" },
+        ],
+        { duration: 440, easing: ease, fill: "forwards" },
+      );
+      ghost.animate([{ backgroundColor: cs.backgroundColor }, { backgroundColor: "rgb(243, 240, 233)" }], {
+        duration: 440,
+        easing: "ease-in",
+        fill: "forwards",
+      });
+      inner.animate(
+        [
+          { opacity: 1, transform: inner.style.transform },
+          { opacity: 0, transform: "translate(" + r.left + "px," + (r.top - 40) + "px) scale(1.04)" },
+        ],
+        { duration: 260, easing: "ease-in", fill: "forwards" },
+      );
+      var start = performance.now();
+      (function reveal() {
+        var m = main();
+        var ready = m && !card.isConnected;
+        if (!ready && performance.now() - start < 1500) return requestAnimationFrame(reveal);
+        setTimeout(function () {
+          ghost
+            .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease-out", fill: "forwards" })
+            .finished.then(function () {
+              ghost.remove();
+            });
+          var b = banner();
+          if (b)
+            b.animate(
+              [
+                { opacity: 0, transform: "translateY(-0.75rem)" },
+                { opacity: 1, transform: "none" },
+              ],
+              { duration: 380, easing: "ease-out" },
+            );
+        }, Math.max(0, 440 - (performance.now() - start)));
+      })();
+    },
+    true,
+  );
+
+  // ---- 11. Toasts: short confirmations rise above the tab bar ----------
+  var toastBox = document.createElement("div");
+  toastBox.className = "tb-toasts";
+  toastBox.setAttribute("aria-hidden", "true"); // the page's own status still speaks
+  var TOASTABLE = /(נשמרה|נשמרו|נשמר|פורסמה|בוטלה|נמחקה)\.?$/;
+  var lastToast = new WeakMap();
+  function toastFrom(el) {
+    var text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    if (!text || text.length > 60 || /טרם|טוענ|בודק/.test(text) || !TOASTABLE.test(text)) {
+      el.removeAttribute("data-tb-toasted");
+      return;
+    }
+    el.setAttribute("data-tb-toasted", "");
+    if (lastToast.get(el) === text + "|" + Math.floor(performance.now() / 400)) return;
+    lastToast.set(el, text + "|" + Math.floor(performance.now() / 400));
+    toast(text);
+  }
+  function toast(text) {
+    var t = document.createElement("div");
+    t.className = "tb-toast";
+    t.textContent = text;
+    toastBox.appendChild(t);
+    while (toastBox.children.length > 2) toastBox.firstChild.remove();
+    var inA = REDUCE
+      ? null
+      : t.animate(
+          [
+            { opacity: 0, transform: "translateY(120%) scale(0.96)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 360, easing: "cubic-bezier(0.2, 0.9, 0.3, 1.2)" },
+        );
+    setTimeout(function () {
+      if (!t.isConnected) return;
+      t.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(40%)" }], {
+        duration: 260,
+        easing: "ease-in",
+        fill: "forwards",
+      }).finished.then(function () {
+        t.remove();
+      });
+    }, 2000);
+    return inA;
+  }
+
+  // ---- 12. The bell jumps when something new arrives --------------------
+  var lastBadge = null;
+  function bellBounce() {
+    var bell = document.querySelector('header [class*="_bell_"]');
+    if (!bell || REDUCE) return;
+    bell.animate(
+      [
+        { transform: "rotate(0)" },
+        { transform: "rotate(-18deg)", offset: 0.15 },
+        { transform: "rotate(14deg)", offset: 0.35 },
+        { transform: "rotate(-9deg)", offset: 0.55 },
+        { transform: "rotate(5deg)", offset: 0.75 },
+        { transform: "rotate(0)" },
+      ],
+      { duration: 800, easing: "ease-out" },
+    );
+    var badge = bell.querySelector('[class*="_badge_"]');
+    if (badge)
+      badge.animate(
+        [{ transform: "scale(0)" }, { transform: "scale(1.35)", offset: 0.6 }, { transform: "scale(1)" }],
+        { duration: 480, easing: "cubic-bezier(0.3, 1.6, 0.5, 1)" },
+      );
+  }
+  function watchBell() {
+    var badge = document.querySelector('header [class*="_bell_"] [class*="_badge_"]');
+    var text = badge ? badge.textContent : "";
+    if (lastBadge !== null && text && text !== lastBadge && !splashing) bellBounce();
+    if (lastBadge === null && text && !splashing) {
+      // Demo: the unread notification "arrives" shortly after the app opens.
+      setTimeout(bellBounce, 600);
+    }
+    if (text || lastBadge !== null) lastBadge = text;
+  }
+
+  // ---- 13. Splash: the logo on blue, then into the app ------------------
+  var splashing = false;
+  function splash() {
+    var shown = false;
+    try {
+      shown = sessionStorage.getItem("tb-splash") === "1";
+      sessionStorage.setItem("tb-splash", "1");
+    } catch (e) {}
+    var standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    if ((shown && !standalone) || REDUCE) return;
+    splashing = true;
+    skipPoster(4000);
+    var sp = document.createElement("div");
+    sp.className = "tb-splash";
+    sp.setAttribute("aria-hidden", "true");
+    var word = document.createElement("span");
+    word.className = "tb-splash-word";
+    word.textContent = "טוקבק";
+    var bubbles = '<svg viewBox="0 0 95 25" class="tb-splash-bubbles">';
+    for (var i = 0; i < 4; i++)
+      bubbles +=
+        '<path transform="translate(' + i * 25 + ' 0)" style="animation-delay:' + (0.35 + i * 0.08) + 's" fill="' +
+        (i === 2 ? "#fcd37b" : "#f3f0e9") + '" d="' + BUBBLE + '"/>';
+    sp.innerHTML = bubbles + "</svg>";
+    sp.appendChild(word);
+    document.body.appendChild(sp);
+    var t0 = performance.now();
+    (function leave() {
+      var logo = document.querySelector('header a[class*="_logo_"]');
+      var m = main();
+      if ((!logo || !m) && performance.now() - t0 < 5000) return requestAnimationFrame(leave);
+      var wait = Math.max(0, 1300 - (performance.now() - t0));
+      setTimeout(function () {
+        var ease = "cubic-bezier(0.7, 0, 0.2, 1)";
+        var b = banner();
+        var vw = innerWidth,
+          vh = innerHeight;
+        var frames = [{ clipPath: "inset(0px 0px 0px 0px)", opacity: 1 }];
+        if (b) {
+          var r = b.getBoundingClientRect();
+          var to =
+            "inset(" + r.top + "px " + (vw - r.right) + "px " + (vh - r.bottom) + "px " + r.left + "px)";
+          frames.push({ clipPath: to, opacity: 1, offset: 0.8 }, { clipPath: to, opacity: 0 });
+        } else frames.push({ clipPath: "inset(0px 0px 100% 0px)", opacity: 1 });
+        sp.animate(frames, { duration: 760, easing: ease, fill: "forwards" });
+        sp.querySelector("svg").animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 220,
+          fill: "forwards",
+        });
+        // The word flies to the logo's place in the header.
+        if (logo) {
+          var lr = logo.getBoundingClientRect(),
+            wr = word.getBoundingClientRect();
+          var k = lr.height / wr.height;
+          var flyer = word.cloneNode(true);
+          flyer.className = "tb-splash-word tb-splash-flyer";
+          flyer.style.left = wr.left + "px";
+          flyer.style.top = wr.top + "px";
+          document.body.appendChild(flyer);
+          word.style.visibility = "hidden";
+          logo.style.visibility = "hidden";
+          flyer
+            .animate(
+              [
+                { transform: "none", color: "#f3f0e9" },
+                {
+                  transform:
+                    "translate(" +
+                    (lr.left + lr.width / 2 - (wr.left + wr.width / 2)) +
+                    "px," +
+                    (lr.top + lr.height / 2 - (wr.top + wr.height / 2)) +
+                    "px) scale(" +
+                    k * 1.05 +
+                    ")",
+                  color: getComputedStyle(logo).color,
+                },
+              ],
+              { duration: 640, easing: ease, fill: "forwards" },
+            )
+            .finished.then(function () {
+              logo.style.visibility = "";
+              flyer.remove();
+            });
+        }
+        setTimeout(function () {
+          sp.remove();
+          splashing = false;
+          watchBell();
+          lastBadge = null;
+          watchBell();
+        }, 800);
+      }, wait);
+    })();
+  }
+
   // ---- Watching the page --------------------------------------------------
   var queued = false;
   function sweep() {
@@ -626,6 +1036,7 @@
     setupComposer();
     watchCounts();
     watchCards();
+    watchBell();
     onScroll();
   }
   new MutationObserver(function (list) {
@@ -638,7 +1049,10 @@
           lastText.set(span, span.textContent);
           roll(span, before);
         }
-        if (span && span.getAttribute("role") === "status") watchPosted(span);
+        if (span && span.getAttribute("role") === "status") {
+          watchPosted(span);
+          toastFrom(span);
+        }
       } else {
         var t = m.target;
         if (t.nodeType === 1 && lastText.has(t)) {
@@ -646,7 +1060,10 @@
           lastText.set(t, t.textContent);
           roll(t, b);
         }
-        if (t.nodeType === 1 && t.getAttribute("role") === "status") watchPosted(t);
+        if (t.nodeType === 1 && t.getAttribute("role") === "status") {
+          watchPosted(t);
+          toastFrom(t);
+        }
       }
     }
     if (!queued) {
@@ -656,8 +1073,10 @@
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
   function mount() {
-    document.body.appendChild(bar);
+    document.body.appendChild(barWrap);
     document.body.appendChild(ptr);
+    document.body.appendChild(toastBox);
+    splash();
     sweep();
   }
   if (document.body) mount();

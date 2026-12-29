@@ -28,6 +28,27 @@ function Poster({ color, children }: { color: string; children: ReactNode }) {
   );
 }
 
+/** Moves a word. iOS Safari draws an animated SVG text inside a box the size
+ *  of its letters' advance, so a letter that reaches past it (the right side
+ *  of ש in Levit) was cut off. A near-invisible rect the size of the poster
+ *  gives the moving group a box large enough for every letter. */
+function Anim({
+  className,
+  style,
+  children,
+}: {
+  className: string;
+  style?: CSSProperties;
+  children: ReactNode;
+}) {
+  return (
+    <g className={className} style={style}>
+      <rect width={780} height={1688} fill="#000" fillOpacity={0.002} />
+      {children}
+    </g>
+  );
+}
+
 /** Large Levit lines, centred on the poster. */
 function Lines({
   lines,
@@ -45,16 +66,11 @@ function Lines({
   return (
     <>
       {lines.map((t, i) => (
-        <text
-          key={t}
-          x={390}
-          y={ys[i]}
-          textAnchor="middle"
-          className={`${styles.levit} ${styles[anim]}`}
-          style={delay(start + i * step)}
-        >
-          {t}
-        </text>
+        <Anim key={t} className={styles[anim]} style={delay(start + i * step)}>
+          <text x={390} y={ys[i]} textAnchor="middle" className={styles.levit}>
+            {t}
+          </text>
+        </Anim>
       ))}
     </>
   );
@@ -177,15 +193,15 @@ function QuoteRed() {
         d="M203 167 780 124 780 1118 353 1415 581 1079 238 1078z"
       />
       {QuoteLines.map((t, i) => (
-        <text
-          key={t}
-          x={i === 0 ? 598 : 738}
-          y={ys[i]}
-          className={`${styles.levit} ${styles.quote} ${styles.fromRight}`}
-          style={delay(0.45 + i * 0.07)}
-        >
-          {t}
-        </text>
+        <Anim key={t} className={styles.fromRight} style={delay(0.45 + i * 0.07)}>
+          <text
+            x={i === 0 ? 598 : 738}
+            y={ys[i]}
+            className={`${styles.levit} ${styles.quote}`}
+          >
+            {t}
+          </text>
+        </Anim>
       ))}
       <path
         className={`${styles.fromRight}`}
@@ -239,15 +255,11 @@ function QuoteBlue() {
         d="M336 252 780 226 780 1072 404 1418 668 953 379 969z"
       />
       {QuoteBlueLines.map((t, i) => (
-        <text
-          key={t}
-          x={738}
-          y={ys[i]}
-          className={`${styles.serif} ${styles.fadeUp}`}
-          style={delay(0.55 + i * 0.13)}
-        >
-          {t}
-        </text>
+        <Anim key={t} className={styles.fadeUp} style={delay(0.55 + i * 0.13)}>
+          <text x={738} y={ys[i]} className={styles.serif}>
+            {t}
+          </text>
+        </Anim>
       ))}
       <rect
         x={121}
@@ -324,26 +336,34 @@ function Signs() {
       {sign(20, 640, 320, 300, 170, 0.05, -4)}
       {sign(470, 700, 290, 280, 620, 0.2, 4)}
       {sign(150, 520, 480, 330, 390, 0.4, 0)}
-      <text
-        x={390}
-        y={640}
-        textAnchor="middle"
-        className={`${styles.levit} ${styles.sign} ${styles.pop}`}
+      <Anim
+        className={styles.pop}
         style={{ ...delay(1), transformOrigin: "390px 700px" }}
-        fill="#fff"
       >
-        הופכים
-      </text>
-      <text
-        x={390}
-        y={790}
-        textAnchor="middle"
-        className={`${styles.levit} ${styles.sign} ${styles.pop}`}
+        <text
+          x={390}
+          y={640}
+          textAnchor="middle"
+          className={`${styles.levit} ${styles.sign}`}
+          fill="#fff"
+        >
+          הופכים
+        </text>
+      </Anim>
+      <Anim
+        className={styles.pop}
         style={{ ...delay(1.12), transformOrigin: "390px 750px" }}
-        fill="#fff"
       >
-        מחאה
-      </text>
+        <text
+          x={390}
+          y={790}
+          textAnchor="middle"
+          className={`${styles.levit} ${styles.sign}`}
+          fill="#fff"
+        >
+          מחאה
+        </text>
+      </Anim>
     </Poster>
   );
 }
