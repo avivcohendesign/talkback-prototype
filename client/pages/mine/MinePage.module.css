@@ -381,10 +381,8 @@
   letter-spacing: 0;
 }
 
-/* Design: the talkbacks screen has the blue of the bubbles. */
-.page.talkbacks {
-  --banner: var(--brand-blue);
-}
+/* Design: the talkbacks screen is part of the personal area, so it is green
+   like the rest of it (one job per colour). */
 
 /* Design (Figma, Dec 28): the profile starts right under the banner, the
    account label is ink, and settings sit further down with sign-out close
