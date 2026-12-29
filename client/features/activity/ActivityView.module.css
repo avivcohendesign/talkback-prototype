@@ -454,3 +454,11 @@
   font: 500 0.875rem/1 var(--font-label);
   letter-spacing: 0;
 }
+
+/* Design (demo, Dec 29): no outlined tags: status is a cream block. */
+.pill.pill.pill {
+  padding: 0.25rem 0.625rem;
+  border: 0;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+}

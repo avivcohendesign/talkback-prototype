@@ -91,3 +91,10 @@ section:has(> .header.header) {
   background: var(--brand-cream);
   color: var(--brand-ink);
 }
+/* Text buttons: one style everywhere: 44px tall, bold, no underline. */
+.header.header.header button {
+  min-block-size: 2.75rem;
+  margin-block-start: 0.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}

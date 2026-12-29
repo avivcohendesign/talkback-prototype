@@ -48,7 +48,7 @@
 }
 .title {
   margin: 0;
-  font: 900 var(--size-title-lg, 3rem) / 0.95 var(--font-titles, var(--font-display));
+  font: 900 var(--size-title-lg, 3rem) / 0.95 var(--font-display);
   max-inline-size: 16ch;
 }
 .text {

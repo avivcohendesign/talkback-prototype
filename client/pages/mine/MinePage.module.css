@@ -433,7 +433,7 @@
 }
 .voice.voice h2 {
   margin: 0 0 1rem;
-  font: 900 var(--size-title-lg, 3rem) / 0.95 var(--font-titles, var(--font-display));
+  font: 900 var(--size-title-lg, 3rem) / 0.95 var(--font-display);
 }
 .voice dl {
   display: grid;
@@ -450,7 +450,7 @@
 }
 .voice dd {
   margin: 0;
-  font: 900 var(--size-title-lg, 3rem) / 1 var(--font-titles, var(--font-display));
+  font: 900 var(--size-title-lg, 3rem) / 1 var(--font-display);
 }
 .voice dt {
   line-height: 1.25;
@@ -496,4 +496,8 @@
 /* Red is the committees: sign-out is navy. */
 .settings.settings .signOut {
   color: var(--brand-ink);
+}
+.settings.settings .signOut {
+  min-block-size: 2.75rem;
+  font-weight: 700;
 }

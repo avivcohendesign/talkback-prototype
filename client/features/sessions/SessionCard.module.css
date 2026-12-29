@@ -476,3 +476,8 @@
   border-radius: 50%;
   background: var(--brand-pink);
 }
+
+/* Design (demo, Dec 29): no divider line above the card's link. */
+.card.card .link.link {
+  border-block-start: 0;
+}
