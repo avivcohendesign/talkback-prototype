@@ -20,6 +20,17 @@
       x.starts_at = new Date(Date.parse(x.starts_at) + weeks * WEEK).toISOString();
     });
   })();
+  // Demo: the first session is happening now, for the "עכשיו" tag.
+  (function liveNow() {
+    var first = D.sessions
+      .filter(function (x) {
+        return !x.is_cancelled;
+      })
+      .sort(function (a, b) {
+        return Date.parse(a.starts_at) - Date.parse(b.starts_at);
+      })[0];
+    if (first) first.starts_at = new Date(Math.floor((Date.now() - 25 * 60e3) / 300e3) * 300e3).toISOString();
+  })();
   // Demo: votes and suggestions made in this tab (kept until it is closed).
   var VOTES = {}; // talkback id -> vote
   var MINE = {}; // session id -> my suggestion ids

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { InterfaceIcon } from "../../components/InterfaceIcon";
+import { committeeStyle } from "../../features/committees/color";
 import styles from "./CommitteesPage.module.css";
 import { israelToday, parseKnessetId } from "@shared/knesset";
 import { useParams } from "react-router";
@@ -32,7 +33,10 @@ export default function CommitteeDetailPage() {
         <QueryState query={committeeQuery} what="הוועדה">
           {(committee) => (
             <>
-              <header className={styles.masthead}>
+              <header
+                className={styles.masthead}
+                style={committeeStyle(committee.id)}
+              >
                 <h1>{committee.name}</h1>
               </header>
               {committee.type_desc && <p>{committee.type_desc}</p>}

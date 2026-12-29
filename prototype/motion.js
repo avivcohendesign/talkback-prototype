@@ -578,6 +578,46 @@
     }, 1300);
   }
 
+  // ---- 6. Cards rise in as they reach the screen ------------------------
+  var risen = new WeakSet();
+  var io =
+    "IntersectionObserver" in window && !REDUCE
+      ? new IntersectionObserver(
+          function (entries) {
+            var n = 0;
+            entries.forEach(function (en) {
+              if (!en.isIntersecting) return;
+              io.unobserve(en.target);
+              en.target.animate(
+                [
+                  { opacity: 0, transform: "translateY(1.75rem)" },
+                  { opacity: 1, transform: "none" },
+                ],
+                {
+                  duration: 520,
+                  delay: n++ * 70,
+                  easing: "cubic-bezier(0.2, 0.9, 0.3, 1)",
+                  fill: "backwards",
+                },
+              );
+            });
+          },
+          { rootMargin: "0px 0px -6% 0px" },
+        )
+      : null;
+  var CARDS =
+    'main [class*="_days_"] li, main [class*="_directory_"] > li, main [class*="_list_"] > li, main [class*="_voice_"], main [class*="_tile_"]';
+  function watchCards() {
+    if (!io) return;
+    document.querySelectorAll(CARDS).forEach(function (el) {
+      if (risen.has(el)) return;
+      risen.add(el);
+      // Already on screen when the screen opens: the poster covers those.
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      io.observe(el);
+    });
+  }
+
   // ---- Watching the page --------------------------------------------------
   var queued = false;
   function sweep() {
@@ -585,6 +625,7 @@
     takeOver();
     setupComposer();
     watchCounts();
+    watchCards();
     onScroll();
   }
   new MutationObserver(function (list) {

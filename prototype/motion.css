@@ -265,3 +265,15 @@ html.tb-motion [class*="_story_"][data-dir="back"] {
     transition: none !important;
   }
 }
+
+/* ---- Every press answers: buttons and cards give a little ---- */
+html.tb-motion :is(button, [role="button"], main a[class], [class*="_tabBar_"] a) {
+  transition: transform 0.14s ease;
+}
+html.tb-motion :is(button, [role="button"], main a[class]):active:not(:disabled) {
+  transform: scale(0.96);
+}
+html.tb-motion main [class*="_days_"] li:has(a:active) > * {
+  transform: scale(0.985);
+  transition: transform 0.14s ease;
+}

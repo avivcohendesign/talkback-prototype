@@ -1,4 +1,5 @@
 import { rankTop5 } from "@shared/participation";
+import { EmptyPoster } from "../../pages/EmptyPoster";
 import type { Talkback } from "@shared/schemas/talkbacks";
 import type { VoteValue } from "@shared/schemas/votes";
 import { useRef, useState } from "react";
@@ -101,7 +102,11 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
         query={query}
         what="ההצעות"
         isEmpty={({ talkbacks }) => talkbacks.length === 0}
-        empty={<p>אין עדיין הצעות לישיבה הזו.</p>}
+        empty={
+          <EmptyPoster title="עוד אין כאן הצעות">
+            אפשר להיות הראשונים לכתוב נקודה שחשוב שהוועדה תדון בה.
+          </EmptyPoster>
+        }
       >
         {({ talkbacks, posting_enabled }) => {
           const voting = votingState(posting_enabled);
@@ -122,7 +127,14 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
               </p>
               <ul className={styles.list}>
                 {talkbacks.map((talkback, index) => (
-                  <li key={talkback.id}>
+                  <li
+                    key={talkback.id}
+                    data-rank={
+                      top.includes(talkback.id)
+                        ? top.indexOf(talkback.id) + 1
+                        : undefined
+                    }
+                  >
                     {isLineTrue && index === top.length ? (
                       <p className={styles.cutoff}>
                         <span>↑ כרגע בדו״ח</span>

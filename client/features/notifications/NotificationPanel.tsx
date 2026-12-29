@@ -1,4 +1,5 @@
 import type { NotificationItem } from "@shared/schemas/notifications";
+import { EmptyPoster } from "../../pages/EmptyPoster";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { NotificationSettingsCard } from "./NotificationSettingsCard";
@@ -80,15 +81,10 @@ export function NotificationPanel({
           </div>
         ) : null}
         {pages && items.length === 0 && !query.isError ? (
-          <div className={styles.message}>
-            <p>
-              <strong>אין התראות עדיין</strong>
-            </p>
-            <p>
-              כאן יופיעו עדכונים כשדו״ח שהשתתפת בו ייחתם, כשנקודה שכתבת תיכנס
-              ל-5 המובילות, ותזכורות לישיבות בנושאים שלך.
-            </p>
-          </div>
+          <EmptyPoster title="אין התראות עדיין" tone="pink">
+            כאן יופיעו עדכונים כשדו״ח שהשתתפת בו ייחתם, כשנקודה שכתבת תיכנס ל-5
+            המובילות, ותזכורות לישיבות בנושאים שלך.
+          </EmptyPoster>
         ) : null}
         {items.length > 0 && (
           <List items={items} onRead={onRead} onClose={onClose} />

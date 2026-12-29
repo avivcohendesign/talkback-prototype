@@ -4,6 +4,7 @@ import { Button, Card } from "../../components";
 import { PreferenceStrip } from "../../features/preferences/PreferenceStrip";
 import { useAuth } from "../../lib/auth";
 import { useSignOut } from "../../lib/useSignOut";
+import { useActivity } from "../../features/activity/hooks";
 import styles from "./MinePage.module.css";
 
 /**
@@ -70,6 +71,7 @@ function MyArea({ email }: { email: string }) {
         <InterfaceIcon name="talkbacks" />
         <span>הטוקבקים שלי</span>
       </Link>
+      <VoicePoster />
       <nav aria-label="קיצורי דרך באזור האישי" className={styles.shortcuts}>
         <a href="#preferences">העדפות</a>
       </nav>
@@ -92,5 +94,31 @@ function MyArea({ email }: { email: string }) {
         </Button>
       </section>
     </>
+  );
+}
+
+/** Design (demo): "your voice" in big numbers, like a card to photograph and
+ *  share. From the personal activity; nothing until it has loaded. */
+function VoicePoster() {
+  const first = useActivity().data?.pages[0];
+  if (!first) return null;
+  const open = first.open_sessions.length;
+  const stats = [
+    { value: first.summary.locked_count + open, label: "ישיבות שהשתתפת בהן" },
+    { value: first.summary.in_top5_count, label: "פעמים ב-5 המובילות" },
+    { value: open, label: "ישיבות פתוחות עכשיו" },
+  ];
+  return (
+    <section aria-labelledby="my-voice" className={styles.voice}>
+      <h2 id="my-voice">הקול שלך</h2>
+      <dl>
+        {stats.map(({ value, label }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value.toLocaleString("he")}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }

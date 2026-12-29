@@ -5,6 +5,9 @@ import type { Topic } from "@shared/schemas/topics";
 import { Link } from "react-router";
 import { Card } from "../../components";
 import { formatSessionDate } from "../../lib/dates";
+import { useNow } from "../../lib/useNow";
+import { reportLockAt } from "@shared/participation";
+import { committeeStyle } from "../committees/color";
 import styles from "./SessionCard.module.css";
 
 const calendar = new Intl.DateTimeFormat("he-IL", {
@@ -25,6 +28,22 @@ type SessionCardProps = {
   /** Design: the user's topics and committees, to mark matching sessions. */
   interests?: { topic_ids: string[]; committee_ids: number[] };
 };
+
+const HOUR = 3_600_000;
+/** Design: how long a session counts as happening now, for the "עכשיו" tag. */
+const LIVE_HOURS = 3;
+/** Design: the countdown bar fills over the last week before participation closes. */
+const WINDOW = 7 * 24 * HOUR;
+
+function leftText(ms: number) {
+  const hours = ms / HOUR;
+  if (hours >= 48) return `נשארו ${Math.floor(hours / 24)} ימים להצביע`;
+  if (hours >= 2) return `נשארו ${Math.floor(hours)} שעות להצביע`;
+  if (hours >= 1) return "נשארה שעה להצביע";
+  return `נשארו ${Math.max(1, Math.round(ms / 60_000))} דקות להצביע`;
+}
+
+const BUBBLE = "M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z";
 
 const dayLabel = new Intl.DateTimeFormat("he-IL", {
   timeZone: ISRAEL_TIME_ZONE,
@@ -50,9 +69,17 @@ export function SessionList({
     <div className={styles.days}>
       {[...days].map(([date, rows]) => (
         <section key={date}>
-          <time className={styles.date} dir="auto" dateTime={date}>
-            {dayLabel.format(new Date(rows[0].starts_at))}
-          </time>
+          <div className={styles.dayHead}>
+            <time className={styles.date} dir="auto" dateTime={date}>
+              {dayLabel.format(new Date(rows[0].starts_at))}
+            </time>
+            <span className={styles.dayCount}>
+              <svg viewBox="0 0 20 25" aria-hidden="true">
+                <path d={BUBBLE} />
+              </svg>
+              {rows.length === 1 ? "ישיבה אחת" : `${rows.length} ישיבות`}
+            </span>
+          </div>
           <ul className={styles.list}>
             {rows.map((session) => (
               <li key={session.id}>
@@ -84,6 +111,16 @@ export function SessionCard({ session, asOf, topics = [], interests }: SessionCa
     session.topic_ids?.includes(topic.id),
   );
 
+  const now = useNow(60_000).getTime();
+  const start = Date.parse(session.starts_at);
+  const live =
+    !session.is_cancelled &&
+    !session.finished_at &&
+    now >= start &&
+    now < start + LIVE_HOURS * HOUR;
+  const left = reportLockAt(session.starts_at).getTime() - now;
+  const open = !session.is_cancelled && !session.report_status && left > 0;
+
   const matches = Boolean(
     interests &&
       (session.topic_ids?.some((id) => interests.topic_ids.includes(id)) ||
@@ -91,7 +128,14 @@ export function SessionCard({ session, asOf, topics = [], interests }: SessionCa
   );
 
   return (
-    <Card variant="editorial" padding="none" className={styles.card} data-match={matches || undefined}>
+    <Card
+      variant="editorial"
+      padding="none"
+      className={styles.card}
+      data-match={matches || undefined}
+      data-live={live || undefined}
+      style={committeeStyle(session.committee_id)}
+    >
       {labels.length > 0 && (
         <ul className={styles.labels} aria-label="נושאים">
           {labels.map((topic) => (
@@ -120,7 +164,11 @@ export function SessionCard({ session, asOf, topics = [], interests }: SessionCa
         </time>
         <h2 className={styles.title}>{first?.name ?? "סדר היום טרם פורסם."}</h2>
         <div className={styles.meta}>
-          <span>{session.committee_name}</span>
+          <span className={styles.committee}>
+            <i className={styles.committeeMark} aria-hidden="true" />
+            {session.committee_name}
+          </span>
+          {live && <strong className={styles.live}>עכשיו</strong>}
 
           {session.is_cancelled ? (
             <strong className={styles.cancelled}>בוטלה</strong>
@@ -142,6 +190,18 @@ export function SessionCard({ session, asOf, topics = [], interests }: SessionCa
               ))}
             </ul>
           )
+        )}
+        {open && (
+          <div className={styles.countdown}>
+            <span>{leftText(left)}</span>
+            <span
+              className={styles.bar}
+              aria-hidden="true"
+              style={{
+                ["--fill" as string]: Math.min(1, Math.max(0.04, 1 - left / WINDOW)),
+              }}
+            />
+          </div>
         )}
         {session.report_status === "locked" && (
           <Link

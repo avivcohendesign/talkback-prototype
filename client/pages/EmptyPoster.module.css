@@ -1,0 +1,73 @@
+.poster {
+  display: grid;
+  justify-items: center;
+  gap: 0.875rem;
+  padding: 2.25rem 1.375rem 2rem;
+  text-align: center;
+  background: var(--brand-blue);
+  color: var(--brand-cream);
+  --bubble: var(--brand-cream);
+  --bubble-accent: var(--brand-yellow);
+}
+.poster[data-tone="pink"] {
+  background: var(--brand-pink);
+  color: var(--brand-ink);
+  --bubble: var(--brand-cream);
+  --bubble-accent: var(--brand-blue);
+}
+.poster[data-tone="yellow"] {
+  background: var(--brand-yellow);
+  color: var(--brand-ink);
+  --bubble: var(--brand-cream);
+  --bubble-accent: var(--brand-coral);
+}
+.poster[data-tone="green"] {
+  background: var(--brand-green);
+  color: var(--brand-cream);
+  --bubble-accent: var(--brand-pink);
+}
+.art {
+  inline-size: 4.5rem;
+  block-size: auto;
+  overflow: visible;
+}
+.b {
+  fill: var(--bubble);
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+  animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.b:nth-child(5) {
+  fill: var(--bubble-accent);
+}
+.title {
+  margin: 0;
+  font: 900 var(--size-title-lg, 3rem) / 0.95 var(--font-titles, var(--font-display));
+  max-inline-size: 16ch;
+}
+.text {
+  margin: 0;
+  max-inline-size: 30ch;
+}
+@keyframes pop {
+  from {
+    transform: scale(0) rotate(-14deg);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .b {
+    animation: none;
+  }
+}
+/* In a list's empty state the poster stands on its own: no card or bar around it. */
+div:has(> .poster) {
+  border: 0 !important;
+  padding: 0 !important;
+}
+div:has(> div > .poster) {
+  border: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}

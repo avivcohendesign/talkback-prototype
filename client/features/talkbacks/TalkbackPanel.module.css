@@ -604,3 +604,28 @@
   background: var(--on-bubble);
   color: var(--bubble);
 }
+
+/* Design (demo): the five leading suggestions carry a big Levit number, as on
+   the third onboarding slide, so it is clear what goes into the report. */
+.list.list > li[data-rank] {
+  position: relative;
+}
+.list.list > li[data-rank]::after {
+  content: attr(data-rank);
+  position: absolute;
+  inset-block-start: -0.875rem;
+  inset-inline-end: 1rem;
+  display: grid;
+  place-items: center;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  padding-block-start: 0.3rem;
+  box-sizing: border-box;
+  background: var(--brand-yellow);
+  color: var(--brand-ink);
+  font: 900 var(--size-title-lg, 3rem) / 1 var(--font-titles, var(--font-display));
+  pointer-events: none;
+}
+.list.list > li[data-rank="1"]::after {
+  background: var(--brand-pink);
+}

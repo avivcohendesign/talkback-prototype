@@ -12,6 +12,7 @@ import { FreshnessNotice } from "../../features/sessions/FreshnessNotice";
 import { SessionList } from "../../features/sessions/SessionCard";
 import { useTopics } from "../../features/topics/hooks";
 import { defaultFeedFilters } from "./filters";
+import { EmptyPoster } from "../EmptyPoster";
 import styles from "./FeedPage.module.css";
 
 function FeedDate({ value }: { value: string }) {
@@ -68,7 +69,11 @@ export default function FeedPage() {
       query={query}
       what="הישיבות"
       isEmpty={(sessions) => sessions.length === 0}
-      empty={<p>אין ישיבות שמתאימות לסינון שנבחר.</p>}
+      empty={
+        <EmptyPoster title="אין ישיבות כאלה" tone="yellow">
+          אין ישיבות שמתאימות לסינון שנבחר. אפשר לשנות את הסינון ולנסות שוב.
+        </EmptyPoster>
+      }
     >
       {(sessions) => (
         <SessionList

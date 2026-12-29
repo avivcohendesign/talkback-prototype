@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { committeeStyle } from "../../features/committees/color";
 import styles from "./CommitteesPage.module.css";
 import { Card, QueryState } from "../../components";
 import { useCommittees } from "../../features/committees/hooks";
@@ -23,7 +24,7 @@ export default function CommitteesPage() {
           <ul className={styles.directory}>
             {committees.map((committee) => (
               <li key={committee.id}>
-                <Card padding="none">
+                <Card padding="none" style={committeeStyle(committee.id)}>
                   <Link
                     className={styles.entry}
                     to={`/committees/${committee.id}`}
