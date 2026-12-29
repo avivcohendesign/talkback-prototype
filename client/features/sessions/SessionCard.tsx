@@ -103,76 +103,63 @@ export function SessionList({
     const rows = days.get(current) ?? [];
     return (
       <div className={styles.days} data-pick-day="">
-        {weeks.map((week, w) => (
-          <div key={week[0]} className={styles.dayWeek}>
-            {weeks.length > 1 && (
-              <p className={styles.dayWeekLabel}>
-                {week.includes(today)
-                  ? "השבוע"
-                  : w > 0 && weeks[w - 1].includes(today)
-                    ? "שבוע הבא"
-                    : `השבוע של ${dayMonth.format(dayAt(week[0]))}`}
-              </p>
-            )}
-            <div
-              className={styles.dayPicker}
-              role="tablist"
-              aria-label="ימי השבוע"
-            >
-              {week.map((date) => {
-                const at = dayAt(date);
-                const dayRows = days.get(date) ?? [];
-                return (
-                  <button
-                    key={date}
-                    type="button"
-                    role="tab"
-                    aria-selected={date === current}
-                    aria-label={dayLabel.format(at)}
-                    data-today={date === today ? "" : undefined}
-                    data-past={date < today ? "" : undefined}
-                    data-empty={dayRows.length ? undefined : ""}
-                    className={styles.daySquare}
-                    onClick={() => {
-                      setDir(
-                        order.indexOf(date) > order.indexOf(current)
-                          ? "next"
-                          : "back",
-                      );
-                      setPicked(date);
-                    }}
-                  >
-                    <span className={styles.dayLetter}>
-                      {dayLetter.format(at).replace("יום ", "")}
-                    </span>
-                    <span className={styles.dayDate}>
-                      {dayOfMonth.format(at)}
-                    </span>
-                    {/* One dot per topic discussed that day, in the topic's colour. */}
-                    <span className={styles.dayDots} aria-hidden="true">
-                      {[
-                        ...new Set(
-                          dayRows.flatMap((row) => row.topic_ids ?? []),
-                        ),
-                      ]
-                        .slice(0, 3)
-                        .map((id) => (
-                          <i
-                            key={id}
-                            style={{
-                              background:
-                                ILLUSTRATION_COLOR[illustrationFor(id)] ??
-                                "var(--brand-ink)",
-                            }}
-                          />
-                        ))}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+        {/* One row of days; it scrolls sideways into the next week. */}
+        <div className={styles.dayPicker} role="tablist" aria-label="ימי השבוע">
+          {order.map((date, i) => {
+            const at = dayAt(date);
+            const dayRows = days.get(date) ?? [];
+            return (
+              <button
+                key={date}
+                ref={
+                  date === current
+                    ? (el) =>
+                        el?.scrollIntoView({
+                          block: "nearest",
+                          inline: "center",
+                        })
+                    : undefined
+                }
+                type="button"
+                role="tab"
+                aria-selected={date === current}
+                aria-label={dayLabel.format(at)}
+                data-today={date === today ? "" : undefined}
+                data-past={date < today ? "" : undefined}
+                data-week-start={i > 0 && at.getUTCDay() === 0 ? "" : undefined}
+                className={styles.daySquare}
+                onClick={() => {
+                  setDir(
+                    order.indexOf(date) > order.indexOf(current)
+                      ? "next"
+                      : "back",
+                  );
+                  setPicked(date);
+                }}
+              >
+                <span className={styles.dayLetter}>
+                  {dayLetter.format(at).replace("יום ", "")}
+                </span>
+                <span className={styles.dayDate}>{dayOfMonth.format(at)}</span>
+                {/* One dot per topic discussed that day, in the topic's colour. */}
+                <span className={styles.dayDots} aria-hidden="true">
+                  {[...new Set(dayRows.flatMap((row) => row.topic_ids ?? []))]
+                    .slice(0, 3)
+                    .map((id) => (
+                      <i
+                        key={id}
+                        style={{
+                          background:
+                            ILLUSTRATION_COLOR[illustrationFor(id)] ??
+                            "var(--brand-ink)",
+                        }}
+                      />
+                    ))}
+                </span>
+              </button>
+            );
+          })}
+        </div>
         <section
           key={current}
           role="tabpanel"
@@ -228,11 +215,6 @@ export function SessionList({
 }
 const dayLetter = new Intl.DateTimeFormat("he-IL", {
   weekday: "short",
-  timeZone: ISRAEL_TIME_ZONE,
-});
-const dayMonth = new Intl.DateTimeFormat("he-IL", {
-  day: "numeric",
-  month: "numeric",
   timeZone: ISRAEL_TIME_ZONE,
 });
 /** Noon UTC on an Israel calendar date ("YYYY-MM-DD"): the same date in Israel. */

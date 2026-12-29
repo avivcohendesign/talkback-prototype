@@ -358,3 +358,8 @@
 .banner.banner.banner.banner {
   margin-block-end: 3rem; /* clear the tail */
 }
+/* Design (Dec 29): the freshness note closes the page instead of opening it. */
+.feed > [role="status"]:last-child {
+  margin-block: 0 var(--space-6, 1.5rem);
+  font-size: var(--text-base);
+}

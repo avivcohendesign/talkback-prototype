@@ -588,16 +588,18 @@
   gap: 0.375rem;
 }
 
-/* Every working day shows, even with no sessions; a week that runs into the
-   next gets a second row with a small label. */
-.dayWeek {
-  display: grid;
-  gap: 0.375rem;
+/* Every working day shows, even with no sessions, in one row that scrolls
+   sideways into the next week; five days fit on screen, a new week starts
+   after a wider gap. */
+.dayPicker {
+  scroll-snap-type: x proximity;
 }
-.dayWeekLabel {
-  margin: 0;
-  font: 900 0.9375rem/1.2 var(--font-display);
-  color: var(--brand-ink);
+.dayPicker .daySquare {
+  flex: 0 0 calc((100% - 4 * 0.375rem) / 5);
+  scroll-snap-align: start;
+}
+.dayPicker .daySquare[data-week-start] {
+  margin-inline-start: 0.75rem;
 }
 .daySquare[data-past]:not([aria-selected="true"]) {
   opacity: 0.45;

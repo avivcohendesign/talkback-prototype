@@ -121,7 +121,6 @@ export default function FeedPage() {
             )}
         </div>
       </header>
-      <FreshnessNotice />
       <Tabs
         variant="editorial"
         className={styles.views}
@@ -277,6 +276,8 @@ export default function FeedPage() {
             ))}
         </Tabs.Panel>
       </Tabs>
+      {/* Design (Dec 29): the freshness note sits at the end of the page. */}
+      <FreshnessNotice />
     </main>
   );
 }
