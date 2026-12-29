@@ -580,14 +580,6 @@
     animation: none;
   }
 }
-/* The date is the big title size (48), the weekday the small one. */
-.dayPicker .daySquare .dayDate {
-  font-size: 3rem !important;
-  line-height: 1 !important;
-}
-.dayPicker .daySquare .dayLetter {
-  font-size: 1.0625rem !important;
-}
 .dayPicker .daySquare {
   flex: 1 1 0;
   min-inline-size: 0;
