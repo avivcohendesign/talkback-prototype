@@ -196,3 +196,26 @@
   padding: 1.25rem var(--page-gutter) 1.75rem;
   font: var(--ds-banner-title);
 }
+
+/* Design: every title banner is a speech bubble, with the same small tail
+   centred under it. */
+.title.title.title::after {
+  display: block;
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% - 1px);
+  inset-block-end: auto;
+  z-index: 1;
+  inline-size: 3.125rem;
+  block-size: 2.875rem;
+  margin-inline: auto;
+  background: var(--brand-blue);
+  mask: none;
+  transform: none;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}
+.form.form.form {
+  margin-block-start: calc(2.875rem + var(--space-4)); /* clear the tail */
+}

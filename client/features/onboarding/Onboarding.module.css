@@ -780,7 +780,7 @@
 .bubble h1 {
   margin: 0;
   word-spacing: 100vw; /* one word per line, as on the posters */
-  font: 900 3rem/1.2 var(--font-display);
+  font: 900 3rem/2.625rem var(--font-display); /* 48/42, as in Figma */
   letter-spacing: normal;
 }
 .bubble .text {
@@ -947,4 +947,24 @@
 .story[data-slide="1"] + .actions.actions.actions button + button,
 .story[data-slide="2"] + .actions.actions.actions button + button {
   color: var(--brand-cream);
+}
+
+/* Design: every title banner is a speech bubble, with the same small tail
+   centred under it. */
+.catalog.catalog.catalog .masthead::after {
+  display: block;
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% - 1px);
+  inset-block-end: auto;
+  z-index: 1;
+  inline-size: 3.125rem;
+  block-size: 2.875rem;
+  margin-inline: auto;
+  background: var(--brand-blue);
+  mask: none;
+  transform: none;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
 }
