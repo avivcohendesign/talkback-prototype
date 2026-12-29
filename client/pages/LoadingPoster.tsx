@@ -335,7 +335,7 @@ function Signs() {
     <Poster color={RED}>
       {sign(20, 640, 320, 300, 170, 0.05, -4)}
       {sign(470, 700, 290, 280, 620, 0.2, 4)}
-      {sign(150, 520, 480, 330, 390, 0.4, 0)}
+      {sign(115, 520, 550, 480, 390, 0.4, 0)}
       <Anim
         className={styles.pop}
         style={{ ...delay(1), transformOrigin: "390px 700px" }}
@@ -362,6 +362,20 @@ function Signs() {
           fill="#fff"
         >
           מחאה
+        </text>
+      </Anim>
+      <Anim
+        className={styles.pop}
+        style={{ ...delay(1.24), transformOrigin: "390px 900px" }}
+      >
+        <text
+          x={390}
+          y={940}
+          textAnchor="middle"
+          className={`${styles.levit} ${styles.sign}`}
+          fill="#fff"
+        >
+          לטוקבק
         </text>
       </Anim>
     </Poster>
