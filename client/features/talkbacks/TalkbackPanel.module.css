@@ -883,3 +883,8 @@
   display: flex;
   flex-direction: column;
 }
+
+/* Design (demo, Dec 30): no big yellow rank numbers, as in the Figma. */
+.list.list.list > li[data-rank]::after {
+  display: none;
+}
