@@ -207,8 +207,18 @@ function Flow({ onFinish }: { onFinish: () => void }) {
             className={styles.back}
             disabled={step === "topics" && saving}
             onClick={() => open(back)}
+            aria-label="חזרה"
           >
-            חזרה
+            {/* Design (Dec 30): the same back arrow as every other screen. */}
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+              <path
+                d="M4 12h16M13 5l7 7-7 7"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="square"
+              />
+            </svg>
           </Button>
         )}
         {position && (

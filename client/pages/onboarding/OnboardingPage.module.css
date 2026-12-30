@@ -174,3 +174,14 @@
 .top.top {
   border-block-end: 0;
 }
+/* Design (Dec 30): the back arrow, and a cream header as on every screen. */
+.top.top {
+  background: var(--brand-cream);
+  border: 0;
+  box-shadow: none;
+}
+.top .back.back {
+  min-inline-size: 2.75rem;
+  padding: 0;
+  color: var(--brand-ink);
+}

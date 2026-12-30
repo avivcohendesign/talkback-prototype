@@ -1,7 +1,13 @@
 import { currentReturnPath } from "../lib/returnPath";
 import { Suspense } from "react";
 import { InterfaceIcon } from "../components/InterfaceIcon";
-import { Link, NavLink, Outlet, useLocation } from "react-router";
+import {
+  Link,
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+} from "react-router";
 import { Dialog, Spinner } from "../components";
 import { LoadingPoster } from "./LoadingPoster";
 import { NotificationBell } from "../features/notifications/NotificationBell";
@@ -46,6 +52,7 @@ export function Layout() {
             </Dialog.Close>
             <Navigation />
           </Dialog>
+          <BackButton />
           <Link to="/" className={styles.logo}>
             {APP_NAME}
           </Link>
@@ -83,6 +90,38 @@ export function Layout() {
         <p>הסדנא לידע ציבורי</p>
       </footer>
     </div>
+  );
+}
+
+/**
+ * Design (Dec 30): an arrow back to the previous screen, on every screen but
+ * the home screen. A screen opened directly (nothing before it in this tab)
+ * goes back to the home screen.
+ */
+function BackButton() {
+  const navigate = useNavigate();
+  const { pathname, key } = useLocation();
+  if (pathname === "/" || pathname === "") return null;
+  return (
+    <button
+      type="button"
+      className={styles.back}
+      aria-label="חזרה למסך הקודם"
+      onClick={() => {
+        if (key !== "default" && window.history.length > 1) void navigate(-1);
+        else void navigate("/");
+      }}
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+        <path
+          d="M4 12h16M13 5l7 7-7 7"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="square"
+        />
+      </svg>
+    </button>
   );
 }
 

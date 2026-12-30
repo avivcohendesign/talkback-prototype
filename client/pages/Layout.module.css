@@ -312,3 +312,29 @@
 .header.header {
   background: var(--brand-cream);
 }
+
+/* Design (Dec 30): the back arrow at the start of the header (the right
+   side), on every screen but the home screen. */
+.back {
+  display: grid;
+  place-items: center;
+  grid-column: 1;
+  justify-self: start;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-inline-start: -0.625rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  cursor: pointer;
+}
+.back:focus-visible {
+  outline: 3px solid var(--brand-ink);
+  outline-offset: -3px;
+}
+@media screen and (min-width: 62rem) {
+  .back {
+    display: none;
+  }
+}
