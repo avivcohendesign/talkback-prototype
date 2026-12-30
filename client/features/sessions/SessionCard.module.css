@@ -878,3 +878,41 @@
 .card.card.card[data-cancelled] .title {
   text-decoration-thickness: 1.5px;
 }
+
+/* The letters sat low in the circle on iPhone: the font's ascent and descent
+   differ between browsers. Each line is trimmed to its letters' height
+   (text-box), then "יום" and the letter are stacked and centred, a little
+   above the middle as in the Figma. */
+.dayRow .dayPicker .daySquare {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0 0 0.25rem !important;
+}
+.dayRow .daySquare .dayWord,
+.dayRow .daySquare .dayLetter {
+  display: block;
+  margin: 0 !important;
+  line-height: 1 !important;
+  text-box: trim-both cap alphabetic;
+}
+.dayRow .daySquare .dayLetter {
+  font-size: 2.125rem !important;
+}
+@supports not (text-box: trim-both cap alphabetic) {
+  .dayRow .daySquare .dayWord {
+    margin-block-end: -0.125rem !important;
+  }
+  .dayRow .daySquare .dayLetter {
+    margin-block: -0.25rem -0.4rem !important;
+  }
+}
+.dayRow .daySquare .dayLetter {
+  font-size: 2.875rem !important;
+}
+.dayRow .dayPicker .daySquare {
+  gap: 0.3125rem;
+  padding: 0 0 0.125rem !important;
+}
