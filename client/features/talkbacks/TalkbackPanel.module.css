@@ -888,3 +888,68 @@
 .list.list.list > li[data-rank]::after {
   display: none;
 }
+
+/* Design (demo, Dec 30): signed out, the "כתיבת טוקבק" banner is there too,
+   at the bottom, and leads to signing in. */
+.participation.participation.participation > p:has(> a[href$="/signin"]) {
+  position: sticky;
+  inset-block-end: calc(4.25rem + 0.75rem + env(safe-area-inset-bottom));
+  z-index: 5;
+  order: 99;
+  margin: 1.75rem 1.25rem 0;
+  padding: 0;
+  background: none;
+}
+.participation.participation.participation > p > a[href$="/signin"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 3.625rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+  font-size: 0;
+  text-decoration: none;
+}
+.participation.participation.participation > p > a[href$="/signin"]::before {
+  content: "כתיבת טוקבק";
+  font: 700 1.375rem/1 var(--font-reading);
+}
+.participation.participation.participation > p > a[href$="/signin"]::after {
+  display: none;
+}
+
+/* Design (demo, Dec 30): the old prompt panel is gone. The heading stays for
+   screen readers and as the focus target; the composer's state lines hide. */
+.participation.participation.participation > h2 {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.participation.participation.participation > p:not([role]):not(:has(a)) {
+  display: none;
+}
+.participation.participation.participation > p > a[href$="/signin"] {
+  font-size: 0 !important;
+}
+.participation.participation.participation > p > a[href$="/signin"]::before {
+  font-size: 1.375rem !important;
+}
+.suggestion.suggestion.suggestion .counts.counts {
+  font-size: 0 !important; /* hides the " · " between the counts */
+}
+.participation.participation.participation > :not(h2) {
+  margin-inline: 1.25rem;
+  padding-inline: 0;
+  background: none;
+}
+html .participation.participation.participation > [data-tb-sheet="closed"] {
+  background: var(--brand-ink);
+}

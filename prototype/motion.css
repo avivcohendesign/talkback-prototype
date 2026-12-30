@@ -183,7 +183,7 @@ html.tb-motion [data-tb-sheet="closed"] > * {
   display: none !important;
 }
 html.tb-motion [data-tb-sheet="closed"]::before {
-  content: "לכתוב טוקבק";
+  content: "כתיבת טוקבק";
   display: flex;
   align-items: center;
   justify-content: center;
@@ -414,7 +414,7 @@ html.tb-motion [data-tb-toasted] {
   }
 }
 
-/* Design (demo, Dec 30): in the talkbacks tab, "לכתוב טוקבק" is a navy banner
+/* Design (demo, Dec 30): in the talkbacks tab, "כתיבת טוקבק" is a navy banner
    that stays on screen above the bottom bar while you scroll the talkbacks;
    it opens the writing sheet. */
 html.tb-motion [data-tb-sheet="closed"] {

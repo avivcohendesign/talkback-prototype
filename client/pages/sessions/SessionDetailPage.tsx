@@ -3,6 +3,7 @@ import { useLocation, useParams } from "react-router";
 import { useState } from "react";
 import { Separator } from "../../components";
 import { ExplanationPanel } from "../../features/explanations/ExplanationPanel";
+import { useSessionExplanation } from "../../features/explanations/hooks";
 import { SessionHeader } from "../../features/sessions/SessionHeader";
 import { TalkbackPanel } from "../../features/talkbacks/TalkbackPanel";
 import NotFoundPage from "../NotFoundPage";
@@ -17,6 +18,44 @@ import styles from "./SessionDetailPage.module.css";
  *   ExplanationPanel  Track B   features/explanations/
  *   TalkbackPanel     Track C   features/talkbacks/
  */
+/**
+ * Design (demo, Dec 30): the explanation's content, as the developers' code
+ * has it (`content.impact`, `content.points`). The demo's schema predates it.
+ */
+type DemoContent = { impact?: string; points?: string[] };
+function useContent(sessionId: number): DemoContent | undefined {
+  const { data } = useSessionExplanation(sessionId);
+  return (data as { content?: DemoContent } | undefined)?.content;
+}
+
+/** "נקודות לחשיבה": the explanation's points, at the top of the talkbacks tab. */
+function ThinkingPoints({ sessionId }: { sessionId: number }) {
+  const points = useContent(sessionId)?.points ?? [];
+  if (!points.length) return null;
+  return (
+    <section className={styles.points} aria-labelledby="points-heading">
+      <h2 id="points-heading">נקודות לחשיבה</h2>
+      <ul>
+        {points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** "איך זה נוגע אליי?": the explanation's impact text. */
+function Relevance({ sessionId }: { sessionId: number }) {
+  const impact = useContent(sessionId)?.impact;
+  if (!impact) return null;
+  return (
+    <section className={styles.relevance} aria-labelledby="relevance-heading">
+      <h2 id="relevance-heading">איך זה נוגע אליי?</h2>
+      <p>{impact}</p>
+    </section>
+  );
+}
+
 export default function SessionDetailPage() {
   const id = parseKnessetId(useParams().id);
   // Design (demo, Dec 30): two tabs under the banner. "מה בדיון" is the
@@ -66,6 +105,7 @@ export default function SessionDetailPage() {
         <SessionHeader sessionId={id} part="agenda" />
         <Separator />
         <ExplanationPanel sessionId={id} />
+        <Relevance sessionId={id} />
       </div>
       <div
         role="tabpanel"
@@ -74,6 +114,7 @@ export default function SessionDetailPage() {
         hidden={tab !== "talkbacks"}
         className={styles.talkbacks}
       >
+        <ThinkingPoints sessionId={id} />
         <TalkbackPanel sessionId={id} />
       </div>
     </main>

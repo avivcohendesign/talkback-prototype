@@ -17,7 +17,9 @@
     var weeks = Math.ceil((Date.now() + 3 * 3600e3 - first) / WEEK);
     if (weeks <= 0) return;
     D.sessions.forEach(function (x) {
-      x.starts_at = new Date(Date.parse(x.starts_at) + weeks * WEEK).toISOString();
+      x.starts_at = new Date(
+        Date.parse(x.starts_at) + weeks * WEEK,
+      ).toISOString();
     });
   })();
   // Demo: the first session is happening now, for the "עכשיו" tag.
@@ -29,7 +31,10 @@
       .sort(function (a, b) {
         return Date.parse(a.starts_at) - Date.parse(b.starts_at);
       })[0];
-    if (first) first.starts_at = new Date(Math.floor((Date.now() - 25 * 60e3) / 300e3) * 300e3).toISOString();
+    if (first)
+      first.starts_at = new Date(
+        Math.floor((Date.now() - 25 * 60e3) / 300e3) * 300e3,
+      ).toISOString();
   })();
   // Demo: votes and suggestions made in this tab (kept until it is closed).
   var VOTES = {}; // talkback id -> vote
@@ -261,7 +266,9 @@
     if (p === "/api/sessions") {
       var ids = [];
       try {
-        ids = new URL(url, location.href).searchParams.getAll("committee_id").map(Number);
+        ids = new URL(url, location.href).searchParams
+          .getAll("committee_id")
+          .map(Number);
       } catch (e) {}
       return Promise.resolve(
         json(
@@ -283,6 +290,20 @@
           session_id: +m[1],
           summary_he:
             "הסבר קצר על הישיבה יופיע כאן: על מה מדברים, למה זה חשוב, ומי מגיע לדיון. (טקסט לדוגמה)",
+          // As in the developers' code (Dec 30): what's on the table, how it can
+          // affect people, and points to think about. Sample text.
+          content: {
+            on_the_table:
+              "הסבר קצר על הישיבה יופיע כאן: על מה מדברים, למה זה חשוב, ומי מגיע לדיון. (טקסט לדוגמה)",
+            impact:
+              "כאן יופיע הסבר קצר על הקשר בין הדיון לחיים שלך: מי עשוי להיות מושפע מההחלטות, באילו תחומים, ומה כדאי לדעת לפני שמגיבים. (טקסט לדוגמה)",
+            points: [
+              "מי ייהנה מההחלטה, ומי עלול להיפגע ממנה? (לדוגמה)",
+              "כמה זה יעלה, ומאיפה יגיע הכסף? (לדוגמה)",
+              "איך יידעו אם זה עובד? (לדוגמה)",
+            ],
+            situations: [],
+          },
           provider: "gemini",
           model: null,
           generated_at: "2026-12-22T10:00:00Z",
@@ -317,14 +338,21 @@
       var prefix = "00000000-0000-4000-8000-" + pad(sidq);
       var mineVotes = Object.keys(VOTES)
         .filter(function (id) {
-          return id.indexOf(prefix) === 0 || (MINE[sidq] || []).indexOf(id) >= 0;
+          return (
+            id.indexOf(prefix) === 0 || (MINE[sidq] || []).indexOf(id) >= 0
+          );
         })
         .map(function (id) {
           return { talkback_id: id, vote: VOTES[id] };
         });
-      return Promise.resolve(json({ talkback_ids: MINE[sidq] || [], votes: mineVotes }));
+      return Promise.resolve(
+        json({ talkback_ids: MINE[sidq] || [], votes: mineVotes }),
+      );
     }
-    var method = ((init && init.method) || (input instanceof Request ? input.method : "GET")).toUpperCase();
+    var method = (
+      (init && init.method) ||
+      (input instanceof Request ? input.method : "GET")
+    ).toUpperCase();
     if ((m = p.match(/^\/api\/talkbacks\/([0-9a-f-]+)\/vote$/))) {
       if (method === "DELETE") delete VOTES[m[1]];
       else VOTES[m[1]] = bodyOf(init).vote;
@@ -352,7 +380,10 @@
       (MINE[sid2] = MINE[sid2] || []).push(created.id);
       return Promise.resolve(json(created, 201));
     }
-    if ((m = p.match(/^\/api\/talkbacks\/([0-9a-f-]+)$/)) && method === "DELETE") {
+    if (
+      (m = p.match(/^\/api\/talkbacks\/([0-9a-f-]+)$/)) &&
+      method === "DELETE"
+    ) {
       Object.keys(ADDED).forEach(function (k) {
         ADDED[k] = ADDED[k].filter(function (t) {
           return t.id !== m[1];
