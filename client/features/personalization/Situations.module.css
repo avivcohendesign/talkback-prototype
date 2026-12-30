@@ -1,0 +1,80 @@
+/* "מה מתאר אותי": the block in the settings, the window, and the choices,
+   which onboarding shows too. */
+.mine {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+  font: var(--ds-body);
+}
+.mine :where(h3, p) {
+  margin: 0;
+}
+.mine h3 {
+  font: 700 1.125rem/1.3 var(--font-label);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+.choices > p {
+  margin: 0;
+}
+
+/* Design (Figma, Dec 30): the choices as pills, in families. */
+.picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.375rem;
+}
+.picker fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.picker legend {
+  padding: 0;
+  color: var(--brand-muted);
+  font: 400 0.9375rem/1.2 var(--font-reading);
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  /* The labels are full touch targets, so there is no gap between the rows. */
+  gap: 0 var(--space-2);
+  margin-block-start: 0.1875rem;
+}
+
+/* The list is long, so its buttons stay in view. */
+.window > :last-child {
+  position: sticky;
+  inset-block-end: calc(-1 * var(--space-6));
+  margin-block-end: calc(-1 * var(--space-6));
+  padding-block: var(--space-3);
+  background: var(--brand-paper);
+}
+
+.box {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--ds-card-pad);
+  background: var(--brand-cream);
+}
+.box p {
+  margin: 0;
+}
+.box .boxTitle {
+  font: 700 1.125rem/1.3 var(--font-label);
+}
+.sensitive {
+  display: grid;
+  justify-self: stretch;
+  gap: var(--space-3);
+}
+.sensitive[hidden] {
+  display: none;
+}

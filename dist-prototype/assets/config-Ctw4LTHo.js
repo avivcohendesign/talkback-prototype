@@ -1,0 +1,1 @@
+var e=`https://example.supabase.co`,t=`sb_publishable_prototype`,n=!!t,r=`טוקבק`;export{e as i,n,t as r,r as t};

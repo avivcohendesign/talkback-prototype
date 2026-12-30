@@ -35,10 +35,10 @@ function renderCard(
         session={data}
         asOf={asOf}
         topics={[
-          { id: "health", name_he: "בריאות", sort_order: 2 },
-          { id: "housing", name_he: "דיור ובינוי", sort_order: 7 },
-          { id: "transport", name_he: "תחבורה", sort_order: 9 },
-        ]}
+          { id: "health", name_he: "בריאות" },
+          { id: "housing", name_he: "דיור ובינוי" },
+          { id: "transport", name_he: "תחבורה" },
+        ].map((topic, i) => ({ ...topic, examples_he: null, sort_order: i }))}
       />
     </MemoryRouter>,
   );

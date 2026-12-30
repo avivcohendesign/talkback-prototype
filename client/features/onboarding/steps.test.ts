@@ -3,6 +3,7 @@ import type { Topic } from "@shared/schemas/topics";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { DevicePush } from "../notifications/push";
 import {
+  changedChoices,
   claimRedirect,
   followsSomething,
   installedOfferView,
@@ -34,6 +35,7 @@ afterEach(() => vi.unstubAllGlobals());
 const topic = (id: string, sort_order: number): Topic => ({
   id,
   name_he: id,
+  examples_he: null,
   sort_order,
 });
 // Out of order on purpose, with `other` in the middle.
@@ -52,6 +54,7 @@ describe("the steps", () => {
   const list = (changes: Partial<Parameters<typeof onboardingSteps>[0]> = {}) =>
     onboardingSteps({
       catalog: CATALOG,
+      canStore: false,
       verifyPreview: false,
       push: "off",
       ...changes,
@@ -97,6 +100,16 @@ describe("the steps", () => {
     ]);
   });
 
+  it("asks what describes the person after the topics, where the device can keep the answer", () => {
+    expect(list({ canStore: true })).toEqual([
+      "intro",
+      "topics",
+      "situations",
+      "notifications",
+    ]);
+    expect(list({ canStore: false })).not.toContain("situations");
+  });
+
   it("always has the intro, also when it's the only step", () => {
     expect(list({ catalog: [], push: "on" })).toEqual(["intro"]);
   });
@@ -105,6 +118,7 @@ describe("the steps", () => {
     const all = [...STEPS];
     expect(all.map((step) => stepAfter(all, step))).toEqual([
       "topics",
+      "situations",
       "verify",
       "notifications",
       null,
@@ -119,6 +133,7 @@ describe("the steps", () => {
       null,
       "intro",
       "topics",
+      "situations",
       "verify",
     ]);
     expect(stepBefore(short, "notifications")).toBe("intro");
@@ -126,12 +141,12 @@ describe("the steps", () => {
   });
 
   it("numbers the steps after the intro, and hides the number when there is one", () => {
-    const three: OnboardingStep[] = [...STEPS];
-    expect(stepPosition(three, "intro")).toBeNull();
-    expect(stepPosition(three, "topics")).toEqual({ current: 1, total: 3 });
-    expect(stepPosition(three, "notifications")).toEqual({
-      current: 3,
-      total: 3,
+    const all: OnboardingStep[] = [...STEPS];
+    expect(stepPosition(all, "intro")).toBeNull();
+    expect(stepPosition(all, "topics")).toEqual({ current: 1, total: 4 });
+    expect(stepPosition(all, "notifications")).toEqual({
+      current: 4,
+      total: 4,
     });
     expect(
       stepPosition(["intro", "topics", "notifications"], "topics"),
@@ -145,6 +160,7 @@ describe("the steps", () => {
     expect(STEPS.map(stepPath)).toEqual([
       "/onboarding",
       "/onboarding?step=topics",
+      "/onboarding?step=situations",
       "/onboarding?step=verify",
       "/onboarding?step=notifications",
     ]);
@@ -165,9 +181,26 @@ describe("the steps", () => {
       const now = status({ isPending: false, data: { status: name } }, true);
       expect(now).toBe<PushStepStatus>("off");
       expect(
-        onboardingSteps({ catalog: [], verifyPreview: false, push: now }),
+        onboardingSteps({
+          catalog: [],
+          canStore: false,
+          verifyPreview: false,
+          push: now,
+        }),
       ).toContain("notifications");
     }
+  });
+});
+
+describe("what describes the person", () => {
+  it("writes only what was changed on the screen", () => {
+    expect(
+      changedChoices(["student", "patient"], ["patient", "women"]),
+    ).toEqual([
+      { id: "women", isChosen: true },
+      { id: "student", isChosen: false },
+    ]);
+    expect(changedChoices(["patient"], ["patient"])).toEqual([]);
   });
 });
 

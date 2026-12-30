@@ -5,6 +5,9 @@
 Help readers find sessions by topic using persisted assignments and the existing
 Hebrew catalog. Keep sync, classification and personal feeds unchanged.
 
+Since [spec 16](16-personalization.md) the topics come from Gemini, and the
+catalog has 18 of them and `other`.
+
 ## Behavior
 
 - Add `topic_ids` to each session list item. Return all assigned IDs even when

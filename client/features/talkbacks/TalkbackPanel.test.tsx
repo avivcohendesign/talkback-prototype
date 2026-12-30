@@ -20,6 +20,8 @@ import {
   useDeleteTalkback,
   useRemoveVote,
 } from "./hooks";
+import type { PendingPoint } from "./pendingPoint";
+import { SuggestionProvider } from "./SuggestionProvider";
 import { TalkbackPanel } from "./TalkbackPanel";
 
 /*
@@ -90,7 +92,9 @@ const render = () =>
   renderToStaticMarkup(
     <QueryClientProvider client={client}>
       <MemoryRouter>
-        <TalkbackPanel sessionId={ID} />
+        <SuggestionProvider sessionId={ID}>
+          <TalkbackPanel sessionId={ID} />
+        </SuggestionProvider>
       </MemoryRouter>
     </QueryClientProvider>,
   );
@@ -121,6 +125,7 @@ beforeEach(() => {
   auth = { user: alice, loading: false };
   api.mockReset();
   toast.mockReset();
+  vi.unstubAllGlobals();
 });
 
 describe("the writing area", () => {
@@ -176,12 +181,52 @@ describe("the writing area", () => {
     setMine("a", "b");
     expect(render()).toContain("נשארה לך הצעה אחת לישיבה הזו.");
   });
+
+  it("opens with the point that was tapped before signing in", () => {
+    const HINT = "אפשר לשנות את הפתיחה, ולהוסיף מה קורה היום או מה חסר.";
+    const open = (pending: PendingPoint | null) => {
+      vi.stubGlobal("sessionStorage", {
+        getItem: () => JSON.stringify(pending),
+      });
+      return render();
+    };
+    setSession();
+    setList();
+    setMine();
+    const html = open({ session_id: ID, point: "מחיר הנסיעה" });
+    expect(html).toMatch(/<textarea[^>]*>חשוב לי שידברו על מחיר הנסיעה</);
+    expect(html).toContain(HINT);
+    for (const pending of [
+      null,
+      { session_id: ID, point: null },
+      { session_id: ID + 1, point: "מחיר הנסיעה" },
+    ]) {
+      const html = open(pending);
+      expect(html).toMatch(/<textarea[^>]*><\/textarea>/);
+      expect(html).not.toContain(HINT);
+    }
+  });
+
+  it("tells a person who chose what describes them that the words may hint at it", () => {
+    const LINE = "מה שבחרת במכשיר לא מצורף להצעה.";
+    setSession();
+    setList();
+    setMine();
+    for (const ids of [[], ["student"]]) {
+      vi.stubGlobal("localStorage", {
+        getItem: () => JSON.stringify({ v: 1, user: null, ids }),
+        setItem: () => {},
+        removeItem: () => {},
+      });
+      expect(render().includes(LINE)).toBe(ids.length > 0);
+    }
+  });
 });
 
 describe("the list", () => {
   it("shows an empty state", () => {
     setList();
-    expect(render()).toContain("אין עדיין הצעות לישיבה הזו.");
+    expect(render()).toContain("עוד אין כאן הצעות");
   });
 
   it("marks only my suggestions, with a delete button, and shows everyone's counts", () => {

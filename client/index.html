@@ -10,20 +10,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>טוקבק</title>
 
-    <!-- Icons. The files are in client/public/ - replace them with your own. -->
-    <link rel="icon" href="/icons/favicon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
-    <link rel="manifest" href="/manifest.json" />
-
-    <!-- The heading font (--font-titles in client/styles/tokens.css). -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/icons/favicon.png?v=3"
     />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/icons/icon-192.png?v=3"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/icons/icon-180.png?v=3"
+    />
+    <link rel="manifest" href="/manifest.json?v=3" />
+
+    <!-- Start the shared display and interface faces before the app loads. -->
+    <link
+      rel="preload"
+      href="/fonts/levit-1950-black-extended.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/google-sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- Design: the motion layer (transitions, gestures, toasts, splash). Plain
+      files apart from the app; remove these two lines to turn it off. -->
+    <link rel="stylesheet" href="/motion/motion.css" />
   </head>
   <body>
+    <script src="/motion/motion.js"></script>
     <!-- React draws the whole app inside this one empty div. -->
     <div id="root"></div>
     <script type="module" src="/main.tsx"></script>

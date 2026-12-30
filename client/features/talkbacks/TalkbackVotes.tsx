@@ -138,7 +138,7 @@ export function TalkbackVotes({
               <span className={styles.mark} aria-hidden="true">
                 {vote === myVote ? "✓" : null}
               </span>
-              {/* Design (demo): each choice carries its own count. */}
+              {/* Design: each choice carries its own count. */}
               <span className={styles.choiceCount} aria-hidden="true">
                 {format(
                   vote === "support"

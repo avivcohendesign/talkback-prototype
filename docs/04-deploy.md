@@ -31,6 +31,18 @@ and deploys using the generated `dist/server/wrangler.json`.
   GitHub Actions and the Worker. The Worker also needs `AI_PROVIDER=gemini`,
   `GEMINI_API_KEY` and `EXPLANATION_DAILY_LIMIT`. `EXPLANATION_APPROVED_HASHES`
   is an optional allowlist; leave it unset to explain every public agenda.
+- `EXPLANATION_PROMPT` in `wrangler.jsonc` chooses the prompt: `personal`, or
+  `previous` to go back to the one from before spec 16. It needs no other
+  change.
+- `GEMINI_MODEL` in `wrangler.jsonc` chooses the model. `gemini-3.8-flash` is
+  stronger than `gemini-3.1-flash-lite`, and costs about $5 a month for 200
+  sessions, by the prices of January 2027. Turn on billing for the key's Google
+  project first: on a free key the model was often too busy. A new model,
+  prompt, topic or situation makes the next syncs write every upcoming text
+  again, about 55 in a normal week. The old texts stay on the page meanwhile.
+- `EXPLANATION_DAILY_LIMIT` is our own cap: 1 to 100 requests in 24 hours. Set
+  it to 100. Google's quota for the model is separate, and is visible only in AI
+  Studio.
 - `REPORT_SECRET` and `REPORT_RECIPIENT` are Worker secrets for the committee
   reports. A Cron Trigger locks the reports that are due. With the same
   `REPORT_SECRET` in GitHub Actions, every sync does that too, as a backup.
@@ -53,6 +65,22 @@ and deploys using the generated `dist/server/wrangler.json`.
 - Wrangler configuration governs plain variables on deployment. Keep Gemini
   secrets in Worker Secrets and verify any dashboard-only variables after a
   coordinated deployment. To stop generation, set `EXPLANATION_WRITE=false`.
+
+## Explanations: what to look at, and hiding a wrong one
+
+After each sync, the summary of the "Knesset sync" run in GitHub Actions lists:
+
+- **Sessions with 3 unusable answers in a day.** They wait until the next day.
+  Look at their agenda if it keeps happening.
+- **"מונחים לבדיקה":** terms that the model explained from its own knowledge.
+  Once a week, go over them: approve a definition in `server/lib/ai/terms.ts`,
+  fix it, or hide the text.
+
+To take a wrong text off the page, open **Actions → Explanation admin → Run
+workflow** and fill in the number from the address of the session's page, `hide`
+and the reason. The page then says that there is no explanation yet, and the
+sync doesn't write one again until the agenda changes. `regenerate` writes a new
+text at any time. The old one stays until the new one is ready.
 
 ## Turning on push
 

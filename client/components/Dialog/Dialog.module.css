@@ -68,8 +68,8 @@
 .title {
   margin: 0;
   font-size: var(--text-xl);
-  font-family: var(--font-display);
-  font-weight: 900;
+  font-family: var(--font-titles);
+  font-weight: 700;
   line-height: 1.2;
   color: var(--color-text);
 }

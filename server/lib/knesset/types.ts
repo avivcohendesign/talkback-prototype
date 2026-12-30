@@ -60,7 +60,8 @@ export type SyncSnapshot = {
 export interface SyncWriter {
   startRun(): Promise<number>;
   publish(runId: number, snapshot: SyncSnapshot): Promise<number>;
-  assignTopics(runId: number, snapshot: SyncSnapshot): Promise<void>;
+  /** Sets topics and groups again from each session's saved text (spec 16). */
+  refreshTags(runId: number): Promise<void>;
   fail(runId: number, reason: string): Promise<boolean>;
 }
 

@@ -3,9 +3,9 @@ import { EmptyPoster } from "../../pages/EmptyPoster";
 import type { Talkback } from "@shared/schemas/talkbacks";
 import type { VoteValue } from "@shared/schemas/votes";
 import { useRef, useState } from "react";
+import { Link } from "react-router";
 import { AlertDialog, Button, Card, QueryState } from "../../components";
 import { useAuth } from "../../lib/auth";
-import { useNow } from "../../lib/useNow";
 import {
   usePushPrompt,
   type PromptReason,
@@ -13,6 +13,7 @@ import {
 import { useSession } from "../sessions/hooks";
 import { failureText } from "./errors";
 import { isSessionOpen } from "./isSessionOpen";
+import { useSuggestion } from "./suggestion";
 import { TalkbackComposer } from "./TalkbackComposer";
 import { TalkbackVotes, type VotingState } from "./TalkbackVotes";
 import {
@@ -49,8 +50,7 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
   const session = useSession(sessionId);
   const query = useSessionTalkbacks(sessionId);
   const mine = useMyParticipation(sessionId);
-  // Voting and the form close soon after participation does.
-  const now = useNow(15_000);
+  const { now } = useSuggestion();
   const isOpen = session.data ? isSessionOpen(session.data, now) : undefined;
   const myIds = mine.data?.talkback_ids ?? [];
   const heading = useRef<HTMLHeadingElement>(null);
@@ -82,11 +82,9 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
       <h2 id="talkbacks-heading" ref={heading} tabIndex={-1}>
         מה חשוב שידונו?
       </h2>
-      {/* Design (demo, Dec 30): the tab opens on "נקודות לחשיבה"; the
-          report link, the ordering note and the state lines are gone. */}
+      <ReportLink sessionId={sessionId} isOpen={isOpen} />
       <TalkbackComposer
         sessionId={sessionId}
-        now={now}
         onSubmit={() => setNotice("")}
         onPosted={(wasLast) => {
           setNotice("ההצעה פורסמה.");
@@ -119,6 +117,12 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
             talkbacks.slice(0, top.length).every(({ id }) => top.includes(id));
           return (
             <>
+              <p className={styles.meta}>
+                ההצעות מסודרות לפי מספר התומכים פחות מספר המתנגדים.
+                {voting === "open"
+                  ? " אפשר להצביע על הצעות של אחרים ולשנות את הבחירה. לחיצה נוספת על אותה בחירה מבטלת אותה."
+                  : null}
+              </p>
               <ul className={styles.list}>
                 {talkbacks.map((talkback, index) => (
                   <li
@@ -166,6 +170,31 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
       </QueryState>
       {sheet}
     </section>
+  );
+}
+
+/** To the draft while participation is open, and to the report after that. */
+function ReportLink({
+  sessionId,
+  isOpen,
+}: {
+  sessionId: number;
+  isOpen: boolean | undefined;
+}) {
+  const { data } = useSession(sessionId);
+  if (!data || data.report_status === "insufficient_data") return null;
+  // Cancelled before its report was locked: there won't be one.
+  if (data.is_cancelled && !data.report_status) return null;
+  return (
+    <p>
+      <Button
+        variant="secondary"
+        nativeButton={false}
+        render={<Link to={`/sessions/${sessionId}/report`} />}
+      >
+        {isOpen ? "צפייה בטיוטת הדו״ח" : "לצפייה בדו״ח"}
+      </Button>
+    </p>
   );
 }
 

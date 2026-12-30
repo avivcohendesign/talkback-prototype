@@ -8,7 +8,11 @@ export type CheckboxProps = PlainClassName<
 > & {
   /** The text next to the box. */
   children?: ReactNode;
-  variant?: "default" | "tile";
+  /**
+   * `tile`: a bordered row. `pill`: the text itself is the button. `disc`: a
+   * picture above the text, with the check on its corner.
+   */
+  variant?: "default" | "tile" | "pill" | "disc";
 };
 
 /**
@@ -21,14 +25,14 @@ export type CheckboxProps = PlainClassName<
 export function Checkbox({
   children,
   className,
-  variant,
+  variant = "default",
   ...props
 }: CheckboxProps) {
   return (
     <label
       className={cx(
         styles.wrapper,
-        variant === "tile" && styles.tile,
+        variant !== "default" && styles[variant],
         className,
       )}
     >

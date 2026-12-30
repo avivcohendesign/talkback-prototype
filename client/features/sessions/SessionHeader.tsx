@@ -20,7 +20,7 @@ const CHANGED_LABEL: Record<ChangedField, string> = {
 };
 
 /**
- * Design (demo, Dec 30): the page splits into two tabs, so the header comes in
+ * Design (Dec 30): the page splits into two tabs, so the header comes in
  * two parts: the blue banner above the tabs, and the agenda inside the
  * "מה בדיון" tab. Without `part` it renders both, as before.
  */
@@ -103,7 +103,7 @@ function SessionHeaderView({
   const showUpdated =
     !session.is_cancelled && session.change_state === "updated" && notStarted;
 
-  // Design (demo): the big title is what the session is about; the
+  // Design: the big title is what the session is about; the
   // committee is a small line above it.
   const topic = session.items.find((item) => !item.removed_at)?.name;
   const left = reportLockAt(session.starts_at).getTime() - now;

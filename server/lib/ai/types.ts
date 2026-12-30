@@ -2,36 +2,48 @@
  * The AI provider interface (D-7). Track B owns this folder.
  *
  * Route code depends only on this interface, never on a vendor SDK, so
- * switching from the Mock to a real model (Gemini, later) is an env var
- * (AI_PROVIDER), not a rewrite.
+ * switching between the Mock and a real model is an env var (AI_PROVIDER), not
+ * a rewrite.
  */
 
-/** What we tell the model about one session. */
-export type SessionExplainInput = {
-  committeeName: string;
-  /** ISO timestamp. */
-  startsAt: string;
-  items: { name: string; itemTypeId: number }[];
-  note: string | null;
+/**
+ * What we tell the model about one session (specs/16-personalization.md, "The
+ * request"). Built by sessionRequest() in prompts.ts. Nothing about users.
+ */
+export type SessionRequest = {
+  id: number;
+  committee: string;
+  /** The agenda items that weren't removed, in order. */
+  items: { name: string; type: string }[];
+  /** Approved definitions of terms that appear in this agenda. */
+  terms: Record<string, string>;
+  topics: { id: string; name: string; examples: string }[];
+  situations: { id: string; name: string }[];
 };
 
-export type TopicOption = { id: string; nameHe: string };
+/** What the previous prompt was given: the kinds of the items as numbers. */
+export type PreviousRequest = {
+  committeeName: string;
+  items: { name: string; itemTypeId: number }[];
+  topics: { id: string; nameHe: string }[];
+};
 
 export interface AiProvider {
   /** The name stored in session_explanations.provider, e.g. "mock". */
   readonly name: string;
 
-  /** A plain-language Hebrew summary of the session. */
-  explainSession(
-    input: SessionExplainInput,
-  ): Promise<{ summaryHe: string; model: string | null }>;
+  /**
+   * Writes the text, the topics and the groups of one session, in one request.
+   * Returns the model's answer as it came. Nothing in it may be used before
+   * checkAnswer() in checks.ts.
+   */
+  writeSession(request: SessionRequest): Promise<unknown>;
 
   /**
-   * Picks topics for the session. MUST return only ids from `topics` (the
-   * DB's FK enforces it anyway). `other` only when nothing else fits.
+   * The same with the previous prompt (previousPrompt.ts): one plain text, and
+   * up to three topic IDs from the list, the surest first. Already checked.
    */
-  classifyTopics(
-    input: SessionExplainInput,
-    topics: TopicOption[],
-  ): Promise<{ topicId: string; confidence: number }[]>;
+  writePrevious(
+    request: PreviousRequest,
+  ): Promise<{ text: string; topics: string[] }>;
 }

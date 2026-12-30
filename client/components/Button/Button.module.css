@@ -63,7 +63,6 @@
   background-color: var(--brand-blue);
 }
 .editorial {
-  font-family: var(--font-display);
   max-inline-size: 100%;
   overflow-wrap: anywhere;
   min-block-size: var(--brand-button-height);
@@ -71,8 +70,31 @@
   background-color: var(--brand-ink);
   color: var(--brand-white);
   font-size: var(--brand-button-size);
-  font-weight: 700;
   line-height: normal;
+}
+
+/* Design (Figma, Dec 30): the button under a list of choices. Grey until there
+   is something to save. */
+.choice {
+  inline-size: 100%;
+  min-block-size: 3.375rem;
+  background-color: var(--brand-red);
+  color: var(--brand-ink);
+  font: 400 1.125rem/1.1 var(--font-reading);
+}
+/* Not after a tap: the next step has its button in the same place. */
+@media (hover: hover) {
+  .choice:hover:not(:disabled, [data-disabled]) {
+    background-color: var(--brand-ink);
+    color: var(--brand-cream);
+  }
+}
+.choice:is(:disabled, [data-disabled]) {
+  opacity: 1;
+}
+.choice:is(:disabled, [data-disabled]):not([data-loading]) {
+  background-color: color-mix(in oklab, var(--brand-cream), var(--brand-ink) 5%);
+  color: var(--brand-muted);
 }
 
 .primary {

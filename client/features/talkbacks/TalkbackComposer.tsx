@@ -1,9 +1,14 @@
 import {
   MAX_TALKBACKS_PER_SESSION,
-  reportLockAt,
   TALKBACK_MAX_LENGTH,
 } from "@shared/participation";
-import { useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { Link } from "react-router";
 import {
   Button,
@@ -14,17 +19,13 @@ import {
   Textarea,
 } from "../../components";
 import { ApiRequestError } from "../../lib/api";
-import { useAuth } from "../../lib/auth";
 import { cx } from "../../lib/cx";
 import { formatSessionDate } from "../../lib/dates";
-import { useSession } from "../sessions/hooks";
+import { useSituations } from "../personalization/useSituations";
 import { failureText } from "./errors";
-import { isSessionOpen } from "./isSessionOpen";
-import {
-  useCreateTalkback,
-  useMyParticipation,
-  useSessionTalkbacks,
-} from "./hooks";
+import { useCreateTalkback, useMyParticipation } from "./hooks";
+import { clearPoint, readPoint } from "./pendingPoint";
+import { openingFor, useSuggestion, withOpening } from "./suggestion";
 import styles from "./TalkbackPanel.module.css";
 
 function leftText(left: number): string {
@@ -34,9 +35,22 @@ function leftText(left: number): string {
 }
 
 /**
+ * The motion layer (client/public/motion) keeps the form in a closed sheet that
+ * a click opens, and then moves the focus to the field. It sets the sheet up one
+ * frame after the form appears. Without that layer there is nothing to open.
+ */
+function openSheet(field: HTMLElement) {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() =>
+      field.closest<HTMLElement>('[data-tb-sheet="closed"]')?.click(),
+    ),
+  );
+}
+
+/**
  * The writing area above the list: the form, or the reason there isn't one. It
  * also explains, for all the cards, why voting isn't available. The order of
- * the checks is the table in specs/10-session-suggestions.md, and the texts are
+ * the states is the table in specs/10-session-suggestions.md, and the texts are
  * in specs/11-session-voting.md.
  *
  * The draft lives here and not in the form's own component, so it survives
@@ -44,50 +58,82 @@ function leftText(left: number): string {
  */
 export function TalkbackComposer({
   sessionId,
-  now,
   onSubmit,
   onPosted,
 }: {
   sessionId: number;
-  /** The section's clock: the form closes 2 hours before the session. */
-  now: Date;
   onSubmit: () => void;
   /** `wasLast`: this used up the session's limit, so the form is gone. */
   onPosted: (wasLast: boolean) => void;
 }) {
-  const session = useSession(sessionId);
-  const list = useSessionTalkbacks(sessionId);
+  const { writing, form } = useSuggestion();
   const mine = useMyParticipation(sessionId);
-  const { user, loading } = useAuth();
   const create = useCreateTalkback();
-  const [body, setBody] = useState("");
+  const { chosen } = useSituations();
+  // A point that was tapped before signing in. TalkbackPanel mounts this again
+  // when someone signs in, so it is read then.
+  const [pending] = useState(() => readPoint(sessionId));
+  const waiting = pending?.point ? openingFor(pending.point) : null;
+  const [body, setBody] = useState(waiting ?? "");
+  /** What the last tap on a point put in the field. */
+  const [opening, setOpening] = useState(waiting);
+  /** Counts the moves to the form. Each of them takes the focus once. */
+  const [moves, setMoves] = useState(pending ? 1 : 0);
+  const moved = useRef(0);
   const textarea = useRef<HTMLTextAreaElement>(null);
   // Blocks a second submit before React has drawn the loading button.
   const sending = useRef(false);
 
-  if (!session.data) return null;
-  if (session.data.is_cancelled)
+  useImperativeHandle(form, () => ({
+    start(point) {
+      // Not while sending: the field is about to be cleared.
+      if (point !== null && !sending.current) {
+        const next = openingFor(point);
+        setBody(withOpening(body, next, opening));
+        setOpening(next);
+        // An error about the old text, as when typing.
+        if (create.isError) create.reset();
+      }
+      setMoves(moves + 1);
+    },
+  }));
+
+  // After the field was drawn with its new text. After signing in, the field
+  // appears only once everything was loaded.
+  useEffect(() => {
+    const field = textarea.current;
+    if (!field || moves === moved.current) return;
+    moved.current = moves;
+    field.focus();
+    field.setSelectionRange(field.value.length, field.value.length);
+    openSheet(field);
+  }, [moves, writing.state]);
+
+  // The point has reached the form, or suggestions were closed meanwhile.
+  const isDecided =
+    writing.state !== "loading" && writing.state !== "signed-out";
+  useEffect(() => {
+    if (isDecided) clearPoint(sessionId);
+  }, [isDecided, sessionId]);
+
+  if (writing.state === "cancelled")
     return <p>הישיבה בוטלה, ולכן אי אפשר לשלוח הצעות או להצביע.</p>;
-  if (session.data.report_status === "locked")
+  if (writing.state === "locked")
     return (
       <p>
         הדו״ח לוועדה כבר נחתם, ולכן אי אפשר לשלוח הצעות חדשות, למחוק או להצביע.
       </p>
     );
-  if (!isSessionOpen(session.data, now))
+  if (writing.state === "closed")
     return (
       <p>
         ההשתתפות נסגרת שעתיים לפני הישיבה, ולכן אי אפשר עוד לשלוח הצעות, למחוק
         או להצביע.
       </p>
     );
-  // The list brings the posting switch. Until it loads, the list below shows
-  // its own loading or error state.
-  if (!list.data) return null;
-  if (!list.data.posting_enabled)
+  if (writing.state === "switched-off")
     return <p>שליחת הצעות והצבעה ייפתחו בקרוב.</p>;
-  if (loading) return <Spinner label="בודק את מצב ההתחברות" />;
-  if (!user)
+  if (writing.state === "signed-out")
     return (
       <p>
         <Link to="/signin" state={{ from: `/sessions/${sessionId}` }}>
@@ -95,22 +141,28 @@ export function TalkbackComposer({
         </Link>
       </p>
     );
-  // Also after a failed refresh: the cards have no voting area then, and this
-  // says why and lets the user try again. The draft is kept.
-  if (!mine.data || mine.isError)
-    return (
-      <QueryState query={mine} what="ההצעות וההצבעות שלך">
-        {() => null}
-      </QueryState>
-    );
-  const left = MAX_TALKBACKS_PER_SESSION - mine.data.talkback_ids.length;
-  if (left <= 0)
+  if (writing.state === "full")
     return (
       <p>
         שלחת {MAX_TALKBACKS_PER_SESSION} הצעות לישיבה הזו, וזה המקסימום. אפשר
         למחוק הצעה כדי לכתוב אחרת.
       </p>
     );
+  if (writing.state === "loading") {
+    if (writing.what === "sign-in")
+      return <Spinner label="בודק את מצב ההתחברות" />;
+    // The cards have no voting area then, and this says why and lets the user
+    // try again. The draft is kept.
+    if (writing.what === "mine")
+      return (
+        <QueryState query={mine} what="ההצעות וההצבעות שלך">
+          {() => null}
+        </QueryState>
+      );
+    // The header and the list below show their own loading or error state.
+    return null;
+  }
+  const { left, closesAt } = writing;
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -122,6 +174,7 @@ export function TalkbackComposer({
       {
         onSuccess: () => {
           setBody("");
+          setOpening(null);
           onPosted(left === 1);
         },
         onError: (error) => {
@@ -161,6 +214,11 @@ export function TalkbackComposer({
               if (create.isError) create.reset();
             }}
           />
+          {opening ? (
+            <p className={styles.meta}>
+              אפשר לשנות את הפתיחה, ולהוסיף מה קורה היום או מה חסר.
+            </p>
+          ) : null}
         </Field>
         <p
           className={cx(
@@ -173,11 +231,15 @@ export function TalkbackComposer({
         </p>
         <p className={styles.meta}>
           אפשר לשלוח הצעות ולהצביע עד שעתיים לפני הישיבה:{" "}
-          {formatSessionDate(
-            reportLockAt(session.data.starts_at).toISOString(),
-          )}
-          . {leftText(left)}
+          {formatSessionDate(closesAt.toISOString())}. {leftText(left)}
         </p>
+        {/* A point of their group can hint at what they chose. */}
+        {chosen.length ? (
+          <p className={styles.meta}>
+            מה שבחרת במכשיר לא מצורף להצעה. אבל ההצעה מתפרסמת, וגם הניסוח שלה
+            יכול ללמד עליך.
+          </p>
+        ) : null}
         <Button type="submit" loading={create.isPending} focusableWhenDisabled>
           פרסום ההצעה
         </Button>

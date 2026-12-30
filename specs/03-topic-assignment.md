@@ -1,5 +1,12 @@
 # 03 — Automatic session topics
 
+> Replaced by [spec 16](16-personalization.md). Topics are now chosen by Gemini,
+> in the same request that writes the explanation, from a list of 18 and
+> `other`. There are no keywords any more, so a session without a text for its
+> present agenda has no topic. After each publication `refresh_session_tags`
+> keeps the topics in step with the agenda. Manual assignments still take
+> precedence.
+
 ## Goal and scope
 
 Tag real public sessions from each successfully published snapshot using the

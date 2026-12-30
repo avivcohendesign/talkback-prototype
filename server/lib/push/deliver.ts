@@ -91,8 +91,8 @@ async function send(
     url: item.url,
     // A second delivery of the same notification replaces the first.
     tag: item.id,
-    icon: "/icons/icon-192.png",
-    badge: "/icons/badge-72.png",
+    icon: "/icons/icon-192.png?v=3",
+    badge: "/icons/badge-72.png?v=3",
   });
   // Yesterday's "tomorrow" is wrong, so reminders expire sooner.
   const ttl = /^(weekly|reminder)/.test(item.type) ? 6 * HOUR : 24 * HOUR;

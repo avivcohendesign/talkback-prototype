@@ -4,7 +4,8 @@ import { cx, type PlainClassName } from "../../lib/cx";
 import styles from "./Button.module.css";
 
 export type ButtonProps = PlainClassName<ComponentProps<typeof BaseButton>> & {
-  variant?: "primary" | "secondary" | "ghost" | "danger" | "editorial";
+  variant?:
+    "primary" | "secondary" | "ghost" | "danger" | "editorial" | "choice";
   size?: "sm" | "md" | "lg";
   /** Shows a spinner and blocks clicks. Use while saving. */
   loading?: boolean;
@@ -16,6 +17,7 @@ export type ButtonProps = PlainClassName<ComponentProps<typeof BaseButton>> & {
  *     <Button onClick={save}>Save</Button>
  *     <Button variant="danger" onClick={remove}>Delete</Button>
  *     <Button variant="secondary" loading={isSaving}>Save</Button>
+ *     <Button variant="choice" disabled={!chosen.length}>Continue</Button>
  *
  * To change how every button in the app looks, edit Button.module.css.
  */

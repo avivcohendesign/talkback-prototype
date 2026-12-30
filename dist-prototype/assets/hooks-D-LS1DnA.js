@@ -1,0 +1,1 @@
+import{a as e,r as t}from"./api-tGrnoYYZ.js";var n={all:[`committees`],list:()=>[`committees`,`list`],one:e=>[`committees`,e]};function r(){return e({queryKey:n.list(),queryFn:()=>t(`/api/committees`)})}function i(r){return e({queryKey:n.one(r??0),queryFn:()=>t(`/api/committees/${r}`),enabled:r!==void 0})}export{r as n,i as t};

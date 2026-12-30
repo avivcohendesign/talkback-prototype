@@ -1,10 +1,10 @@
-import { TopicIcon } from "../topics/TopicIcon";
 import type { Preferences } from "@shared/schemas/preferences";
 import { useState } from "react";
 import { Button, Card, Checkbox, QueryState } from "../../components";
 import { ApiRequestError } from "../../lib/api";
 import { useCommittees } from "../committees/hooks";
 import { useTopics } from "../topics/hooks";
+import { TopicPicker } from "../topics/TopicPicker";
 import { usePreferences, useUpdatePreferences } from "./hooks";
 import styles from "./PreferenceEditor.module.css";
 
@@ -61,24 +61,19 @@ export function PreferenceEditor() {
         empty="אין נושאים זמינים כרגע."
       >
         {(rows) => (
-          <fieldset className={styles.tiles} disabled={save.isPending}>
+          <fieldset className={styles.topics}>
             <legend>נושאים ({choices.topic_ids.length})</legend>
-            {rows.map((topic) => (
-              <Checkbox
-                variant="tile"
-                key={topic.id}
-                checked={choices.topic_ids.includes(topic.id)}
-                onCheckedChange={(checked) =>
-                  edit({
-                    ...choices,
-                    topic_ids: toggle(choices.topic_ids, topic.id, checked),
-                  })
-                }
-              >
-                <TopicIcon id={topic.id} compact />
-                {topic.name_he}
-              </Checkbox>
-            ))}
+            <TopicPicker
+              topics={rows}
+              chosen={choices.topic_ids}
+              disabled={save.isPending}
+              onChange={(id, isChosen) =>
+                edit({
+                  ...choices,
+                  topic_ids: toggle(choices.topic_ids, id, isChosen),
+                })
+              }
+            />
           </fieldset>
         )}
       </QueryState>

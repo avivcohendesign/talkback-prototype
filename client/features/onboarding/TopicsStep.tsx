@@ -1,16 +1,17 @@
 import { useId, useState } from "react";
-import { Button, Checkbox, QueryState } from "../../components";
+import { QueryState } from "../../components";
 import { usePreferences, useUpdatePreferences } from "../preferences/hooks";
-import { TopicIcon } from "../topics/TopicIcon";
 import { useTopics } from "../topics/hooks";
+import { TopicPicker } from "../topics/TopicPicker";
+import { ChoiceStep } from "./ChoiceStep";
 import { offeredTopics, selectedTopics, topicsUpdate } from "./steps";
 import {
-  continueLabel,
+  CHOOSE_TOPICS,
+  CONTINUE,
   TOPICS_SAVE_FAILED,
   TOPICS_TEXT,
   TOPICS_TITLE,
 } from "./text";
-import styles from "./Onboarding.module.css";
 
 /**
  * Choosing topics. They are saved where the Personal Area keeps them, through
@@ -37,79 +38,56 @@ export function TopicsStep({
   const saved = preferences.data;
   const selected = draft ?? (saved ? selectedTopics(saved, offered) : []);
   const ready = topics.isSuccess && saved !== undefined;
+  // Null when nothing changed, so there is nothing to send.
+  const update = saved ? topicsUpdate(saved, offered, selected) : null;
 
   function next() {
     if (!ready || pending) return;
-    const update = topicsUpdate(saved, offered, selected);
-    // Nothing changed, so there is nothing to send.
     if (!update) return onDone();
     save.mutate(update, { onSuccess: onDone });
   }
 
+  const isEmpty = ready && !selected.length && !update;
   return (
-    <>
-      <div className={styles.catalog}>
-        <header className={styles.masthead}>
-          <h1 id={titleId}>{TOPICS_TITLE}</h1>
-          <p className={styles.text}>{TOPICS_TEXT}</p>
-        </header>
-        <div className={styles.options}>
-          <QueryState query={topics} what="הנושאים">
+    <ChoiceStep
+      titleId={titleId}
+      title={TOPICS_TITLE}
+      text={TOPICS_TEXT}
+      colour="blue"
+      error={save.isError ? TOPICS_SAVE_FAILED : undefined}
+      next={{
+        label: isEmpty ? CHOOSE_TOPICS : CONTINUE,
+        disabled: !ready || isEmpty,
+        loading: pending,
+        onClick: next,
+      }}
+      // Without saving. Not while a save is on its way.
+      skipDisabled={pending}
+      onSkip={onDone}
+    >
+      <QueryState query={topics} what="הנושאים">
+        {() => (
+          <QueryState query={preferences} what="ההעדפות שלך">
             {() => (
-              <QueryState query={preferences} what="ההעדפות שלך">
-                {() => (
-                  <div
-                    role="group"
-                    aria-labelledby={titleId}
-                    className={styles.tiles}
-                  >
-                    {offered.map((topic) => (
-                      <Checkbox
-                        variant="tile"
-                        key={topic.id}
-                        checked={selected.includes(topic.id)}
-                        disabled={pending}
-                        onCheckedChange={(checked) => {
-                          save.reset();
-                          setDraft(
-                            checked
-                              ? [...selected, topic.id]
-                              : selected.filter((id) => id !== topic.id),
-                          );
-                        }}
-                      >
-                        <TopicIcon id={topic.id} compact />
-                        {topic.name_he}
-                      </Checkbox>
-                    ))}
-                  </div>
-                )}
-              </QueryState>
+              <div role="group" aria-labelledby={titleId}>
+                <TopicPicker
+                  topics={offered}
+                  chosen={selected}
+                  disabled={pending}
+                  onChange={(id, isChosen) => {
+                    save.reset();
+                    setDraft(
+                      isChosen
+                        ? [...selected, id]
+                        : selected.filter((other) => other !== id),
+                    );
+                  }}
+                />
+              </div>
             )}
           </QueryState>
-        </div>
-      </div>
-      <div className={styles.actions}>
-        {/* With the buttons: they stay on screen while the list scrolls, so
-            the message is seen wherever the person is in the list. */}
-        {save.isError && (
-          <p role="alert" className={styles.error}>
-            {TOPICS_SAVE_FAILED}
-          </p>
         )}
-        <Button
-          variant="editorial"
-          loading={pending}
-          disabled={!ready}
-          onClick={next}
-        >
-          {continueLabel(selected.length)}
-        </Button>
-        {/* Without saving. Not while a save is on its way. */}
-        <Button variant="ghost" disabled={pending} onClick={onDone}>
-          דילוג
-        </Button>
-      </div>
-    </>
+      </QueryState>
+    </ChoiceStep>
   );
 }

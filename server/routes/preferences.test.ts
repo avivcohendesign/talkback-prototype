@@ -15,8 +15,10 @@ const fake = createFakeSupabase({
     { user_id: bob, committee_id: 51 },
   ],
   user_topic_prefs: [
-    { user_id: alice, topic_id: "health" },
-    { user_id: bob, topic_id: "education" },
+    { user_id: alice, topic_id: "health", topics: { active: true } },
+    // Saved by a tab from before the topic became inactive.
+    { user_id: alice, topic_id: "foreign-affairs", topics: { active: false } },
+    { user_id: bob, topic_id: "education", topics: { active: true } },
   ],
 });
 vi.mock("../lib/supabase", () => ({
@@ -50,7 +52,7 @@ beforeEach(() => {
 const empty = { committee_ids: [], topic_ids: [] };
 const selection = { committee_ids: [42], topic_ids: ["health"] };
 
-it("reads only the caller's rows, including empty lists and the demo policy", async () => {
+it("reads only the caller's rows and active topics, including empty lists and the demo policy", async () => {
   expect(await (await request(alice)).json()).toEqual(selection);
   expect(await (await request(bob)).json()).toEqual({
     committee_ids: [51],
@@ -63,6 +65,12 @@ it("reads only the caller's rows, including empty lists and the demo policy", as
     ...selection,
     committee_ids: [-3, 42],
   });
+});
+
+it("still saves an inactive topic, so that an old tab can save the rest", async () => {
+  const prefs = { ...empty, topic_ids: ["foreign-affairs", "health"] };
+  expect((await request(alice, prefs)).status).toBe(200);
+  expect(rpc.mock.calls[0][1].p_topic_ids).toEqual(prefs.topic_ids);
 });
 
 it("replaces both lists in one call, supports repeats and clears, ignoring a forged owner", async () => {
@@ -108,7 +116,9 @@ it("returns 400 when the RPC rejects unknown or hidden selections", async () => 
 it("does not return partial preferences if one list is malformed", async () => {
   const broken = createFakeSupabase({
     user_committee_prefs: [{ user_id: alice, committee_id: 42 }],
-    user_topic_prefs: [{ user_id: alice, topic_id: null }],
+    user_topic_prefs: [
+      { user_id: alice, topic_id: null, topics: { active: true } },
+    ],
   });
   const spy = vi.spyOn(fake, "from").mockImplementation(broken.from);
   try {

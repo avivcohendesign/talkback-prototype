@@ -218,7 +218,7 @@
   justify-content: center;
   gap: var(--space-1);
   min-block-size: var(--tab-bar-height);
-  font: 900 0.875rem/1 var(--font-display);
+  font: 700 0.875rem/1 var(--font-label);
   letter-spacing: 0.05em;
   color: var(--brand-ink);
   text-decoration: none;

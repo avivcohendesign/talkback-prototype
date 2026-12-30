@@ -206,6 +206,6 @@
 }
 .gallery figure {
   margin: 0;
-  font: var(--text-sm) var(--font-label);
+  font: 500 var(--text-sm) var(--font-label);
   overflow-wrap: anywhere;
 }

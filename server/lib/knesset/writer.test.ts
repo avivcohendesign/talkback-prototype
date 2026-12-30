@@ -1,76 +1,24 @@
 import { expect, it, vi } from "vitest";
 import { createSyncWriter, SyncRunning } from "./writer";
-import type { SyncSnapshot } from "./types";
 
-it("sends one batch for multiple sessions and rejects stale or failed saves", async () => {
+it("refreshes the topics and groups in one call, and rejects a stale or failed one", async () => {
   const fetcher = vi.fn<typeof fetch>();
-  const catalog = [
-    { id: "health", name_he: "בריאות", sort_order: 2 },
-    { id: "other", name_he: "אחר", sort_order: 14 },
-  ];
-  for (const response of [
-    Response.json(true),
-    Response.json(false),
-    Response.json({}, { status: 400 }),
-  ]) {
-    fetcher
-      .mockResolvedValueOnce(Response.json(catalog))
-      .mockResolvedValueOnce(response);
-  }
+  fetcher
+    .mockResolvedValueOnce(Response.json(true))
+    .mockResolvedValueOnce(Response.json(false))
+    .mockResolvedValueOnce(Response.json({}, { status: 400 }));
   const writer = createSyncWriter(
     { SUPABASE_URL: "https://example.test", SUPABASE_SECRET_KEY: "fixture" },
     fetcher,
     fetcher,
   );
-  const snapshot: SyncSnapshot = {
-    knesset_num: 26,
-    committees: [],
-    sessions: [1, 2].map((id) => ({
-      id,
-      committee_id: 1,
-      knesset_num: 26,
-      number: null,
-      starts_at: "2026-12-03T12:00:00Z",
-      finished_at: null,
-      location: null,
-      note: null,
-      knesset_status_id: 192,
-      is_classified: false,
-      snapshot_public: true,
-      source_updated_at: null,
-    })),
-    items: [
-      {
-        id: 3,
-        session_id: 1,
-        item_id: 4,
-        ordinal: 1,
-        name: "שירותי בריאות",
-        item_type_id: 11,
-        item_status_id: null,
-        removed_at: null,
-        source_updated_at: null,
-      },
-    ],
-  };
-  await writer.assignTopics(7, snapshot);
-  expect(fetcher).toHaveBeenCalledTimes(2);
-  const [url, options] = fetcher.mock.calls[1];
-  expect(String(url)).toContain("/rpc/assign_knesset_topics");
-  expect(JSON.parse(String(options?.body))).toEqual({
-    p_run: 7,
-    p_assignments: [
-      { session_id: 1, topics: [{ topicId: "health", confidence: 0.7 }] },
-      { session_id: 2, topics: [] },
-    ],
-  });
-  await expect(writer.assignTopics(7, snapshot)).rejects.toThrow("not saved");
-  await expect(writer.assignTopics(7, snapshot)).rejects.toThrow("not saved");
-  fetcher.mockResolvedValueOnce(Response.json([]));
-  await expect(writer.assignTopics(7, snapshot)).rejects.toThrow(
-    "Missing fallback",
-  );
-  expect(fetcher).toHaveBeenCalledTimes(7);
+  await writer.refreshTags(7);
+  const [url, options] = fetcher.mock.calls[0];
+  expect(String(url)).toContain("/rpc/refresh_session_tags");
+  expect(JSON.parse(String(options?.body))).toEqual({ p_run: 7 });
+  await expect(writer.refreshTags(7)).rejects.toThrow("not refreshed");
+  await expect(writer.refreshTags(7)).rejects.toThrow("not refreshed");
+  expect(fetcher).toHaveBeenCalledTimes(3);
 });
 
 it("uses one publish RPC, and treats a null claim as busy", async () => {

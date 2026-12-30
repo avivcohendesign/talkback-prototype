@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-D3jfb0Ew.js";import{i as t}from"./chunk-OB3PAWPO-E1tSDD70.js";import{C as n,P as r,l as i}from"./index-DtGyytHA.js";var a=e();function o({returnPath:e}){let o=i(r(),e);return o?(0,a.jsx)(t,{to:o.to,state:o.state,replace:!0}):(0,a.jsx)(`main`,{role:`status`,children:n})}export{o as t};

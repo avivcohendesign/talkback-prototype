@@ -12,7 +12,7 @@
   block-size: 100%;
 }
 .levit {
-  font-family: "Talkback Levit", "Arial Black", sans-serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: 300px;
   fill: #f3f0e9;

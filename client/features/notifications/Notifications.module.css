@@ -41,7 +41,7 @@
   overscroll-behavior: contain;
 }
 .popup h2 {
-  font: 900 var(--text-2xl)/1.2 var(--font-display);
+  font: 700 var(--text-2xl)/1.2 var(--font-titles);
   padding-inline-end: var(--target-size);
 }
 .close {
@@ -103,6 +103,9 @@
 }
 .item:hover {
   background-color: var(--color-surface-hover);
+}
+.item strong {
+  font-family: var(--font-titles);
 }
 .item time {
   color: var(--color-text-muted);
@@ -241,7 +244,7 @@
   margin: 0;
 }
 .history summary {
-  font: 900 var(--text-xl)/1.35 var(--font-display);
+  font: 700 var(--text-xl)/1.35 var(--font-titles);
 }
 .item time {
   font: 500 var(--text-base)/1.4 var(--font-label);
@@ -260,7 +263,7 @@
   background: transparent;
 }
 .settings h2 {
-  font: 900 1rem/1 var(--font-display);
+  font: 700 1rem/1 var(--font-titles);
   letter-spacing: 0.05em;
 }
 .setting {
@@ -271,7 +274,7 @@
   display: none;
 }
 .history summary {
-  font: 900 1rem/1 var(--font-display);
+  font: 700 1rem/1 var(--font-titles);
   letter-spacing: 0.05em;
   min-block-size: var(--target-size);
   display: flex;
@@ -306,7 +309,7 @@ button.settingsLink {
   color: var(--brand-cream);
 }
 
-/* ======== Design (demo, Dec 29): the panel redrawn as a sheet ============
+/* ======== Design: the panel redrawn as a sheet ============
    It drops from the top over the whole width, opens with a blue banner like
    every screen, and lists the notifications as cards, each with a coloured
    square that says what kind it is. */

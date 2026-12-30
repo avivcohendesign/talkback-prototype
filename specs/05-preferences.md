@@ -13,6 +13,9 @@ Personalized filtering is deferred to Phase 5.
 - Authenticated `PUT` replaces both lists together. Use the existing Zod limits
   and reject unknown IDs and hidden demo committees before writing. Derive the
   owner exclusively from the authenticated request.
+- Since [spec 16](16-personalization.md) there are 18 topics and `other`. `GET`
+  leaves out a topic that isn't active any more. `PUT` still accepts it, so that
+  a tab from before the change can save.
 - Load the existing catalogs and saved choices. Clearing edits the draft until
   Save. Show Hebrew feedback and keep the draft on failure. Discard it when the
   account changes.

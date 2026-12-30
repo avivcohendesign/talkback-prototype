@@ -37,13 +37,13 @@ export const runSync: RunSync = async (deps, now) => {
     const source = await collectStableKnesset(deps.fetch, now);
     phase = "publication";
     const changed = await deps.db.publish(runId, source);
-    // Two requests plus the slot reserved for failure handling.
+    // One request plus the slot reserved for failure handling.
     try {
       const remaining = SYNC_SUBREQUEST_BUDGET - (deps.subrequests?.() ?? 0);
-      if (remaining >= 3) await deps.db.assignTopics(runId, source);
-      else deps.log("Skipped topic assignment: request budget", { runId });
+      if (remaining >= 2) await deps.db.refreshTags(runId);
+      else deps.log("Skipped topics and groups: request budget", { runId });
     } catch {
-      deps.log("Topic assignment failed after publication", { runId });
+      deps.log("Topics and groups failed after publication", { runId });
     }
     return {
       run_id: runId,

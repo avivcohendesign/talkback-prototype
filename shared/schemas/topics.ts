@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 /*
- * Topics (Track B). A closed, curated list inserted by the foundation
- * migration (D-17). Slugs are stable and never renamed.
+ * Topics (Track B). A closed, curated list that only migrations change (D-17).
+ * Slugs are stable and never renamed. GET /api/topics leaves out inactive ones.
  */
 
 /** A topic slug, same rule as the DB check: ^[a-z][a-z0-9-]*$ */
@@ -14,6 +14,8 @@ export const topicIdSchema = z
 export const topicSchema = z.object({
   id: topicIdSchema,
   name_he: z.string(),
+  /** What the topic covers, e.g. "כבישים, אוטובוסים". Null for `other`. */
+  examples_he: z.string().nullable(),
   sort_order: z.number().int(),
 });
 

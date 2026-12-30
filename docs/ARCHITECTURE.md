@@ -181,11 +181,12 @@ The language model and email are called through small server-side TypeScript
 interfaces, so the MVP can use deterministic mocks and later swap in the real
 providers without changing callers or the database.
 
-- **AI provider:** plain-language explanations, based on the session's agenda
-  and metadata plus well-established general background knowledge (no web search
-  or current news; Gemini search grounding is off), and topic assignment. Mock
-  in the MVP; Gemini later. Where explanations are generated (during the sync or
-  in the Worker) is decided in Track B's spec.
+- **AI provider:** one request for each session, which writes the explanation
+  and chooses its topics and groups ([spec 16](../specs/16-personalization.md)).
+  It gets the committee, the agenda and our own lists, without web search,
+  current news or anything about users. Gemini in production. The mock is only
+  for tests: the route that writes refuses it, so a real session never gets a
+  made-up text or topic.
 - **Email provider:** formats and delivers the committee report. Mock or preview
   in the MVP; a real provider later.
 
@@ -199,9 +200,11 @@ provider and model, and a daily limit. `EXPLANATION_APPROVED_HASHES` is an
 optional allowlist of reviewed input digests: while it is blank, every public
 agenda may be explained. After each sync, the GitHub Action requests an
 explanation for every upcoming session that isn't cancelled, until the daily
-limit is reached. PostgreSQL serializes attempt reservations and rechecks the
-source before publishing. The public route rechecks visibility, the versioned
-digest and the configured model. Follow the data handling policy in
+limit is reached. PostgreSQL serializes attempt reservations, rechecks the
+source before publishing, and saves the text, the topics and the groups
+together. The public route shows a text while its agenda is still the present
+one and nobody hid it. The versioned digest only decides whether to write the
+text again. Follow the data handling policy in
 [the remediation report](PRE_RELEASE_REMEDIATION.md).
 
 ## 7. Database workflow

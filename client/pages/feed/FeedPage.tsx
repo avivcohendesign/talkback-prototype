@@ -37,8 +37,7 @@ export default function FeedPage() {
       { replace: true },
     );
   const { user, loading } = useAuth();
-  // Design: preferences also mark matching sessions in the full list.
-  const preferences = usePreferences({ enabled: Boolean(user) && !loading });
+  const preferences = usePreferences({ enabled: mine && !loading });
   const hasInterests = Boolean(
     preferences.data?.topic_ids.length ||
     preferences.data?.committee_ids.length,
@@ -80,7 +79,6 @@ export default function FeedPage() {
           sessions={sessions}
           asOf={query.dataUpdatedAt}
           topics={topics.data}
-          interests={preferences.data}
           pickDay
         />
       )}

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { InterfaceIcon } from "../../components/InterfaceIcon";
 import { Button, Card } from "../../components";
+import { MySituations } from "../../features/personalization/MySituations";
 import { PreferenceStrip } from "../../features/preferences/PreferenceStrip";
 import { useAuth } from "../../lib/auth";
 import { useSignOut } from "../../lib/useSignOut";
@@ -19,7 +20,17 @@ export default function MinePage() {
   return (
     <main className={styles.page}>
       {/* The key keeps one account's unsaved choices away from the next. */}
-      {user ? <MyArea key={user.id} email={user.email} /> : <Invitation />}
+      {user ? (
+        <MyArea key={user.id} email={user.email} />
+      ) : (
+        <>
+          <Invitation />
+          <section aria-labelledby="my-settings" className={styles.settings}>
+            <h2 id="my-settings">הגדרות</h2>
+            <MySituations />
+          </section>
+        </>
+      )}
     </main>
   );
 }
@@ -84,6 +95,7 @@ function MyArea({ email }: { email: string }) {
       </div>
       <section aria-labelledby="my-settings" className={styles.settings}>
         <h2 id="my-settings">הגדרות</h2>
+        <MySituations />
         <Button
           variant="ghost"
           className={styles.signOut}
@@ -97,7 +109,7 @@ function MyArea({ email }: { email: string }) {
   );
 }
 
-/** Design (demo): "your voice" in big numbers, like a card to photograph and
+/** Design: "your voice" in big numbers, like a card to photograph and
  *  share. From the personal activity; nothing until it has loaded. */
 function VoicePoster() {
   const first = useActivity().data?.pages[0];

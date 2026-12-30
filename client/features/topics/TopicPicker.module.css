@@ -1,0 +1,12 @@
+/* Design (Figma, Dec 30): three in a row on a phone, and more on a wider one. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  gap: var(--space-8) var(--space-1);
+}
+@media (min-width: 34rem) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  }
+}

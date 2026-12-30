@@ -25,11 +25,19 @@ export const INTRO_SLIDES = [
 
 export const TOPICS_TITLE = "מה מעניין אותך?";
 export const TOPICS_TEXT =
-  "אפשר לבחור כמה שרוצים. לפי זה נדע על אילו ישיבות לעדכן אותך.";
+  "בחרו את הנושאים שחשובים לכם, כדי שנוכל לעדכן אתכם כשהם עולים על הפרק.";
 
-/** "המשך · 3 נבחרו", or "המשך" when nothing is selected. */
-export const continueLabel = (selected: number) =>
-  selected > 0 ? `המשך · ${selected} נבחרו` : "המשך";
+export const SITUATIONS_TITLE = "מה מתאר אותך?";
+export const SITUATIONS_TEXT =
+  "לא חובה. כך נוכל להתאים לכם את ההסברים, ולהראות איך דיון יכול להשפיע עליכם.";
+export const SITUATIONS_NOTE =
+  "הבחירה נשמרת רק במכשיר הזה ולא נשלחת אלינו. אפשר לשנות בכל זמן באזור האישי.";
+
+export const CONTINUE = "המשך";
+export const FINISH = "סיום";
+/** On the grey button, while there is nothing to save. */
+export const CHOOSE_TOPICS = "בחרו נושא אחד לפחות";
+export const CHOOSE_SITUATIONS = "בחרו מה שמתאים לכם";
 
 /** The same message as the editor in the Personal Area. */
 export const TOPICS_SAVE_FAILED =

@@ -39,7 +39,7 @@
   border-radius: 1.5rem;
   background: var(--brand-blue);
   color: var(--brand-cream);
-  font: 900 1.25rem/1 var(--font-display);
+  font: 700 1.25rem/1 var(--font-label);
   letter-spacing: 0.03em;
   text-decoration: none;
 }
@@ -81,11 +81,11 @@
   border-radius: 1.125rem;
   background: transparent;
   color: var(--brand-cream);
-  font: 900 0.875rem/1 var(--font-display);
+  font: 700 0.875rem/1 var(--font-label);
   letter-spacing: 0.05em;
 }
 .page h2 {
-  font: 900 clamp(1.6rem, 4vw, 2.25rem)/1.15 var(--font-display);
+  font: 700 clamp(1.6rem, 4vw, 2.25rem)/1.15 var(--font-titles);
 }
 .page :where([role="alert"]) {
   background: var(--brand-paper);
@@ -149,7 +149,7 @@
 
 /* ---------- Design: a calmer personal area ----------
    What's open now first, then your topics, then the past; the shortcut
-   grid is gone and section titles are small Levit labels, as on home. */
+   grid is gone and section titles are secondary headings, as on home. */
 .shortcuts {
   display: none;
 }
@@ -158,7 +158,7 @@
 }
 .page h2,
 .column h2 {
-  font: 900 1rem/1 var(--font-display);
+  font: 700 1rem/1 var(--font-titles);
   letter-spacing: 0.05em;
 }
 .dashboard {
@@ -300,6 +300,9 @@
   }
 }
 
+/* Design: the talkbacks screen is part of the personal area, so it is green
+   like the rest of it (one job per colour). */
+
 /* Design: the personal area as an app's profile screen: who you are, the one
    place you go from here, your topics, then settings and sign-out. */
 .profile {
@@ -381,9 +384,6 @@
   letter-spacing: 0;
 }
 
-/* Design: the talkbacks screen is part of the personal area, so it is green
-   like the rest of it (one job per colour). */
-
 /* Design (Figma, Dec 28): the profile starts right under the banner, the
    account label is ink, and settings sit further down with sign-out close
    to their heading. */
@@ -422,7 +422,7 @@
   margin-block-start: 2.375rem;
 }
 
-/* Design (demo): "your voice", big Levit numbers on a full colour block. */
+/* Design: "your voice", big Levit numbers on a full colour block. */
 .voice.voice {
   margin-block: var(--space-4) var(--space-2);
   padding: 1.5rem 1.375rem 1.75rem;
@@ -464,7 +464,7 @@
   order: -1;
 }
 
-/* Design (demo, Dec 29): one tidy profile card under the banner, no
+/* Design: one tidy profile card under the banner, no
    outlines, the single shortcut link gone, even gaps between the blocks. */
 .page.page > header + .profile.profile {
   margin-block-start: var(--space-4);

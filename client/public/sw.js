@@ -26,8 +26,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(message.title || "טוקבק", {
       body: message.body || "",
-      icon: message.icon || "/icons/icon-192.png",
-      badge: message.badge || "/icons/badge-72.png",
+      icon: message.icon || "/icons/icon-192.png?v=3",
+      badge: message.badge || "/icons/badge-72.png?v=3",
       tag: message.tag,
       dir: "rtl",
       lang: "he",

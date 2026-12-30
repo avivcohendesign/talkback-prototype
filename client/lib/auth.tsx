@@ -5,6 +5,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import type { Session } from "@supabase/supabase-js";
 import { useQueryClient } from "@tanstack/react-query";
+import { claimChoices } from "../features/personalization/situationStore";
 import { abortPrivateRequests } from "./api";
 import {
   createContext,
@@ -63,6 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data: subscription } = supabase.auth.onAuthStateChange(
       (_event, session) => {
         const nextId = session?.user.id ?? null;
+        if (nextId) claimChoices(nextId);
         if (currentUser.current !== nextId) {
           currentUser.current = nextId;
           abortPrivateRequests();

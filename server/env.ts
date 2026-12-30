@@ -44,6 +44,9 @@ export type Bindings = {
   AI_PROVIDER?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
+  /** Which prompt writes: "personal" (also when unset), or "previous", the one
+   *  from before specs/16-personalization.md. */
+  EXPLANATION_PROMPT?: string;
   KNESSET_SYNC_WRITE?: string;
   EXPLANATION_WRITE?: string;
   /** Opens posting suggestions AND voting. Only "true" means on. */

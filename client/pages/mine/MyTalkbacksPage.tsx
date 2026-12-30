@@ -8,8 +8,8 @@ import styles from "./MinePage.module.css";
 
 /**
  * Design: the talkbacks a person wrote, on a screen of their own, reached from
- * the speech-bubble icon in the top bar. The same activity list that used to
- * sit in the personal area.
+ * the speech-bubble icon in the top bar. It shows the same activity list as
+ * the personal area (specs/13-personal-area.md).
  */
 export default function MyTalkbacksPage() {
   const { user, loading } = useAuth();

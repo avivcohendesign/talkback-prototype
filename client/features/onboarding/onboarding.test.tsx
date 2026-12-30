@@ -17,7 +17,8 @@ import { InstalledPushOffer } from "./InstalledPushOffer";
 import { IntroStep } from "./IntroStep";
 import { NotificationsStep } from "./NotificationsStep";
 import { OnboardingRedirect } from "./OnboardingRedirect";
-import { INTRO_SLIDES, TOPICS_TITLE } from "./text";
+import { SituationsStep } from "./SituationsStep";
+import { INTRO_SLIDES, SITUATIONS_TITLE, TOPICS_TITLE } from "./text";
 import { TopicsStep } from "./TopicsStep";
 import VerifyPreviewStep from "./VerifyPreviewStep";
 
@@ -265,20 +266,24 @@ describe("the topics step", () => {
     ]);
     expect(markup).not.toContain("אחר");
     for (const icon of ["economy", "health", "reading"])
-      expect(markup).toContain("/art/" + icon + ".svg");
-    expect(buttons(markup)).toEqual(["המשך", "דילוג"]);
-    expect(disabledButtons(markup)).toEqual([]);
+      expect(markup).toContain("/art/glyph/" + icon + ".svg");
+    expect(buttons(markup)).toEqual(["בחרו נושא אחד לפחות", "דילוג"]);
+    // There is nothing to save, and skipping always works.
+    expect(disabledButtons(markup)).toEqual(["בחרו נושא אחד לפחות"]);
   });
 
-  it("20: starts from the saved topics, and counts them on the button", () => {
+  it("20: starts from the saved topics", () => {
     setPreferences(["education", "other", "economy"], [42]);
     const markup = html();
     expect(tiles(markup).filter((tile) => tile.checked)).toEqual([
       { name: "כלכלה ותקציב", checked: true },
       { name: "חינוך", checked: true },
     ]);
-    // `other` is followed, but it has no tile and isn't counted.
-    expect(buttons(markup)).toEqual(["המשך · 2 נבחרו", "דילוג"]);
+    expect(buttons(markup)).toEqual(["המשך", "דילוג"]);
+    expect(disabledButtons(markup)).toEqual([]);
+    // `other` is followed, but it isn't offered, so it doesn't count.
+    setPreferences(["other"]);
+    expect(disabledButtons(html())).toEqual(["בחרו נושא אחד לפחות"]);
   });
 
   it("13: lets nobody continue before the preferences loaded, and skipping works", () => {
@@ -293,6 +298,37 @@ describe("the topics step", () => {
     const noCatalog = html();
     expect(noCatalog).toContain("טוען את הנושאים");
     expect(disabledButtons(noCatalog)).toEqual(["המשך"]);
+  });
+});
+
+describe("the step about the person", () => {
+  const save = (ids: string[]) =>
+    vi.stubGlobal("localStorage", {
+      getItem: () => JSON.stringify({ v: 1, user: "alice", ids }),
+      setItem: () => {},
+      removeItem: () => {},
+    });
+  const html = (isLast = false) =>
+    render(<SituationsStep isLast={isLast} onDone={() => {}} />);
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("asks nothing that has to be answered, and says where the answer stays", () => {
+    save([]);
+    const markup = html();
+    expect(markup).toContain(`>${SITUATIONS_TITLE}</h1>`);
+    expect(markup).toContain("לא חובה");
+    expect(markup).toContain("נשמרת רק במכשיר הזה ולא נשלחת אלינו");
+    expect(markup).not.toContain('aria-checked="true"');
+    expect(disabledButtons(markup)).toEqual(["בחרו מה שמתאים לכם"]);
+    expect(buttons(markup).at(-1)).toBe("דילוג");
+    expect(api).not.toHaveBeenCalled();
+  });
+
+  it("starts from what is marked, and ends the flow when no step follows", () => {
+    save(["student"]);
+    expect(count(html(), 'aria-checked="true"')).toBe(1);
+    expect(buttons(html()).slice(-2)).toEqual(["המשך", "דילוג"]);
+    expect(buttons(html(true)).slice(-2)).toEqual(["סיום", "דילוג"]);
   });
 });
 
@@ -492,8 +528,11 @@ describe("the page", () => {
       finish();
       await request;
       const settled = page(at("topics"));
-      expect(disabledButtons(settled)).toEqual([]);
-      expect(settled.includes("1 נבחרו")).toBe(result === "success");
+      expect(settled).not.toContain('data-loading="true"');
+      expect(disabledButtons(settled)).not.toContain("דילוג");
+      expect(settled.includes('aria-checked="true"')).toBe(
+        result === "success",
+      );
     },
   );
 
@@ -509,7 +548,7 @@ describe("the page", () => {
     const topics = page(at("topics"));
     expect(topics).toContain(`>${TOPICS_TITLE}</h1>`);
     expect(topics).toContain("שלב 1 מתוך 2");
-    expect(buttons(topics)).toEqual(["חזרה", "המשך", "דילוג"]);
+    expect(buttons(topics)).toEqual(["חזרה", "בחרו נושא אחד לפחות", "דילוג"]);
     const notifications = page(at("notifications"));
     expect(notifications).toContain("<h1>לקבל התראות במכשיר הזה?</h1>");
     expect(notifications).toContain("שלב 2 מתוך 2");

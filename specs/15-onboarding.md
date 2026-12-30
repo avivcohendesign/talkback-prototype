@@ -1,7 +1,7 @@
 # 15: Onboarding
 
-- **Status:** Implemented on `onboarding`, not released. The migration is
-  applied to the shared project
+- **Status:** Released. The topics step in the design of December 30, and the
+  step "מה מתאר אותך?", are implemented on `onboarding-design` and not released
 - **Owner:** Amir (Track C)
 - **Product reference:** `docs/PRODUCT.md` §5.15, §5.9, §5.10
 - **Extends:** specs 05 (preferences), 06 ("mine" feed) and 14 (notifications)
@@ -22,7 +22,8 @@ also fixes how later features may use them: see
 ### In
 
 - A record per account that onboarding was finished, and two routes for it.
-- The page `/onboarding`: an intro, topic selection, a reserved place for phone
+- The page `/onboarding`: an intro, topic selection, what describes the person
+  ([spec 16](16-personalization.md#onboarding)), a reserved place for phone
   verification, and notifications.
 - Sending a signed-in person who hasn't finished to that page.
 - Offering push when the installed app is opened with push off. Without it the
@@ -37,7 +38,6 @@ also fixes how later features may use them: see
 - Choosing committees during onboarding. They stay in the Personal Area.
 - Explanations that differ from one reader to another.
 - An intro for guests, an Android install prompt and usage statistics.
-- The final design, illustrations and topic icons.
 - The consent line "בהרשמה את מסכימה לכללי הכתיבה". The rules it links to aren't
   written yet (NB-7).
 
@@ -46,9 +46,9 @@ also fixes how later features may use them: see
 | Decision                                                                                              | Why                                                                                                                                                                    |
 | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Whether someone needs onboarding is a row in the database, not the event of a first sign-in.          | It holds for Google, a password and an email link alike, on a second device, and in the app on an iPhone's Home Screen, where the person usually signs in again.       |
-| Onboarding comes before the page the person was heading to.                                           | Decided by the feature's owner. Skipping takes at most three taps, and the person then lands on that page.                                                             |
+| Onboarding comes before the page the person was heading to.                                           | Decided by the feature's owner. Skipping takes at most four taps, and the person then lands on that page.                                                              |
 | Every step can be skipped, and no topic is required. Skipping to the end counts as finished.          | Sessions are open for a few days only. Someone who signed in to vote must get back to the session quickly.                                                             |
-| Onboarding asks for topics only.                                                                      | People think in issues, and the committee picker already exists in `/mine`. A session is matched by its own topics, so no list of committees per topic is needed.      |
+| Onboarding asks for topics, and not for committees.                                                   | People think in issues, and the committee picker already exists in `/mine`. A session is matched by its own topics, so no list of committees per topic is needed.      |
 | The topics are the catalog as it is, without `other`.                                                 | Sessions are already tagged with these IDs (D-17). The wireframe's list is different, and changing the catalog also changes topic assignment, so it's a separate spec. |
 | The verification step isn't shown in production.                                                      | A screen that asks for a phone number without checking it would mislead people, and would collect a number for nothing.                                                |
 | Accounts that exist today see onboarding once, on their next visit, with their saved topics selected. | One rule for everyone. To exempt them instead, the migration inserts a row for every existing account.                                                                 |
@@ -63,12 +63,14 @@ Later features may rely on that, and must keep to these rules:
   to a committee they follow. That is what `GET /api/sessions?mine=true` and the
   notification jobs already do.
 - Personalization decides what a person sees first and what they're notified
-  about. It never changes the text of an explanation, the order of suggestions
-  or a report. The "הכול" tab is the same for everyone.
+  about. It never changes the order of suggestions or a report, and the server
+  sends everyone the same explanation. The "הכול" tab is the same for everyone.
 - Interests come only from what a person chose. Nothing is inferred from their
   votes or suggestions.
 - No personal attributes are collected: no age, city, occupation or family
-  status.
+  status. What a person says about themselves stays on their device, and only
+  there it decides which lines of an explanation they see
+  ([spec 16](16-personalization.md#privacy)).
 
 In onboarding itself, topics appear in the catalog's order with equal weight.
 None is selected in advance, and none is marked as popular or recommended.
@@ -111,6 +113,7 @@ storage is blocked, rule 2 doesn't apply at all. Rule 1 still does.
 | --------------- | -------------------------------------------- | ---------------------------------------------------------------------- |
 | `intro`         | Always                                       | "הבא" twice, then "בואו נתחיל". "דילוג" goes straight to the next step |
 | `topics`        | When the catalog has a topic besides `other` | "המשך", or "דילוג" without saving                                      |
+| `situations`    | When the device can keep the answer          | "המשך" or "סיום", or "דילוג" without saving                            |
 | `verify`        | Only with the development preview flag       | "המשך"                                                                 |
 | `notifications` | When push can be offered on this device      | Turning push on, "הבנתי", or "אולי אחר כך"                             |
 
@@ -164,15 +167,20 @@ signed in. "דילוג" takes its place.
 
 ### Topics
 
-- Title "מה מעניין אותך?", text "אפשר לבחור כמה שרוצים. לפי זה נדע על אילו
-  ישיבות לעדכן אותך."
-- The list is `useTopics()` without `other`, in `sort_order`, as tiles
-  (`Checkbox variant="tile"`).
+The visual reference for this step and the next one is the design of December 30
+(Figma `1219:1687`).
+
+- Title "מה מעניין אותך?", text "בחרו את הנושאים שחשובים לכם, כדי שנוכל לעדכן
+  אתכם כשהם עולים על הפרק."
+- The list is `useTopics()` without `other`, in `sort_order`, as circles
+  (`TopicPicker`): grey, and in the topic's colour with a check mark when
+  chosen. The Personal Area uses the same component.
 - Selected at first: the person's saved topics. For a new person, none.
-- The main button reads "המשך · 3 נבחרו", or "המשך" when nothing is selected. It
-  saves only when the selection changed. During a write, Back, Skip, Continue
-  and the topic tiles are disabled. A failed save unlocks them and retains the
-  draft.
+- The main button is grey and reads "בחרו נושא אחד לפחות" while there is nothing
+  to save, and then "המשך". It saves only when the selection changed. A person
+  who takes back every saved topic can save that too. During a write, Back,
+  Skip, Continue and the topics are disabled. A failed save unlocks them and
+  retains the draft.
 - Saving is `PUT /api/me/preferences`, which replaces both lists. So the request
   carries the selected topics, a followed `other` if there was one, and the
   person's `committee_ids` unchanged. The step therefore waits for
@@ -183,16 +191,33 @@ signed in. "דילוג" takes its place.
 | Loading                               | A spinner. "דילוג" works                                                                                                                  |
 | Catalog or preferences failed to load | The usual `QueryState` message with "נסו שוב". "דילוג" works                                                                              |
 | No topic to offer                     | The step is left out                                                                                                                      |
-| Data                                  | The tiles                                                                                                                                 |
-| Saving                                | The button is loading, and the tiles are disabled                                                                                         |
+| Data                                  | The topics                                                                                                                                |
+| Saving                                | The button is loading, and the topics are disabled                                                                                        |
 | Saving failed                         | The editor's message: "לא הצלחנו לשמור את ההעדפות. הבחירות נשארו בטופס ואפשר לנסות שוב." The selection stays. The person retries or skips |
+
+Where the two steps differ from the design, on purpose:
+
+| In the design                                 | In the app                                   | Why                                                                                   |
+| --------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------- |
+| At least 3 topics, and at least one situation | No minimum, and "דילוג" on both              | Every step can be skipped, and what describes a person is a personal question         |
+| 15 topics                                     | The catalog's 18                             | The model assigns these, and changing them changes the assignment too                 |
+| 20 situations, disability among them          | All 26, the sensitive ones in the closed box | The list that the model knows, and nobody sees a sensitive question without asking to |
+| Pills 29px high                               | 36px, and 44px to touch                      | Touch targets                                                                         |
+| Black                                         | `--brand-ink`                                | The app's colour                                                                      |
+| "בחר את הנושאים"                              | "בחרו את הנושאים"                            | The form of address of the rest of the screen                                         |
+
+### What describes the person
+
+The step `situations` is specified in
+[spec 16](16-personalization.md#onboarding). It keeps the answer on the device
+only, and makes no request.
 
 ### Verification (reserved)
 
-The step sits between topics and notifications, so that the order is settled
-now. It's rendered only when `SHOW_VERIFY_PREVIEW` is on: a development build
-with `VITE_ONBOARDING_VERIFY_PREVIEW=true`, read in `client/lib/config.ts` the
-way `SHOW_DEMOS` is. A production build never shows it.
+The step sits right before notifications, so that the order is settled now. It's
+rendered only when `SHOW_VERIFY_PREVIEW` is on: a development build with
+`VITE_ONBOARDING_VERIFY_PREVIEW=true`, read in `client/lib/config.ts` the way
+`SHOW_DEMOS` is. A production build never shows it.
 
 The preview is the wireframe's screen with its texts, disabled fields and
 "המשך". A line on top says "תצוגה מקדימה: האימות עדיין לא פעיל. שום דבר לא נשלח
@@ -395,7 +420,7 @@ see [Manual checks](#manual-checks).
     for `on`, `denied`, `unsupported` and `unavailable`.
 18. "אולי אחר כך" and "הבנתי" keep the push sheet from asking for 7 days.
 19. A production build never shows the verification step, whatever the
-    environment says. In development with the flag it appears between topics and
+    environment says. In development with the flag it appears right before
     notifications, makes no request and stores nothing.
 20. Leaving in the middle records nothing. In a new tab the flow starts at the
     intro, with the saved topics selected.
@@ -428,9 +453,9 @@ no row in `user_onboarding`. Delete the row to repeat.
 | 11         | Block `GET /api/me/onboarding` in the browser's developer tools: signing in ends on the return path, and no page redirects                                                                                                                                                                                                           |
 | 13, 15, 16 | Skip every step: only `POST /api/me/onboarding/complete` is sent. Select topics and continue: one `PUT /api/me/preferences`, with the committees and a followed `other` unchanged. Block it: the message shows, the selection stays, and retrying and skipping both work                                                             |
 | 17, 18     | Notifications not yet answered: the offer. Blocked in the browser: no step. An iPhone's Safari and an app's built-in browser, by user agent: the two guides. "אולי אחר כך" and closing a guide set `talkback:push-prompt-dismissed-at`                                                                                               |
-| 19         | With `VITE_ONBOARDING_VERIFY_PREVIEW=true`, `npm run dev` shows the preview between topics and notifications, and it sends nothing. After `npm run build` with the same variable, nothing in `dist/` contains "תצוגה מקדימה", and the built app opens the intro at `/onboarding?step=verify`                                         |
+| 19         | With `VITE_ONBOARDING_VERIFY_PREVIEW=true`, `npm run dev` shows the preview right before notifications, and it sends nothing. After `npm run build` with the same variable, nothing in `dist/` contains "תצוגה מקדימה", and the built app opens the intro at `/onboarding?step=verify`                                               |
 | 21         | Installed, signed in, finished, push off and not snoozed: the sheet opens. With any one of them missing it doesn't                                                                                                                                                                                                                   |
-| 22         | At 320px and the other widths of spec 07, in RTL: no sideways scrolling. Tab goes through the tiles in order, and nothing that has the focus is under the buttons                                                                                                                                                                    |
+| 22         | At 320px and the other widths of spec 07, in RTL: no sideways scrolling. Tab goes through the choices in order, and nothing that has the focus is under the buttons                                                                                                                                                                  |
 
 Google (criterion 7) needs the deployed Auth settings, so its own screen can't
 be checked locally. It comes back to `/auth/callback` like a confirmation link
@@ -456,8 +481,8 @@ with the design.
   with its own "סגירה" and not "הבנתי". It snoozes the same way.
 - **When finishing fails**, Back from the message returns to the steps.
 - **Layout.** The standalone flow uses the editorial site’s masthead, paper
-  surfaces, shared actions and illustrated preference tiles. On screens at least
-  30rem tall, topics scroll within their own area above the controls and save
+  surfaces, shared actions and illustrated topics. On screens at least 30rem
+  tall, the choices scroll within their own area above the controls and save
   errors. Shorter screens scroll as one page.
 - **The verification preview** leaves out the prototype's note about typing any
   number.
@@ -468,7 +493,7 @@ Needed before release, but not before building:
 
 1. **Copy and visuals.** The designers confirm the texts above, the grammatical
    form of address, the illustrations (the wireframe's "280 תווים" among them)
-   and an icon per topic.
+   and the differences from the design of December 30.
 2. **The consent line.** It needs the terms and privacy text for posting (NB-7).
 
 For later specs:

@@ -83,10 +83,12 @@
   ניסוח ניטרלי והתאמה למקור. כדי לעצור מיידית מכבים `EXPLANATION_WRITE`.
 - להפקת digest לרשימה האופציונלית, קוראים באמצעות כלי DB מורשה את
   `public.explanation_source(session_id)`. מחשבים SHA-256 ל־UTF-8 של
-  `JSON.stringify([2,"gemini",model,{committeeName,startsAt,note:null,items}])`.
-  משתמשים ב־`committee_name` וב־`starts_at` בדיוק כפי שה־RPC מחזיר, ובכל פריט
-  שומרים סדר מפתחות `name,itemTypeId` כפי שעושה `inputFor`. מכניסים רק את הגיבוב
-  לרשימת `EXPLANATION_APPROVED_HASHES`. הרשימה מופרדת בפסיקים.
+  `JSON.stringify([8,"gemini",model,prompt,{committee,items,terms,document:null}])`.
+  הערך `prompt` הוא `"personal"` או `"previous"`, לפי `EXPLANATION_PROMPT`. השדה
+  `committee` הוא `committee_name` בדיוק כפי שה־RPC מחזיר, ובכל פריט שומרים סדר
+  מפתחות `name,itemTypeId`. השדה `terms` הוא ההגדרות המאושרות של מונחים שמופיעים
+  בסדר היום, כפי שמחזירה `termsIn`. שעת הישיבה כבר לא בחישוב. מכניסים רק את
+  הגיבוב לרשימת `EXPLANATION_APPROVED_HASHES`. הרשימה מופרדת בפסיקים.
   [תנאי Gemini API](https://aistudio.google.com/docs/terms)
 
 ## בדיקות מבודדות

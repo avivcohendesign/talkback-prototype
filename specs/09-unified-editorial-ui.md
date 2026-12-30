@@ -45,11 +45,52 @@ passed. The Windows CRLF checkout flagged 328 files in the LF format check.
    Desktop and tablet arrangements remain provisional. Keep onboarding separate
    from the editorial scope when it lands. No API, provider or ranking changes.
 
-### Typeface availability
+### Approved typography
 
-Levit_1950 Black Extended (900) and FrankRe DL v2 AAA (400, 500, 700) require
-approved web files and hosting rights before distribution. The supplied Regular
-Natui is italic, so upright Regular is still needed. Use installed upright faces
-where available, with Rubik/system display and Hebrew serif fallbacks. See
-[Hagilda](https://hagilda.com/licenses/web/) and
-[AAA](https://alefalefalef.co.il/eula/). Do not commit the desktop OTFs.
+The designers' hierarchy supersedes the type assignments in the earlier frames,
+including the separate phone concept. Use the same role at every breakpoint, in
+portals and in print.
+
+| Role                  | Token                                           | Face and weight                          | Uses                                                                                            |
+| --------------------- | ----------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Display               | `--font-display`                                | Levit 1950 Black Extended 900            | Page titles, banners, wordmark and decorative onboarding artwork                                |
+| Secondary heading     | `--font-titles`                                 | FrankRe DL v2 AAA Medium 500 or Bold 700 | Card titles, day and section headings, report subtitles, dialogs and notification headings      |
+| Reading and interface | `--font-body`, `--font-reading`, `--font-label` | Google Sans 400 to 700                   | Paragraphs, agendas, suggestions, metadata, counts, forms, labels, buttons, tabs and navigation |
+
+Use Medium for feed card titles and Bold for section headings. FrankRe upright
+Regular and Natui have no role in this hierarchy. Text that used to request
+Regular now uses Google Sans. Development code samples retain monospace.
+
+### Web fonts
+
+`client/styles/fonts.css` registers five WOFF2 files from `client/public/fonts/`
+with `font-display: swap`. The HTML preloads Levit and upright Google Sans. No
+local face lookup or external stylesheet is required. Use the type roles in
+`client/styles/tokens.css`. Synthetic weight and style are disabled.
+
+- The course originals are `levit-1950-black-extended.woff2`,
+  `frank-re-medium.woff2` and `frank-re-bold.woff2`. Keep desktop originals out
+  of Git. Check [Hagilda](https://hagilda.com/licenses/web/) and
+  [AAA](https://alefalefalef.co.il/eula/) before distribution outside the
+  course.
+- `google-sans.woff2` and `google-sans-italic.woff2` come from the official
+  [Google Sans v14.000 family](https://github.com/google/fonts/tree/main/ofl/googlesans).
+  The SIL Open Font License 1.1 is included in `google-sans-OFL.txt`. Both
+  retain the variable weight axis from 400 through 700. Optical size is fixed at
+  18 and grade at 0 to preserve the
+  [Google Sans design](https://github.com/googlefonts/googlesans/blob/main/README.md)
+  even at small sizes. Google Sans Text and Google Sans Flex are excluded.
+- The Google Sans subsets retain all 87 Hebrew code points from the source,
+  including letters, final forms, vowel marks and punctuation, plus Latin,
+  available Arabic characters and common symbols. If a glyph is absent or a
+  request fails, headings fall back to Google Sans, then the system stack. Body
+  text falls back to the system stack. Browser-native control popups and
+  unsupported scripts can still use platform fonts.
+
+### Verification
+
+Test the production preview with browser local font matching disabled. Check the
+actual fonts rendering Hebrew in headings, paragraphs, labels, controls and
+navigation on desktop and mobile. A computed family name alone cannot confirm
+glyph coverage. Exercise the widths and both directions in spec 07. Local
+emulation does not cover physical devices or a deployed CDN.

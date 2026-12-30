@@ -1,8 +1,6 @@
 ﻿import { z } from "zod";
-import { topicSchema } from "@shared/schemas/topics";
 import type { Bindings } from "../../env";
 import { createAdminClient } from "../supabase";
-import { prepareTopics } from "./topicAssignment";
 import type { SyncWriter } from "./types";
 
 export class SyncRunning extends Error {}
@@ -43,22 +41,12 @@ export function createSyncWriter(
         throw new Error("Database sync failed: publish");
       return parsed.data.sessions_changed;
     },
-    async assignTopics(id, snapshot) {
-      const catalog = await db.from("topics").select("id,name_he,sort_order");
-      if (catalog.error) throw new Error("Topic catalog unavailable");
-      const topics = topicSchema.array().parse(catalog.data);
-      if (!topics.some((topic) => topic.id === "other"))
-        throw new Error("Missing fallback topic");
-      const assignments = await prepareTopics(
-        snapshot,
-        topics.map(({ id, name_he }) => ({ id, nameHe: name_he })),
-      );
-      if (!assignments.length) return;
-      const { data, error } = await db.rpc("assign_knesset_topics", {
+    async refreshTags(id) {
+      const { data, error } = await db.rpc("refresh_session_tags", {
         p_run: id,
-        p_assignments: assignments,
       });
-      if (error || data !== true) throw new Error("Topic batch was not saved");
+      if (error || data !== true)
+        throw new Error("Topics and groups were not refreshed");
     },
     async fail(id, reason) {
       const { data, error } = await finalDb.rpc("fail_knesset_sync", {

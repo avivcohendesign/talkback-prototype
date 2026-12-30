@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Bindings } from "./env";
-import { sha256 } from "./lib/hash";
 import * as auth from "./middleware/auth";
 import { fakeReportRpc } from "./test/fakeReports";
 import { createFakeSupabase, type FakeSupabase } from "./test/fakeSupabase";
@@ -54,7 +53,7 @@ const env: Bindings = {
 
 const UUID = "11111111-1111-4111-8111-111111111111";
 
-beforeEach(async () => {
+beforeEach(() => {
   const tables = {
     sessions: SESSIONS,
     committees: [
@@ -71,7 +70,22 @@ beforeEach(async () => {
         is_demo: false,
       },
     ],
-    topics: [{ id: "other", name_he: "אחר", sort_order: 0 }],
+    topics: [
+      {
+        id: "other",
+        name_he: "אחר",
+        examples_he: null,
+        sort_order: 0,
+        active: true,
+      },
+      {
+        id: "foreign-affairs",
+        name_he: "יחסי חוץ",
+        examples_he: null,
+        sort_order: 1,
+        active: false,
+      },
+    ],
     session_explanations: [
       {
         session_id: 101,
@@ -79,19 +93,17 @@ beforeEach(async () => {
         provider: "gemini",
         model: "gemini-test",
         generated_at: "2026-12-03T07:00:00Z",
-        input_hash: await sha256(
-          JSON.stringify([
-            2,
-            "gemini",
-            "gemini-test",
-            {
-              committeeName: SESSION.committees.name,
-              startsAt: SESSION.starts_at,
-              note: null,
-              items: [],
-            },
-          ]),
-        ),
+        input_hash: "a".repeat(64),
+        content: {
+          on_the_table: "הסבר",
+          impact: "",
+          topics: ["other"],
+          points: ["עלות", "לוח זמנים", "מי יפעיל"],
+          situations: [],
+        },
+        source: { committee_name: SESSION.committees.name, items: [] },
+        document: null,
+        hidden_at: null,
       },
     ],
   };
@@ -196,6 +208,12 @@ describe("public routes", () => {
     expect(await detail.json()).toMatchObject({ id: 101, items: [] });
   });
 
+  it("offers only active topics", async () => {
+    expect(await (await call("GET", "/api/topics")).json()).toEqual([
+      { id: "other", name_he: "אחר", examples_he: null, sort_order: 0 },
+    ]);
+  });
+
   it("returns a saved explanation without calling Gemini or exposing the cache hash", async () => {
     const external = vi
       .spyOn(globalThis, "fetch")
@@ -210,7 +228,8 @@ describe("public routes", () => {
           session_id: 101,
           summary_he: "הסבר",
         });
-        expect(explanation).not.toHaveProperty("input_hash");
+        for (const internal of ["input_hash", "source", "hidden_at"])
+          expect(explanation).not.toHaveProperty(internal);
       }
       expect(external).not.toHaveBeenCalled();
     } finally {
@@ -365,7 +384,8 @@ describe("public routes", () => {
       ];
       const options = { env: { SHOW_DEMO_DATA: "false" } };
       const path = "/api/sessions?mine=true&user_id=bob";
-      const other = [{ user_id: "bob", topic_id: "education" }];
+      const topics = { active: true };
+      const other = [{ user_id: "bob", topic_id: "education", topics }];
       fake = createFakeSupabase({
         sessions: rows,
         user_topic_prefs: other,
@@ -374,7 +394,10 @@ describe("public routes", () => {
       expect(await (await call("GET", path, options)).json()).toEqual([]);
       fake = createFakeSupabase({
         sessions: rows,
-        user_topic_prefs: [...other, { user_id: "alice", topic_id: "health" }],
+        user_topic_prefs: [
+          ...other,
+          { user_id: "alice", topic_id: "health", topics },
+        ],
         user_committee_prefs: [{ user_id: "alice", committee_id: 42 }],
       });
       expect(await (await call("GET", path, options)).json()).toMatchObject([

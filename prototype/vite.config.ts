@@ -43,9 +43,21 @@ function prototype(): Plugin {
       const data = readFileSync(here("./data.json"), "utf8");
       const mock = readFileSync(here("./mock.js"), "utf8");
       const tree = readFileSync(here("./tree.js"), "utf8");
-      const motion = readFileSync(here("./motion.js"), "utf8");
-      const motionCss = readFileSync(here("./motion.css"), "utf8");
+      // The app's own motion layer (client/public/motion), inlined here.
+      const motion = readFileSync(
+        here("../client/public/motion/motion.js"),
+        "utf8",
+      );
+      const motionCss = readFileSync(
+        here("../client/public/motion/motion.css"),
+        "utf8",
+      );
       return html
+        .replace(
+          /\s*<link rel="stylesheet" href="\/motion\/motion.css" \/>/,
+          "",
+        )
+        .replace(/\s*<script src="\/motion\/motion.js"><\/script>/, "")
         .replace("<title>טוקבק</title>", "<title>טוקבק עיצוב</title>")
         .replace(
           "</head>",

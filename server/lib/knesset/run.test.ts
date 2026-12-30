@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { requestBudget, runSync } from "./run";
 import { collectKnesset } from "./source";
-import { prepareTopics } from "./topicAssignment";
 import type { SyncWriter } from "./types";
 
 const now = new Date("2026-12-03T12:00:00Z");
@@ -99,34 +98,6 @@ function source(
 }
 
 describe("Knesset sync", () => {
-  it("tags only public real sessions and recomputes from active agenda items", async () => {
-    const snapshot = await collectKnesset(source(), now);
-    const [visible] = snapshot.sessions;
-    snapshot.sessions.push(
-      { ...visible, id: -1 },
-      { ...visible, id: 10, snapshot_public: false },
-      { ...visible, id: 11, is_classified: true },
-    );
-    const topics = ["education", "health", "other"].map((id) => ({
-      id,
-      nameHe: id,
-    }));
-    const [item] = snapshot.items;
-    item.name = "חינוך";
-    expect(await prepareTopics(snapshot, topics)).toEqual([
-      { session_id: 2, topics: [{ topicId: "education", confidence: 0.7 }] },
-    ]);
-    item.removed_at = now.toISOString();
-    snapshot.items.push({ ...item, id: 9, removed_at: null, name: "בריאות" });
-    expect(await prepareTopics(snapshot, topics)).toEqual([
-      { session_id: 2, topics: [{ topicId: "health", confidence: 0.7 }] },
-    ]);
-    snapshot.items.pop();
-    expect(await prepareTopics(snapshot, topics)).toEqual([
-      { session_id: 2, topics: [] },
-    ]);
-  });
-
   it("paginates, counts official classifications, and normalizes source offset", async () => {
     const budget = requestBudget(source());
     const snapshot = await collectKnesset(budget.fetch, now);
@@ -155,7 +126,7 @@ describe("Knesset sync", () => {
       runSync(
         {
           fetch: fetcher,
-          db: { startRun: async () => 7, publish, fail, assignTopics: vi.fn() },
+          db: { startRun: async () => 7, publish, fail, refreshTags: vi.fn() },
           log: vi.fn(),
         },
         now,
@@ -192,7 +163,7 @@ describe("Knesset sync", () => {
       runSync(
         {
           fetch: fetcher,
-          db: { startRun: async () => 7, publish, fail, assignTopics: vi.fn() },
+          db: { startRun: async () => 7, publish, fail, refreshTags: vi.fn() },
           log: vi.fn(),
         },
         now,
@@ -203,7 +174,7 @@ describe("Knesset sync", () => {
   });
 
   it("records a publication failure via a separate call, never reporting success", async () => {
-    const assignTopics = vi.fn();
+    const refreshTags = vi.fn();
     const publish = vi.fn(async () => {
       throw new Error("publication failed");
     });
@@ -212,27 +183,27 @@ describe("Knesset sync", () => {
       runSync(
         {
           fetch: source(),
-          db: { startRun: async () => 7, publish, fail, assignTopics },
+          db: { startRun: async () => 7, publish, fail, refreshTags },
           log: vi.fn(),
         },
         now,
       ),
     ).rejects.toThrow("publication failed");
     expect(fail).toHaveBeenCalledWith(7, "Failed during publication");
-    expect(assignTopics).not.toHaveBeenCalled();
+    expect(refreshTags).not.toHaveBeenCalled();
   });
 
-  it.each([37, 38])(
-    "keeps publication successful at %i requests even if topic writes fail",
+  it.each([38, 39])(
+    "keeps publication successful at %i requests even if the tags fail",
     async (count) => {
       const publish = vi.fn<SyncWriter["publish"]>(async () => 1);
       const fail = vi.fn();
-      const assignTopics = vi.fn().mockRejectedValue(new Error("write failed"));
+      const refreshTags = vi.fn().mockRejectedValue(new Error("write failed"));
       const log = vi.fn();
       const result = await runSync(
         {
           fetch: source(),
-          db: { startRun: async () => 7, publish, fail, assignTopics },
+          db: { startRun: async () => 7, publish, fail, refreshTags },
           subrequests: () => count,
           log,
         },
@@ -241,10 +212,10 @@ describe("Knesset sync", () => {
       expect(result.run_id).toBe(7);
       expect(fail).not.toHaveBeenCalled();
       expect(log).toHaveBeenCalledOnce();
-      if (count === 37) {
-        expect(publish).toHaveBeenCalledBefore(assignTopics);
-        expect(assignTopics).toHaveBeenCalledWith(7, publish.mock.calls[0][1]);
-      } else expect(assignTopics).not.toHaveBeenCalled();
+      if (count === 38) {
+        expect(publish).toHaveBeenCalledBefore(refreshTags);
+        expect(refreshTags).toHaveBeenCalledWith(7);
+      } else expect(refreshTags).not.toHaveBeenCalled();
     },
   );
 
@@ -310,7 +281,7 @@ describe("Knesset sync", () => {
             log: vi.fn(),
             db: {
               startRun: async () => 7,
-              assignTopics: vi.fn(),
+              refreshTags: vi.fn(),
               publish,
               fail,
             },

@@ -28,7 +28,8 @@
   }
 }
 @keyframes posterLift {
-  0%, 72% {
+  0%,
+  72% {
     clip-path: inset(0 0 0 0);
   }
   100% {

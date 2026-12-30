@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { illustrationFor, type Illustration } from "./artwork";
+import { ILLUSTRATION_COLOR, YELLOW } from "./colors";
 import styles from "./TopicIcon.module.css";
 
 export function TopicIcon({
@@ -19,11 +21,36 @@ export function TopicIcon({
   );
 }
 
+/** The drawing that the small icons use, where it isn't the big one's. */
 const feedArt: Partial<Record<Illustration, string>> = {
   education: "reading",
-  security: "disc",
   welfare: "equal",
 };
+
+const smallArt = (name: Illustration) => feedArt[name] ?? name;
+
+/**
+ * A topic as a big circle, for choosing: grey until it is chosen, and then in
+ * the colour of its icon. /art/glyph holds the drawings without their circle.
+ */
+export function TopicDisc({ id }: { id: string }) {
+  const art = smallArt(illustrationFor(id));
+  const colour = ILLUSTRATION_COLOR[art];
+  return (
+    <span
+      className={styles.disc}
+      style={
+        {
+          "--disc": colour,
+          "--glyph": `url(/art/glyph/${art}.svg)`,
+          // White doesn't show on yellow.
+          "--on-disc":
+            colour === YELLOW ? "var(--brand-ink)" : "var(--brand-white)",
+        } as CSSProperties
+      }
+    />
+  );
+}
 
 export function IllustrationIcon({
   name,
@@ -34,13 +61,10 @@ export function IllustrationIcon({
   label?: string;
   compact?: boolean;
 }) {
-  const image = compact ? (feedArt[name] ?? name) : name;
+  const image = compact ? smallArt(name) : name;
   return (
     <span className={compact ? styles.compact : styles.icon}>
       <img src={`/art/${image}.svg`} alt={label ?? ""} />
-      {image === "disc" && (
-        <img className={styles.helmet} src="/art/helmet.svg" alt="" />
-      )}
     </span>
   );
 }

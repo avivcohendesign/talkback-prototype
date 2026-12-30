@@ -43,6 +43,11 @@ export const illustrations = [
   "community-safety",
   "arab-society",
   "small-business",
+  // The topic screens of December 2026 (Figma 1368:1129).
+  "sword",
+  "shield",
+  "bus",
+  "pin",
 ] as const;
 export type Illustration = (typeof illustrations)[number];
 
@@ -51,13 +56,20 @@ export const topicArt = {
   economy: "economy",
   health: "health",
   education: "education",
-  security: "security",
+  security: "shield",
+  military: "sword",
+  policing: "police",
   justice: "justice",
   welfare: "welfare",
+  work: "workers",
+  "gender-equality": "equality",
+  immigration: "immigration",
   housing: "housing",
   environment: "environment",
-  transport: "transport",
-  "local-gov": "local-gov",
+  transport: "bus",
+  government: "elections",
+  "local-gov": "pin",
+  // Not active any more, but old sessions still point at it.
   "foreign-affairs": "foreign-affairs",
   "science-tech": "science-tech",
   "culture-sport": "culture-sport",

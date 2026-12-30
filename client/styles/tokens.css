@@ -79,15 +79,14 @@
   --focus-ring-offset: 2px;
 
   /* === TYPE ============================================================= */
-  /*
-    The fallbacks matter more than the first name. If the web font fails to
-    load - a slow network, a blocked CDN - these are what actually draw
-    Hebrew and Arabic. Do not remove them.
-  */
-  --font-body: "Narkis Block", Arial, sans-serif;
-  /* Headings. Rubik is loaded from Google Fonts in client/index.html - if you
-     change it here, change that link too. */
-  --font-titles: "Narkis Block", Arial, sans-serif;
+  /* Web faces live in fonts.css. Keep Hebrew and Arabic system fallbacks. */
+  --font-body:
+    "Narkis Block", system-ui, "Noto Sans Hebrew", "Noto Sans Arabic", "Arial Hebrew", "Geeza Pro",
+    Arial, sans-serif;
+  --font-reading: var(--font-body);
+  --font-label: var(--font-body);
+  --font-titles: "Talkback Levit", var(--font-body); /* Design: every title in Levit */
+  --font-display: "Talkback Levit", var(--font-body);
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --text-xs: 0.75rem;
@@ -150,10 +149,6 @@
   --brand-tab-size: 1.5rem;
   --brand-button-size: 1.1875rem;
 
-  --font-display: "Talkback Levit", "Narkis Block", Arial, sans-serif;
-  --font-reading: "Narkis Block", Arial, sans-serif;
-  --font-label: "Narkis Block", Arial, sans-serif;
-  --font-frank: "Narkis Block", Arial, sans-serif;
   --type-hero: clamp(3.5rem, 17.5cqi, 4.75rem);
   --type-section: clamp(2rem, 5.8vw, 4rem);
   --type-headline: clamp(2rem, 1.5rem + 2.5cqi, 2.5rem);
@@ -168,11 +163,11 @@
 
   /* Design system (tight pass): one scale for every screen. */
   --ds-banner-title: 900 3rem/0.92 var(--font-display); /* screen title in the coloured banner */
-  --ds-section-title: 900 1.375rem/1.1 var(--font-display); /* "סדר היום", "פתוחות עכשיו"… */
-  --ds-card-title: 700 1.375rem/1.2 var(--font-frank); /* the title on every card */
+  --ds-section-title: 900 1.375rem/1.1 var(--font-titles); /* "סדר היום", "פתוחות עכשיו"… */
+  --ds-card-title: 700 1.375rem/1.2 var(--font-body); /* the title on every card */
   --ds-body: 400 1.0625rem/1.45 var(--font-reading); /* 17px reading text on cards */
   --ds-meta: 500 0.9375rem/1.3 var(--font-label); /* dates, committee names, counts */
-  --ds-label: 700 1rem/1 var(--font-reading); /* button and chip labels */
+  --ds-label: 700 1rem/1 var(--font-label); /* button and chip labels */
   --ds-card-pad: var(--space-4);
   --ds-stack: var(--space-3); /* between cards */
   --ds-section: var(--space-8); /* between sections */
@@ -185,11 +180,9 @@
   --ds-line: 1px solid color-mix(in oklab, var(--brand-ink) 18%, transparent);
 }
 
-/* Scope editorial defaults to opted-in routes. Portals retain their own UI font. */
+/* The editorial shell and portals share the same font roles. */
 .editorial {
   --field-help-size: var(--type-support);
-  --font-body: var(--font-reading);
-  --font-titles: var(--font-display); /* Design: big titles in Levit. */
   --color-surface: var(--brand-paper);
   --color-bg: var(--brand-cream);
   font: 400 var(--type-reading)/1.42 var(--font-reading);
@@ -201,36 +194,4 @@
   .editorial {
     background: var(--brand-white);
   }
-}
-
-@font-face {
-  font-family: "Talkback Levit";
-  src: local("Levit_1950 Black Extended"), local("Levit_1950-BlackExtended");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Talkback Frank";
-  src: local("FrankRe DL v2 AAA Regular"), local("FrankReAAA-Regular");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Talkback Frank";
-  src: local("FrankRe DL v2 AAA Medium"), local("FrankReAAA-Medium");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Talkback Frank";
-  src: local("FrankRe DL v2 AAA Bold"), local("FrankReAAA-Bold");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
 }

@@ -75,7 +75,7 @@
   min-block-size: var(--target-size);
   border-radius: var(--radius-full);
   color: var(--brand-ink);
-  font: 900 var(--type-label)/1.1 var(--font-display);
+  font: 700 var(--type-label)/1.1 var(--font-label);
   outline-offset: var(--focus-ring-offset);
   overflow-wrap: anywhere;
 }

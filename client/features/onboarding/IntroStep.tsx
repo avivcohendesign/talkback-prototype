@@ -10,7 +10,7 @@ import styles from "./Onboarding.module.css";
  */
 export function IntroStep({ onDone }: { onDone: () => void }) {
   const [index, setIndex] = useState(0);
-  // Demo: swipe between the slides too, not only "הבא". Hebrew reads right to
+  // Design: swipe between the slides too, not only "הבא". Hebrew reads right to
   // left, so the next slide comes in from the left: a swipe to the right.
   const [dir, setDir] = useState<"next" | "back" | undefined>();
   const start = useRef<{ x: number; y: number } | null>(null);
@@ -69,11 +69,7 @@ export function IntroStep({ onDone }: { onDone: () => void }) {
             {index + 1}/{INTRO_SLIDES.length}
           </p>
           {INTRO_SLIDES.map((item, i) => (
-            <span
-              key={item.title}
-              data-active={i === index}
-              aria-hidden="true"
-            >
+            <span key={item.title} data-active={i === index} aria-hidden="true">
               <InterfaceIcon name="talkbacks" />
             </span>
           ))}
@@ -84,7 +80,7 @@ export function IntroStep({ onDone }: { onDone: () => void }) {
           variant="editorial"
           onClick={() => (isLast ? onDone() : go(index + 1))}
         >
-          {isLast ? "לישיבות השבוע" : "הבא"}
+          {isLast ? "בואו נתחיל" : "הבא"}
         </Button>
         {/* From any slide, straight to the next step. */}
         <Button variant="ghost" onClick={onDone}>

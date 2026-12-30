@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { forgetChoices } from "../features/personalization/situationStore";
 import { releaseDevice } from "../features/notifications/push";
 import { useAuth } from "./auth";
 
@@ -15,6 +16,8 @@ export function useSignOut() {
       // First, because afterwards the server no longer knows who asks.
       if (user) await releaseDevice(user.id);
       await signOut();
+      // Only here: when a session expires, the person didn't ask to leave.
+      forgetChoices();
     } catch {
       setFailed(true);
     } finally {

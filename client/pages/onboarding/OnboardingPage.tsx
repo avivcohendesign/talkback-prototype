@@ -37,7 +37,9 @@ import {
   type OnboardingStep,
 } from "../../features/onboarding/steps";
 import { FINISH_FAILED, stepCounter } from "../../features/onboarding/text";
+import { SituationsStep } from "../../features/onboarding/SituationsStep";
 import { TopicsStep } from "../../features/onboarding/TopicsStep";
+import { useSituations } from "../../features/personalization/useSituations";
 import {
   preferenceKeys,
   usePreferences,
@@ -56,7 +58,8 @@ const VerifyPreviewStep = import.meta.env.DEV
 
 /**
  * First-run onboarding (specs/15-onboarding.md): how Talkback works, choosing
- * topics, and reminders. Every step can be skipped. Owner: Track C.
+ * topics and what describes the person, and reminders. Every step can be
+ * skipped. Owner: Track C.
  *
  * Full screen like /signin, and inside <RequireAuth> in App.tsx, so a guest is
  * sent to sign in first.
@@ -142,6 +145,7 @@ function Flow({ onFinish }: { onFinish: () => void }) {
   const saving =
     useIsMutating({ mutationKey: preferenceKeys.user(user?.id) }) > 0;
   const topics = useTopics();
+  const { canChoose } = useSituations();
   const device = useDevicePush();
   // Here and not in the step: the step list has to know that the person
   // answered the offer. See pushStepStatus().
@@ -149,6 +153,7 @@ function Flow({ onFinish }: { onFinish: () => void }) {
 
   const steps = onboardingSteps({
     catalog: topics.data,
+    canStore: canChoose,
     verifyPreview: SHOW_VERIFY_PREVIEW,
     push: pushStepStatus(device, !enable.isIdle),
   });
@@ -212,10 +217,22 @@ function Flow({ onFinish }: { onFinish: () => void }) {
           </p>
         )}
       </div>
-      <div ref={section} data-step={step} tabIndex={-1} className={styles.step}>
+      <div
+        ref={section}
+        data-step={step}
+        data-choosing={step === "topics" || step === "situations" || undefined}
+        tabIndex={-1}
+        className={styles.step}
+      >
         {step === "intro" && <IntroStep onDone={() => leave("intro")} />}
         {step === "topics" && (
           <TopicsStep saving={saving} onDone={() => leave("topics")} />
+        )}
+        {step === "situations" && (
+          <SituationsStep
+            isLast={!stepAfter(steps, "situations")}
+            onDone={() => leave("situations")}
+          />
         )}
         {step === "verify" && VerifyPreviewStep && (
           <Suspense fallback={<Spinner label="טוען" />}>

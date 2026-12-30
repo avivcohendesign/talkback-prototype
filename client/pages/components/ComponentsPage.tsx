@@ -1,4 +1,8 @@
-import { TopicIcon, IllustrationIcon } from "../../features/topics/TopicIcon";
+import {
+  IllustrationIcon,
+  TopicDisc,
+  TopicIcon,
+} from "../../features/topics/TopicIcon";
 import { illustrations, topicArt } from "../../features/topics/artwork";
 import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { useCallback, useState, type ReactNode } from "react";
@@ -176,7 +180,12 @@ const TEXT_SIZES = [
 
 const SHADOWS = ["--shadow-md", "--shadow-lg"];
 
-const FONTS = ["--font-body", "--font-titles", "--font-mono"];
+const FONTS = [
+  ["--font-display", 900],
+  ["--font-titles", 500],
+  ["--font-body", 400],
+  ["--font-mono", 400],
+] as const;
 
 const SIZE_TOKENS = [...SPACES, ...RADII, ...TEXT_SIZES];
 
@@ -341,13 +350,13 @@ function TokensSection() {
 
       <h3 className={styles.subTitle}>Fonts</h3>
       <div className={styles.scale}>
-        {FONTS.map((name) => (
+        {FONTS.map(([name, fontWeight]) => (
           <div key={name} className={styles.scaleRow}>
             <span
               className={styles.sampleText}
-              style={{ fontFamily: `var(${name})` }}
+              style={{ fontFamily: `var(${name})`, fontWeight }}
             >
-              Sample text 123
+              {name === "--font-mono" ? "Sample code 123" : "השבוע בכנסת 123"}
             </span>
             <code dir="ltr">{name}</code>
           </div>
@@ -397,6 +406,7 @@ const EDITORIAL_TOKENS = [
   "--brand-button-size",
   "--font-display",
   "--font-reading",
+  "--font-titles",
   "--font-label",
   "--type-hero",
   "--type-headline",
@@ -419,7 +429,7 @@ function EditorialSection() {
       id="editorial"
       title="Editorial variants"
       note={
-        'Use variant="editorial" on Button, Tabs or Card and variant="tile" on Checkbox. Web embedding awaits approved font files.'
+        'Use variant="editorial" on Button, Tabs or Card and variant="tile" on Checkbox.'
       }
     >
       <div className={styles.swatches}>
@@ -468,6 +478,22 @@ function EditorialSection() {
         <Checkbox variant="tile" defaultChecked>
           בריאות
         </Checkbox>
+        <Checkbox variant="pill">סטודנט/ית</Checkbox>
+        <Checkbox variant="pill" defaultChecked>
+          בעל/ת דירה
+        </Checkbox>
+        <Checkbox variant="disc">
+          <TopicDisc id="housing" />
+          דיור
+        </Checkbox>
+        <Checkbox variant="disc" defaultChecked>
+          <TopicDisc id="health" />
+          בריאות
+        </Checkbox>
+        <Button variant="choice">המשך</Button>
+        <Button variant="choice" disabled>
+          בחרו נושא אחד לפחות
+        </Button>
         <Button variant="editorial">המשך</Button>
         <Button variant="editorial" disabled>
           המשך

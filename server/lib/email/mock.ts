@@ -1,4 +1,4 @@
-import { fnv1a } from "../hash";
+import { fnv1a } from "@shared/text";
 import type { EmailMessage, EmailProvider } from "./types";
 
 /*

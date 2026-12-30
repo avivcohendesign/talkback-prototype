@@ -290,23 +290,26 @@
           session_id: +m[1],
           summary_he:
             "הסבר קצר על הישיבה יופיע כאן: על מה מדברים, למה זה חשוב, ומי מגיע לדיון. (טקסט לדוגמה)",
-          // As in the developers' code (Dec 30): what's on the table, how it can
-          // affect people, and points to think about. Sample text.
+          provider: "mock",
+          model: null,
+          generated_at: "2026-12-22T10:00:00Z",
+          // The shape of the developers' explanation (Dec 30). Sample text.
           content: {
             on_the_table:
-              "הסבר קצר על הישיבה יופיע כאן: על מה מדברים, למה זה חשוב, ומי מגיע לדיון. (טקסט לדוגמה)",
+              "הסבר קצר על הישיבה יופיע כאן: על מה מדברים, למה זה חשוב, ומי מגיע לדיון (טקסט לדוגמה)",
             impact:
-              "כאן יופיע הסבר קצר על הקשר בין הדיון לחיים שלך: מי עשוי להיות מושפע מההחלטות, באילו תחומים, ומה כדאי לדעת לפני שמגיבים. (טקסט לדוגמה)",
+              "כאן יופיע הסבר קצר על הקשר בין הדיון לחיים שלך: מי עשוי להיות מושפע מההחלטות, באילו תחומים, ומה כדאי לדעת לפני שמגיבים (טקסט לדוגמה)",
+            topics: [],
             points: [
               "מי ייהנה מההחלטה, ומי עלול להיפגע ממנה? (לדוגמה)",
               "כמה זה יעלה, ומאיפה יגיע הכסף? (לדוגמה)",
               "איך יידעו אם זה עובד? (לדוגמה)",
             ],
+            facts: [],
             situations: [],
           },
-          provider: "gemini",
-          model: null,
-          generated_at: "2026-12-22T10:00:00Z",
+          fixed_id: null,
+          document: null,
         }),
       );
     if ((m = p.match(/^\/api\/sessions\/(-?\d+)$/))) {

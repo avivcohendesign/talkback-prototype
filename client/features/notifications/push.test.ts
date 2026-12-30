@@ -317,8 +317,8 @@ describe("the service worker", () => {
     }));
     expect(showNotification).toHaveBeenCalledWith("כותרת", {
       body: "תוכן",
-      icon: "/icons/icon-192.png",
-      badge: "/icons/badge-72.png",
+      icon: "/icons/icon-192.png?v=3",
+      badge: "/icons/badge-72.png?v=3",
       tag: "1",
       dir: "rtl",
       lang: "he",

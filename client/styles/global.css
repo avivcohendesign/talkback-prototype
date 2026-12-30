@@ -1,4 +1,5 @@
 @import "./reset.css";
+@import "./fonts.css";
 @import "./tokens.css";
 
 /*
@@ -20,6 +21,7 @@
 */
 
 body {
+  font-synthesis: none;
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
@@ -51,6 +53,7 @@ h6 {
 }
 
 h1 {
+  font-family: var(--font-display);
   font-size: clamp(2rem, 6vw, 2.875rem);
   font-weight: 900;
 }
@@ -105,12 +108,13 @@ a {
 .editorial :where(h1, h2, h3, h4, p, li, a, button, summary, label, bdi) {
   overflow-wrap: anywhere;
 }
-.editorial :where(button, input, select, summary) {
+:where(.editorial) :is(label, legend, button, input, select, summary) {
   font-family: var(--font-label);
+}
+.editorial :where(button, input, select, summary) {
   font-size: var(--text-base);
 }
 .editorial :where(main > h1) {
-  font-family: var(--font-display);
   font-size: var(--type-section);
   line-height: 1.05;
 }

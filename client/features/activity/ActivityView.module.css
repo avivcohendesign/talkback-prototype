@@ -64,7 +64,7 @@
 }
 
 .committee {
-  font: 700 clamp(1.75rem, 4vw, 2.5rem)/1.05 var(--font-reading);
+  font: 700 clamp(1.75rem, 4vw, 2.5rem)/1.05 var(--font-titles);
 }
 
 /* The link covers the whole card. */
@@ -226,7 +226,7 @@
   color: var(--brand-cream);
 }
 .committee {
-  font: 500 var(--type-headline)/1 var(--font-reading);
+  font: 500 var(--type-headline)/1 var(--font-titles);
 }
 .title {
   font: 400 1.1875rem/1.25 var(--font-reading);
@@ -237,9 +237,9 @@
   letter-spacing: 0.05em;
 }
 .facts strong {
-  font: 900 0.875rem/1.6 var(--font-display);
+  font: 700 0.875rem/1.6 var(--font-label);
 }
-/* "צפייה בטיוטת הדו״ח": a quiet Levit link with an arrow, as the Knesset
+/* "צפייה בטיוטת הדו״ח": a quiet link with an arrow, as the Knesset
    source link on the session page. The speech bubble stays for replying. */
 .secondaryLink.secondaryLink {
   display: inline-flex;
@@ -250,7 +250,7 @@
   padding: 0;
   background: none;
   color: var(--brand-ink);
-  font: 900 1rem/1 var(--font-display);
+  font: 700 1rem/1 var(--font-label);
   letter-spacing: 0.05em;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -384,7 +384,7 @@
   color: var(--brand-cream);
 }
 .committee {
-  font: 500 var(--type-headline)/1 var(--font-reading);
+  font: 500 var(--type-headline)/1 var(--font-titles);
 }
 .title {
   font: 400 1.1875rem/1.25 var(--font-reading);
@@ -395,7 +395,7 @@
   letter-spacing: 0.05em;
 }
 .facts strong {
-  font: 900 0.875rem/1.6 var(--font-display);
+  font: 700 0.875rem/1.6 var(--font-label);
 }
 .chips {
   margin-block-start: var(--space-2);
@@ -404,7 +404,7 @@
   min-block-size: 2.125rem;
   border: 2px solid var(--brand-ink);
   border-radius: 1.125rem;
-  font: 900 0.875rem/1 var(--font-display);
+  font: 700 0.875rem/1 var(--font-label);
   letter-spacing: 0.05em;
 }
 .chip.chip[aria-pressed="true"] {
@@ -455,7 +455,7 @@
   letter-spacing: 0;
 }
 
-/* Design (demo, Dec 29): no outlined tags: status is a cream block. */
+/* Design: no outlined tags: status is a cream block. */
 .pill.pill.pill {
   padding: 0.25rem 0.625rem;
   border: 0;

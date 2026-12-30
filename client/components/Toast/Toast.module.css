@@ -50,8 +50,8 @@
 
 .title {
   font-size: var(--text-base);
-  font-family: var(--font-display);
-  font-weight: 900;
+  font-family: var(--font-titles);
+  font-weight: 700;
   color: var(--color-text);
 }
 

@@ -29,7 +29,7 @@ begin
   assert not has_function_privilege('authenticated', 'public.publish_knesset_snapshot(bigint,integer,jsonb,jsonb,jsonb)', 'EXECUTE');
   assert not has_function_privilege('anon', 'public.fail_knesset_sync(bigint,text)', 'EXECUTE');
   assert not has_function_privilege('anon', 'public.explanation_source(integer)', 'EXECUTE');
-  assert not has_function_privilege('authenticated', 'public.claim_explanation(integer,jsonb,text,integer)', 'EXECUTE');
+  assert not has_function_privilege('authenticated', 'public.claim_explanation(integer,jsonb,text,integer,boolean)', 'EXECUTE');
   assert not has_function_privilege('authenticated', 'public.publish_explanation(bigint,integer,jsonb,text,text,text)', 'EXECUTE');
   assert not has_table_privilege('anon', 'public.sessions', 'SELECT');
   assert not has_table_privilege('authenticated', 'public.explanation_attempts', 'INSERT');

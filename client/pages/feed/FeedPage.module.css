@@ -72,7 +72,7 @@
   gap: var(--space-3);
   padding-block: 1.125rem 2rem; /* 18px 32px */
 }
-/* "הכול / שלי": a 2px pill, Levit 14px, the active option filled black. */
+/* "הכול / שלי": a 2px pill, 14px, the active option filled black. */
 .views > [role="tablist"] {
   --type-label: 0.875rem;
   --target-size: 1.875rem;
@@ -125,7 +125,7 @@
   padding-inline: var(--space-3);
   border: 2px solid var(--brand-ink);
   border-radius: 1.125rem;
-  font: 900 0.875rem/1.2 var(--font-display);
+  font: 700 0.875rem/1.2 var(--font-label);
   letter-spacing: 0.05em;
   list-style: none;
 }

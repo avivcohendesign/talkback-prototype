@@ -27,8 +27,6 @@ type SessionCardProps = {
   session: SessionListItem;
   asOf: number;
   topics?: Topic[];
-  /** Design: the user's topics and committees, to mark matching sessions. */
-  interests?: { topic_ids: string[]; committee_ids: number[] };
 };
 
 const HOUR = 3_600_000;
@@ -56,11 +54,10 @@ export function SessionList({
   sessions,
   asOf,
   topics,
-  interests,
   pickDay = false,
 }: Omit<SessionCardProps, "session"> & {
   sessions: SessionListItem[];
-  /** Design (demo, Dec 29): one day at a time, chosen from small day squares. */
+  /** Design: one day at a time, chosen from small day cards. */
   pickDay?: boolean;
 }) {
   const days = new Map<string, SessionListItem[]>();
@@ -218,12 +215,7 @@ export function SessionList({
             <ul className={styles.list}>
               {rows.map((session) => (
                 <li key={session.id}>
-                  <SessionCard
-                    session={session}
-                    asOf={asOf}
-                    topics={topics}
-                    interests={interests}
-                  />
+                  <SessionCard session={session} asOf={asOf} topics={topics} />
                 </li>
               ))}
             </ul>
@@ -244,12 +236,7 @@ export function SessionList({
           <ul className={styles.list}>
             {rows.map((session) => (
               <li key={session.id}>
-                <SessionCard
-                  session={session}
-                  asOf={asOf}
-                  topics={topics}
-                  interests={interests}
-                />
+                <SessionCard session={session} asOf={asOf} topics={topics} />
               </li>
             ))}
           </ul>
@@ -268,12 +255,7 @@ const dayOfMonth = new Intl.DateTimeFormat("he-IL", {
   day: "numeric",
   timeZone: ISRAEL_TIME_ZONE,
 });
-export function SessionCard({
-  session,
-  asOf,
-  topics = [],
-  interests,
-}: SessionCardProps) {
+export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
   const updated =
     session.change_state === "updated" && asOf < Date.parse(session.starts_at);
   const date = formatSessionDate(session.starts_at);
@@ -281,13 +263,6 @@ export function SessionCard({
   const part = (type: Intl.DateTimeFormatPartTypes) =>
     parts.find((p) => p.type === type)?.value;
   const [first, ...remaining] = session.agenda ?? [];
-  // Design (Figma): a short summary and the number of talkbacks on the card.
-  // Neither is in the sessions API yet; they show only where data has them.
-  const { summary_he: summary, talkback_count: talkbackCount } =
-    session as typeof session & {
-      summary_he?: string;
-      talkback_count?: number;
-    };
   const labels = topics.filter((topic) =>
     session.topic_ids?.includes(topic.id),
   );
@@ -302,18 +277,11 @@ export function SessionCard({
   const left = reportLockAt(session.starts_at).getTime() - now;
   const open = !session.is_cancelled && !session.report_status && left > 0;
 
-  const matches = Boolean(
-    interests &&
-    (session.topic_ids?.some((id) => interests.topic_ids.includes(id)) ||
-      interests.committee_ids.includes(session.committee_id)),
-  );
-
   return (
     <Card
       variant="editorial"
       padding="none"
       className={styles.card}
-      data-match={matches || undefined}
       data-live={live || undefined}
     >
       {labels.length > 0 && (
@@ -357,16 +325,12 @@ export function SessionCard({
           )}
           {session.is_demo && <span>נתוני הדגמה</span>}
         </div>
-        {summary ? (
-          <p className={styles.summary}>{summary}</p>
-        ) : (
-          remaining.length > 0 && (
-            <ul className={styles.agenda}>
-              {remaining.map((item) => (
-                <li key={item.id}>{item.name}</li>
-              ))}
-            </ul>
-          )
+        {remaining.length > 0 && (
+          <ul className={styles.agenda}>
+            {remaining.map((item) => (
+              <li key={item.id}>{item.name}</li>
+            ))}
+          </ul>
         )}
         {open && (
           <div className={styles.countdown}>
@@ -397,15 +361,7 @@ export function SessionCard({
           to={`/sessions/${session.id}`}
           aria-label={`לפרטי הישיבה של ${session.committee_name}, ${date}`}
         >
-          <span>
-            {talkbackCount ? (
-              <bdi className={styles.count}>
-                <bdi dir="ltr">+{talkbackCount}</bdi> תגובות
-              </bdi>
-            ) : (
-              "לפרטי הישיבה"
-            )}
-          </span>
+          <span>לפרטי הישיבה</span>
           <img src="/art/arrow.svg" alt="" />
         </Link>
       </div>

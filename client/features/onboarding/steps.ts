@@ -21,7 +21,13 @@ import { PERMISSION_HINT, INSTALLED_OFFER_TITLE, pushOfferText } from "./text";
 /* === The steps ============================================================ */
 
 /** In the order they are shown. The name is also `?step=` in the address. */
-export const STEPS = ["intro", "topics", "verify", "notifications"] as const;
+export const STEPS = [
+  "intro",
+  "topics",
+  "situations",
+  "verify",
+  "notifications",
+] as const;
 export type OnboardingStep = (typeof STEPS)[number];
 
 /** Push on this device, as far as the flow knows it. */
@@ -59,11 +65,14 @@ export function offeredTopics(catalog: Topic[]): Topic[] {
  */
 export function onboardingSteps({
   catalog,
+  canStore,
   verifyPreview,
   push,
 }: {
   /** The topics, once they have loaded. */
   catalog: Topic[] | undefined;
+  /** Whether the device can keep what a person says about themselves. */
+  canStore: boolean;
   verifyPreview: boolean;
   push: PushStepStatus;
 }): OnboardingStep[] {
@@ -73,6 +82,8 @@ export function onboardingSteps({
         return true;
       case "topics":
         return !catalog || offeredTopics(catalog).length > 0;
+      case "situations":
+        return canStore;
       case "verify":
         return verifyPreview;
       case "notifications":
@@ -125,7 +136,7 @@ export const stepPath = (step: OnboardingStep) =>
 
 /* === Topics =============================================================== */
 
-/** The saved topics that have a tile. */
+/** The saved topics that are offered. */
 export function selectedTopics(saved: Preferences, offered: Topic[]): string[] {
   return saved.topic_ids.filter((id) =>
     offered.some((topic) => topic.id === id),
@@ -134,7 +145,7 @@ export function selectedTopics(saved: Preferences, offered: Topic[]): string[] {
 
 /**
  * What "המשך" saves, or null when the selection didn't change. Saving replaces
- * both lists, so the committees and a followed topic without a tile (`other`)
+ * both lists, so the committees and a followed topic that isn't offered (`other`)
  * go along as they were.
  */
 export function topicsUpdate(
@@ -153,6 +164,26 @@ export function topicsUpdate(
     committee_ids: saved.committee_ids,
     topic_ids: [...selected, ...hidden],
   };
+}
+
+/* === What describes the person ============================================ */
+
+/**
+ * What "המשך" writes on the device: only what was changed on the screen. So a
+ * mark that the person didn't see stays as it was.
+ */
+export function changedChoices(
+  saved: string[],
+  selected: string[],
+): { id: string; isChosen: boolean }[] {
+  return [
+    ...selected
+      .filter((id) => !saved.includes(id))
+      .map((id) => ({ id, isChosen: true })),
+    ...saved
+      .filter((id) => !selected.includes(id))
+      .map((id) => ({ id, isChosen: false })),
+  ];
 }
 
 /* === Where the flow ends ================================================== */

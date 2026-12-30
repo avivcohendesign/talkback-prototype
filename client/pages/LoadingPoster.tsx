@@ -193,7 +193,11 @@ function QuoteRed() {
         d="M203 167 780 124 780 1118 353 1415 581 1079 238 1078z"
       />
       {QuoteLines.map((t, i) => (
-        <Anim key={t} className={styles.fromRight} style={delay(0.45 + i * 0.07)}>
+        <Anim
+          key={t}
+          className={styles.fromRight}
+          style={delay(0.45 + i * 0.07)}
+        >
           <text
             x={i === 0 ? 598 : 738}
             y={ys[i]}

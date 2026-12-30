@@ -84,9 +84,9 @@ field).
 - **Neutral, no opinions:** explain and summarise sources; never tell users what
   to think. Wording and visual tone are not identified with any party.
 - **Grounded in sources:** every explanation starts from official Knesset data
-  and links to it. The source is shown next to the explanation. Context beyond
-  the agenda is limited to well-established general background knowledge: no web
-  search and no current news.
+  and links to it. The source is shown next to the explanation. General
+  knowledge is used only to explain terms, how things work today and where
+  people meet the subject: no web search and no current news.
 - **Structured input, not a social network:** suggestions and votes only. No
   threads, no replies, no public author profiles.
 - **Honest numbers:** show "X participants", never claim to speak for "the
@@ -113,17 +113,28 @@ changes and cancellations.
 
 ### 5.3 Topic assignment
 
-Each session is classified into topics, by keywords or by a language model, so
-users can filter by their topics.
+A language model chooses one to three topics for each session, from a closed
+list, in the same request that writes its explanation
+([spec 16](../specs/16-personalization.md)). Users filter by topics and follow
+them. A session without an explanation for its present agenda has no topic.
 
 ### 5.4 Plain-language explanation
 
-For each session: what the committee is, what topic is on the agenda, and why it
-matters, translated into plain language, based on the official agenda and linked
-to it. The model may add well-established general background knowledge about the
-topic, but never web search results, current news or the latest status of a
-bill. Explaining procedural terms (for example "second reading", "regulations",
-"subcommittee") is part of this feature.
+For each session, in plain language: what is on the table, how it can affect
+people, points to think about, and how it can affect certain groups of people
+([spec 16](../specs/16-personalization.md)). It is based on the official agenda
+and linked to it, and it says so when the agenda doesn't give the details.
+General knowledge is used only to explain terms and how things work today, never
+web search results, current news or the latest status of a bill. The page says
+that the text may have mistakes. It doesn't say what a change will do, or
+whether it is good, and it has no supporters or critics. Explaining procedural
+terms (for example "second reading", "regulations", "subcommittee") is part of
+this feature.
+
+A reader may choose what describes them, such as a student or a business owner.
+Then sessions about that group show them how it can affect them, and the general
+text in a closed row. The choice is optional, works without an account, and is
+kept only on the device.
 
 ### 5.5 Suggestions and voting ("What should be discussed?")
 
@@ -174,10 +185,10 @@ or defamation.
 
 ### 5.12 Language model guardrails
 
-Neutral prompts, grounding in the source (plus well-established general
-background knowledge, without web search), the source shown next to every
-explanation, and human spot checks of the output. To control cost, summaries are
-generated in batches and cached.
+Neutral prompts, grounding in the source without web search, checks in code
+before a text is saved, the source shown next to every explanation, human spot
+checks of the output, and a way to take a wrong text off the page. To control
+cost, texts are cached, and the number of requests in a day is limited.
 
 ### 5.13 Other channels
 
@@ -191,9 +202,11 @@ asked for versus what was actually discussed. Was the leading point addressed?
 ### 5.15 First-run onboarding
 
 After a person's first sign-in, a short flow explains how the product works,
-asks which topics they care about, and offers reminders. The topics are the
-"mine" preferences of 5.9, so the personal feed and the reminders work from the
-start. Every step can be skipped ([spec 15](../specs/15-onboarding.md)).
+asks which topics they care about and what describes them, and offers reminders.
+The topics are the "mine" preferences of 5.9, so the personal feed and the
+reminders work from the start. What describes a person stays on their device
+([spec 16](../specs/16-personalization.md#privacy)). Every step can be skipped
+([spec 15](../specs/15-onboarding.md)).
 
 A one-time phone verification, so that one voice is one person, has a reserved
 step in the flow. It is part of 5.10 and gets its own spec.
@@ -226,7 +239,7 @@ Concepts only. The real schema lives in `supabase/migrations/` and
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | **Committee**       | A Knesset committee: name, description, members (members are Later).                                                             |
 | **Session**         | One committee meeting: committee, start time, agenda text, topics, source URL, plain-language summary, status, invitees (Later). |
-| **Topic**           | A subject users follow: name, keywords.                                                                                          |
+| **Topic**           | A subject users follow: name, examples.                                                                                          |
 | **Suggestion**      | A point or question for one session: text, author (server-only), creation time.                                                  |
 | **Vote**            | One user's vote on one suggestion: support, oppose or unsure.                                                                    |
 | **PrioritySummary** | The ranked result for one session: ranked points, number of participants, language model text (Later).                           |
@@ -245,9 +258,10 @@ Changes from the original specification:
 | ---------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------- |
 | 5.1 Weekly committee board, "all" and "mine"   | MVP        |                                                                                                       |
 | 5.2 Session sync, changes and cancellations    | MVP        | Real Knesset data                                                                                     |
-| 5.3 Topic assignment                           | MVP        | Behind the AI interface, mocked                                                                       |
-| 5.4 Plain-language explanation                 | MVP        | Behind the AI interface, mocked. Source link always shown                                             |
-| 5.4 Explaining procedural terms                | Later      |                                                                                                       |
+| 5.3 Topic assignment                           | MVP        | Gemini, with the explanation ([spec 16](../specs/16-personalization.md))                              |
+| 5.4 Plain-language explanation                 | MVP        | Gemini. Source link always shown                                                                      |
+| 5.4 Explaining procedural terms                | MVP        | Inside the text, from definitions that a person approved                                              |
+| 5.4 How it can affect a group I chose          | MVP        | Kept only on the device ([spec 16](../specs/16-personalization.md))                                   |
 | 5.5 Suggestions and three-way voting           | MVP        |                                                                                                       |
 | 5.6 Top 5 ranked list with participant count   | MVP        | Ranked by votes                                                                                       |
 | 5.6 Grouping similar suggestions with a model  | Later      |                                                                                                       |
@@ -266,14 +280,14 @@ Changes from the original specification:
 | 5.10 Bot detection                             | Later      | Phone verification gets its own spec. [Spec 15](../specs/15-onboarding.md) reserves its step          |
 | 5.10 Similar-suggestion detection              | Later      |                                                                                                       |
 | 5.11 Basic offensive-content filter            | MVP        | Simple, server-side                                                                                   |
-| 5.12 Real language model (Gemini)              | Later      | Replaces the mock without changing callers                                                            |
-| 5.12 Human spot checks, batching and caching   | Later      | Needed once the real model is wired in                                                                |
+| 5.12 Real language model (Gemini)              | MVP        | The mock is only for tests                                                                            |
+| 5.12 Human spot checks and caching             | MVP        | A person approves the prompt before a release                                                         |
 | Real email delivery                            | Later      | Replaces the mock                                                                                     |
 | Final visual design from Figma                 | Later      | The MVP is a clean, functional UI                                                                     |
 | 5.13 PWA                                       | MVP        | Installable, with push. No offline use ([spec 14](../specs/14-notifications.md), phase 2)             |
 | 5.13 Posting to X                              | Later      |                                                                                                       |
 | 5.14 Closing the loop                          | Later      |                                                                                                       |
-| 5.15 First-run onboarding                      | MVP        | [Spec 15](../specs/15-onboarding.md). Intro, topics and reminders                                     |
+| 5.15 First-run onboarding                      | MVP        | [Spec 15](../specs/15-onboarding.md). Intro, topics, what describes the person, and reminders         |
 | Admin or moderation panel                      | Not in MVP |                                                                                                       |
 
 ## 9. Not building
@@ -303,13 +317,14 @@ Figma, and is not final.
    progress towards the report.
 5. **Public report:** the top 5 suggestions for the session and the number of
    participants.
-6. **Personal area:** the topics and committees a reader follows, the open
-   sessions they took part in, and what became of their reports
+6. **Personal area:** the topics and committees a reader follows, what they
+   chose to say about themselves on this device, the open sessions they took
+   part in, and what became of their reports
    ([spec 13](../specs/13-personal-area.md)). Private to the reader, without
    scores or streaks.
 7. **Onboarding:** shown once after the first sign-in: how the product works,
-   choosing topics, and reminders ([spec 15](../specs/15-onboarding.md)). Every
-   step can be skipped.
+   choosing topics and what describes the person, and reminders
+   ([spec 15](../specs/15-onboarding.md)). Every step can be skipped.
 
 UX principles from the original specification:
 
@@ -323,8 +338,7 @@ UX principles from the original specification:
 
 - **Knesset data:** upcoming committee sessions and their agendas, from the
   Knesset OData API. See `docs/ARCHITECTURE.md`.
-- **Language model API:** Gemini, for explanations and topic assignment (Later;
-  mocked in the MVP).
+- **Language model API:** Gemini, for explanations and topic assignment.
 - **Hasadna:** coordination for delivering the reports to the committees.
 
 ## 12. Risks and mitigations
@@ -342,14 +356,13 @@ UX principles from the original specification:
    loudest; we show "X participants", not "the public"; rate limiting now, bot
    detection later.
 5. **Language model neutrality and hallucinations:** grounding in the source
-   with a link, background limited to well-established knowledge without web
-   search, an instruction to omit anything uncertain, neutral prompts, human
-   spot checks, and the source shown next to the explanation.
+   with a link, neutral prompts without web search, checks in code before a text
+   is saved (no number that isn't in the source, no words that judge or predict,
+   and every group with a quote from the agenda), human spot checks, and a way
+   to take a wrong text off the page.
 
 ## 13. Open questions
 
-- **The wording of the guiding prompts** in the text box. The length limit is
-  settled: 10 to 1,000 characters.
 - **Report delivery:** how and when the report reaches the committee chair, in
   coordination with Hasadna.
 - **Invitees:** whether any data source provides the invitees for a session.

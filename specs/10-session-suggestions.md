@@ -98,6 +98,15 @@ Shown above the list. The first matching row wins:
   field. Anything else shows with `role="alert"`.
 - Switching accounts discards the draft.
 
+**Points** ([spec 16](16-personalization.md#points-and-the-suggestion-form)). A
+point of the explanation is a button that moves to the form and puts an opening
+in it, "חשוב לי שידברו על …". It publishes nothing and never deletes what a
+person wrote. Logged out, the point waits in `sessionStorage` until the form
+appears after signing in. `suggestion.ts` in `client/features/talkbacks/`
+connects the two slots. A person who chose what describes them on this device
+also reads under the field that it isn't attached to the suggestion, and that
+the words of a suggestion can still tell about them.
+
 ### Deleting
 
 `AlertDialog`: "למחוק את ההצעה?", "אי אפשר לשחזר הצעה אחרי המחיקה.", with

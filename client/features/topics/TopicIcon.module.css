@@ -10,9 +10,37 @@
 .compact {
   inline-size: 1.875rem;
 }
-.helmet {
-  position: absolute;
-  inset-inline-start: 13.33%;
-  inset-block-start: 20%;
-  max-inline-size: 70%;
+
+/* Choosing topics: Checkbox variant="disc" sets data-checked on its box. */
+.disc {
+  display: block;
+  flex: none;
+  inline-size: var(--disc-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: color-mix(in oklab, var(--brand-cream), var(--brand-ink) 5%);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.disc::before {
+  content: "";
+  display: block;
+  block-size: 100%;
+  background: var(--brand-ink);
+  mask: var(--glyph) center / 100% no-repeat;
+}
+label:has([data-checked]) .disc {
+  background: var(--disc);
+}
+label:has([data-checked]) .disc::before {
+  background: var(--on-disc);
+}
+/* With the system's own colours, a mask would be drawn on nothing. */
+@media (forced-colors: active) {
+  .disc {
+    border: 1px solid CanvasText;
+  }
+  .disc::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
 }

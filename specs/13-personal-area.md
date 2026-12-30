@@ -39,7 +39,7 @@ preferences block leave room for them.
 The link "אזור אישי" is in the header for everyone.
 
 **Guest:** a short invitation and a button to `/signin`, which returns to
-`/mine`.
+`/mine`. Under it, "הגדרות" with "מה מתאר אותי", as below.
 
 **Signed in, top to bottom:**
 
@@ -79,6 +79,11 @@ The link "אזור אישי" is in the header for everyone.
 
    The chips `הכול` and `נכנסו לדו״ח` appear only when the reader has both a Top
    5 report and another entry. They filter what is already loaded.
+
+5. **הגדרות:** **מה מתאר אותי**
+   ([spec 16](16-personalization.md#choosing-what-describes-me)) and "התנתקות".
+   What a person chose is kept only on the device, and the page says that
+   something is saved, not what.
 
 **Empty:** an explanation and a link to the weekly board. **Loading:**
 skeletons. **Error:** a message and "נסו שוב". If only a refresh or "טען עוד"

@@ -21,15 +21,23 @@ export async function readPreferences(
       .order("committee_id"),
     db
       .from("user_topic_prefs")
-      .select("topic_id")
+      .select("topic_id,topics(active)")
       .eq("user_id", userId)
-      .order("topic_id"),
+      .order("topic_id")
+      .overrideTypes<
+        { topic_id: string; topics: { active: boolean } }[],
+        { merge: false }
+      >(),
   ]);
   const prefs = preferencesSchema.safeParse({
     committee_ids: committees.data
       ?.map((row) => row.committee_id)
       .filter((id) => id > 0 || includeDemo),
-    topic_ids: topics.data?.map((row) => row.topic_id),
+    // A tab from before a topic became inactive may still save it. Leaving it
+    // out here means that the next save removes it.
+    topic_ids: topics.data
+      ?.filter((row) => row.topics.active)
+      .map((row) => row.topic_id),
   });
 
   return committees.error || topics.error || !prefs.success ? null : prefs.data;

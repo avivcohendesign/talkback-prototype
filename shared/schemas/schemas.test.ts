@@ -213,10 +213,15 @@ describe("committees", () => {
 describe("topics", () => {
   it("accepts a curated slug and rejects anything else in Hebrew", () => {
     expect(topicIdSchema.safeParse("local-gov").success).toBe(true);
-    expect(
-      topicSchema.safeParse({ id: "health", name_he: "בריאות", sort_order: 2 })
-        .success,
-    ).toBe(true);
+    for (const examples_he of ["קופות חולים, בתי חולים, תרופות", null])
+      expect(
+        topicSchema.safeParse({
+          id: "health",
+          name_he: "בריאות",
+          examples_he,
+          sort_order: 2,
+        }).success,
+      ).toBe(true);
     for (const bad of ["Health", "1abc", "-x", "בריאות", ""]) {
       expectHebrewError(topicIdSchema, bad, []);
     }
@@ -224,18 +229,47 @@ describe("topics", () => {
 });
 
 describe("sessionExplanationSchema", () => {
-  it("accepts an explanation and rejects one with no summary", () => {
-    const explanation = {
-      session_id: -101,
-      summary_he: "הסבר",
-      provider: "mock",
+  const explanation = {
+    session_id: -101,
+    summary_he: "הסבר",
+    provider: "gemini",
+    model: "gemini-3.8-flash",
+    generated_at: "2026-11-30T09:00:00Z",
+    content: {
+      on_the_table: "הסבר",
+      impact: "",
+      topics: ["transport"],
+      points: ["תדירות הקווים"],
+      situations: [
+        {
+          id: "student",
+          quote: "סטודנטים",
+          connection: "בנסיעה לקמפוס",
+          points: [],
+        },
+      ],
+    },
+    fixed_id: null,
+    document: null,
+  };
+
+  it("accepts a text from a title, and fills in what came later", () => {
+    const { content } = sessionExplanationSchema.parse(explanation);
+    expect(content?.facts).toEqual([]);
+    expect(content?.situations[0]?.proposed).toBeNull();
+  });
+
+  it("accepts a fixed text, and rejects one with no summary", () => {
+    const fixed = {
+      ...explanation,
+      provider: "fixed",
       model: null,
-      generated_at: "2026-11-30T09:00:00Z",
+      content: null,
+      fixed_id: "chair-election",
     };
-    expect(sessionExplanationSchema.safeParse(explanation).success).toBe(true);
+    expect(sessionExplanationSchema.safeParse(fixed).success).toBe(true);
     expect(
-      sessionExplanationSchema.safeParse({ ...explanation, summary_he: 1 })
-        .success,
+      sessionExplanationSchema.safeParse({ ...fixed, summary_he: 1 }).success,
     ).toBe(false);
   });
 });

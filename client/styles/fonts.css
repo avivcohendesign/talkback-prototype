@@ -1,0 +1,72 @@
+@font-face {
+  font-family: "Talkback Levit";
+  src: url("/fonts/levit-1950-black-extended.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Talkback Frank";
+  src: url("/fonts/frank-re-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Talkback Frank";
+  src: url("/fonts/frank-re-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Google Sans v14, optical size 18 and grade 0, with a variable weight axis. */
+@font-face {
+  font-family: "Google Sans";
+  src: url("/fonts/google-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Google Sans";
+  src: url("/fonts/google-sans-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Narkis Block";
+  src: url("/fonts/narkis-block-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Narkis Block";
+  src: url("/fonts/narkis-block-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Narkis Block";
+  src: url("/fonts/narkis-block-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Narkis Block";
+  src: url("/fonts/narkis-block-black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}

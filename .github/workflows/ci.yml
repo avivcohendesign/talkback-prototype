@@ -1,0 +1,36 @@
+# Runs the project's checks on every pull request and on every push to main.
+#
+# Cloudflare deploys whatever reaches main, whether or not these checks pass.
+# They only block a broken change if branch protection on main requires the
+# "check" job to pass before a pull request can be merged.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      # Builds without secrets: a missing VITE_SUPABASE_URL only prints a warning.
+      - run: npm run build

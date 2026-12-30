@@ -1,6 +1,8 @@
+import { SITUATIONS } from "@shared/situations";
 import { describe, expect, it, vi } from "vitest";
 import { getAiProvider } from "./ai";
-import type { SessionExplainInput } from "./ai/types";
+import { checkAnswer } from "./ai/checks";
+import { sessionRequest } from "./ai/prompts";
 import { getEmailProvider } from "./email";
 
 /*
@@ -8,112 +10,56 @@ import { getEmailProvider } from "./email";
  * make no network calls, so Tracks B and C can rely on them in tests.
  */
 
-const input: SessionExplainInput = {
-  committeeName: "ועדת החינוך, התרבות והספורט",
-  startsAt: "2026-12-02T09:00:00+02:00",
-  items: [
-    { name: 'הצעת חוק חינוך חובה (תיקון), התשפ"ז-2026', itemTypeId: 2 },
-    { name: "היערכות בתי הספר לחורף", itemTypeId: 11 },
-  ],
-  note: null,
-};
-
-const topics = [
-  { id: "economy", nameHe: "כלכלה ותקציב" },
-  { id: "education", nameHe: "חינוך" },
-  { id: "culture-sport", nameHe: "תרבות וספורט" },
-  { id: "other", nameHe: "אחר" },
-];
+const topics = ["economy", "education", "other"].map((id) => ({
+  id,
+  name_he: id,
+  examples_he: null,
+}));
+const requestFor = (title: string, id = 1) =>
+  sessionRequest(
+    id,
+    {
+      committee_name: "ועדת החינוך, התרבות והספורט",
+      items: [{ name: title, itemTypeId: 11 }],
+    },
+    {},
+    topics,
+  );
 
 describe("MockAiProvider", () => {
-  it("explains deterministically, in Hebrew", async () => {
-    const ai = getAiProvider({ AI_PROVIDER: "mock" });
-    const first = await ai.explainSession(input);
-    const second = await getAiProvider({ AI_PROVIDER: "mock" }).explainSession(
-      structuredClone(input),
-    );
-    expect(first).toEqual(second);
-    expect(first.summaryHe).toMatch(/[א-ת]/);
-    expect(ai.name).toBe("mock");
-  });
+  const ai = getAiProvider({ AI_PROVIDER: "mock" });
 
-  it("classifies deterministically, only into the given topics", async () => {
-    const ai = getAiProvider({ AI_PROVIDER: "mock" });
-    const first = await ai.classifyTopics(input, topics);
-    const second = await ai.classifyTopics(input, topics);
-    expect(first).toEqual(second);
-    expect(first.map((t) => t.topicId)).toContain("education");
-    const allowed = new Set(topics.map((t) => t.id));
-    for (const t of first) {
-      expect(allowed.has(t.topicId)).toBe(true);
-      expect(t.confidence).toBeGreaterThanOrEqual(0);
-      expect(t.confidence).toBeLessThanOrEqual(1);
-    }
-  });
-
-  it('falls back to "other" when nothing matches', async () => {
-    const result = await getAiProvider({ AI_PROVIDER: "mock" }).classifyTopics(
-      { ...input, items: [{ name: "אישור פרוטוקול", itemTypeId: 11 }] },
-      topics,
-    );
-    expect(result).toEqual([{ topicId: "other", confidence: 0.3 }]);
-  });
-
-  it.each([
-    ["קצבאות הביטוח הלאומי", "welfare"],
-    ["שירות בצבא", "security"],
-    ["גיוס לצבא", "security"],
-    ["השירות הצבאי", "security"],
-    ["היערכות לביטחון", "security"],
-    ["בטחון", "security"],
-    ["צה״ל ובטחון", "security"],
-    ["חוק־יסוד", "justice"],
-    ["משכנתאות", "housing"],
-    ["קצב הגעת האוטובוסים", "transport"],
-    ["גננות בבתי הספר", "education"],
-  ])("matches Hebrew agenda variants: %s", async (name, expected) => {
-    const options = [
-      "security",
-      "justice",
-      "housing",
-      "transport",
-      "welfare",
-      "education",
-      "other",
-    ];
-    const result = await getAiProvider({ AI_PROVIDER: "mock" }).classifyTopics(
-      { ...input, items: [{ name, itemTypeId: 11 }] },
-      options.map((id) => ({ id, nameHe: id })),
-    );
-    expect(result.map((row) => row.topicId)).toEqual([expected]);
-  });
-
-  it("requires an agenda and uses committee matches only to break ties", async () => {
-    const ai = getAiProvider({ AI_PROVIDER: "mock" });
-    expect(await ai.classifyTopics({ ...input, items: [] }, topics)).toEqual(
-      [],
-    );
-    const result = await ai.classifyTopics(
-      {
-        ...input,
-        committeeName: "ועדת החינוך",
-        items: [{ name: "תקציב חינוך בריאות ותרבות", itemTypeId: 11 }],
-      },
-      [...topics, { id: "health", nameHe: "בריאות" }],
-    );
-    expect(result.map((row) => row.topicId)).toEqual([
-      "education",
-      "culture-sport",
-      "economy",
-    ]);
-  });
-
-  it("makes no network calls", async () => {
+  it("gives the same answer for the same agenda, and makes no network calls", async () => {
     const spy = vi.spyOn(globalThis, "fetch");
-    await getAiProvider({ AI_PROVIDER: "mock" }).explainSession(input);
-    await getAiProvider({ AI_PROVIDER: "mock" }).classifyTopics(input, topics);
+    const request = requestFor("היערכות בתי הספר לחורף");
+    expect(await ai.writeSession(request)).toEqual(
+      await getAiProvider({ AI_PROVIDER: "mock" }).writeSession(
+        structuredClone(request),
+      ),
+    );
+    expect(ai.name).toBe("mock");
     expect(spy).not.toHaveBeenCalled();
     spy.mockRestore();
+  });
+
+  it("answers what the checks accept, from the lists that it was given", async () => {
+    const chosen = new Set<string>();
+    for (let number = 0; number < 200; number++) {
+      // The checks keep one of the groups only when the agenda names it.
+      const title = `נושא מספר ${number} בחברה הערבית`;
+      const request = requestFor(title);
+      const checked = checkAnswer(await ai.writeSession(request), {
+        committee: request.committee,
+        titles: [title],
+        topicIds: request.topics.map(({ id }) => id),
+      });
+      if ("problem" in checked) throw new Error(`${title}: ${checked.problem}`);
+      const [group] = checked.content.situations;
+      expect(group.points.length).toBeGreaterThan(2);
+      chosen.add(group.id);
+    }
+    // Every group is reached, so every screen can be tried.
+    expect(chosen.size).toBe(SITUATIONS.length);
   });
 
   it("throws a clear error for an unknown AI_PROVIDER", () => {

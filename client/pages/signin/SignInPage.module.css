@@ -44,7 +44,7 @@
   background: var(--brand-cream);
 }
 .form label {
-  font: 900 0.875rem/1 var(--font-display);
+  font: 700 0.875rem/1 var(--font-label);
   letter-spacing: 0.05em;
 }
 .form input {
@@ -67,7 +67,7 @@
   border-radius: 1.375rem;
   background: var(--brand-white);
   color: var(--brand-ink);
-  font: 900 1rem/1 var(--font-display);
+  font: 700 1rem/1 var(--font-label);
   letter-spacing: 0.03em;
 }
 .divider {
@@ -75,7 +75,7 @@
   align-items: center;
   gap: var(--space-3);
   margin-block: var(--space-6);
-  font: 900 0.75rem/1 var(--font-display);
+  font: 700 0.75rem/1 var(--font-label);
   letter-spacing: 0.05em;
 }
 .divider > :first-child,
@@ -102,10 +102,9 @@
   border-radius: 0;
   background: var(--brand-ink);
   color: var(--brand-cream);
-  font: 900 1.375rem/1 var(--font-display);
+  font: 700 1.375rem/1 var(--font-label);
 }
 .actions button[type="submit"]::after {
-  display: none;
   content: "";
   position: absolute;
   inset-block-start: 100%;
@@ -127,7 +126,7 @@
   border-radius: 1.125rem;
   background: transparent;
   color: var(--brand-ink);
-  font: 900 0.875rem/1 var(--font-display);
+  font: 700 0.875rem/1 var(--font-label);
   letter-spacing: 0.05em;
 }
 .error {
@@ -170,7 +169,6 @@
 
 /* Design: tight pass. Plain rectangle buttons, no tails. */
 .actions.actions button[type="submit"]::after {
-  display: none;
   display: none;
 }
 .actions.actions button {

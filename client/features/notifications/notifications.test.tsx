@@ -113,7 +113,7 @@ describe("the bell", () => {
   const bell = () =>
     /<button[^>]*aria-label="התראות[^>]*>/.exec(render(<Layout />));
 
-  it("is next to the logo and outside the nav, for signed-in people only", () => {
+  it("is next to the logo and outside the nav, and a guest gets it too", () => {
     const html = render(<Layout />);
     const at = html.indexOf('aria-label="התראות"');
     expect(at).toBeGreaterThan(0);
@@ -121,6 +121,8 @@ describe("the bell", () => {
     expect(bell()![0]).toContain('aria-expanded="false"');
     expect(bell()![0]).toContain('aria-haspopup="dialog"');
     auth = { user: null, loading: false };
+    expect(bell()![0]).toContain('aria-haspopup="dialog"');
+    auth = { user: null, loading: true };
     expect(bell()).toBeNull();
   });
 
@@ -152,10 +154,8 @@ describe("the panel", () => {
     expect(html.match(/לא נקראה/g)).toHaveLength(1);
     expect(html).toContain("סימון הכול כנקרא");
     expect(html).toContain("הצגת התראות קודמות");
-    expect(html).toContain('href="/mine#notifications"');
-    expect(html).toMatch(
-      /href="\/mine#notification-settings"[^>]*>הגדרות התראות/,
-    );
+    // The settings open inside the panel, so this is a button, not a link.
+    expect(html).toMatch(/<button[^>]*>הגדרות התראות<\/button>/);
   });
 
   it("offers neither button when there is nothing to do", () => {
@@ -163,7 +163,7 @@ describe("the panel", () => {
     const html = render(<Panel />);
     expect(html).not.toContain("סימון הכול כנקרא");
     expect(html).not.toContain("הצגת התראות קודמות");
-    expect(html).not.toContain("<button");
+    expect(html).not.toMatch(/<button[^>]*>(?!הגדרות התראות)/);
   });
 
   it("shows an item once when a new one moved the pages", () => {

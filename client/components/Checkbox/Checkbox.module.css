@@ -56,6 +56,7 @@
 }
 
 .label {
+  font-family: var(--font-label);
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -68,7 +69,10 @@
   padding: var(--space-2);
   border: var(--brand-tab-border);
   background: var(--brand-paper);
-  font-weight: 700;
+}
+
+.tile .label {
+  font-weight: 500;
 }
 
 .tile:has([data-checked]) {
@@ -83,4 +87,71 @@
 
 .tile .box[data-checked] {
   border-color: var(--brand-white);
+}
+
+/* Design (Figma, Dec 30): a choice in words. Outlined, and filled when chosen.
+   The label around it is a full touch target. */
+.pill {
+  position: relative;
+}
+.pill .label {
+  min-block-size: 2.25rem;
+  padding-inline: 0.6875rem;
+  border: 2px solid var(--brand-ink);
+  border-radius: 1.375rem;
+  background: var(--brand-white);
+  font: 400 1.125rem/1.1 var(--font-reading);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.pill:has([data-checked]) .label {
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+}
+@media (hover: hover) {
+  .pill:hover:not(:has([data-checked], [data-disabled])) .label {
+    background: var(--brand-cream);
+  }
+}
+/* The box can't be seen, but it still takes the keyboard's focus. */
+.pill .box {
+  position: absolute;
+  inset: 0;
+  inline-size: auto;
+  block-size: auto;
+  opacity: 0;
+}
+
+/* Design (Figma, Dec 30): a round picture with its name below. */
+.disc {
+  --disc-size: 4.8125rem;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.disc .label {
+  flex-direction: column;
+  gap: 0.625rem;
+  font: 400 1.0625rem/1.1 var(--font-reading);
+  text-align: center;
+}
+.disc .box {
+  --box-size: 1.5rem;
+
+  position: absolute;
+  inset-block-start: -2px;
+  inset-inline-end: calc(50% - var(--disc-size) / 2 - 2px);
+  border: 2px solid var(--brand-white);
+  border-radius: var(--radius-full);
+}
+.disc .box:not([data-checked]) {
+  opacity: 0;
+}
+.pill:has(:focus-visible) .label,
+.disc:has(:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--brand-blue);
+  outline-offset: var(--focus-ring-offset);
 }

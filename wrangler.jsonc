@@ -16,7 +16,12 @@
   // The server entry point. This file runs on Cloudflare, NOT in the browser.
   "main": "./server/index.ts",
   "vars": {
+    // The model that writes the explanations. The stronger "gemini-3.8-flash" is
+    // more accurate and costs about ten times more. See docs/04-deploy.md.
     "GEMINI_MODEL": "gemini-3.1-flash-lite",
+    // "personal": the prompt of specs/16-personalization.md, with groups and
+    // points. "previous": the prompt from before it, word for word.
+    "EXPLANATION_PROMPT": "personal",
     "SHOW_DEMO_DATA": "false",
     // Only the Workers Builds production branch overrides this in the deploy artifact.
     "KNESSET_SYNC_WRITE": "false",

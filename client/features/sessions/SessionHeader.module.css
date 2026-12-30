@@ -45,7 +45,6 @@
 }
 .committee {
   margin: var(--space-1) 0 var(--space-3);
-  font: 900 clamp(2.25rem, 11cqi, 3.25rem)/0.92 var(--font-display);
   text-wrap: balance;
 }
 .committee a {
@@ -77,7 +76,7 @@
   padding-inline: var(--space-4);
   background: var(--brand-ink);
   color: var(--brand-cream);
-  font: 900 1.25rem/1 var(--font-display);
+  font: 700 1.25rem/1 var(--font-label);
   text-decoration: none;
 }
 .jump::after {
@@ -137,7 +136,7 @@
   position: relative;
   margin-block-start: var(--space-4);
   padding-block-start: 3rem;
-  font: 900 1rem/1 var(--font-display);
+  font: 700 1rem/1 var(--font-titles);
   letter-spacing: 0.05em;
 }
 /* The banner's tail, pointing into the panel. */
@@ -169,7 +168,7 @@
 }
 .agenda li::marker {
   color: var(--brand-blue);
-  font: 900 1rem var(--font-display);
+  font: 700 1rem var(--font-label);
 }
 .removed > span:first-child {
   text-decoration: line-through;
@@ -189,7 +188,7 @@
   gap: var(--space-2);
   min-block-size: var(--target-size);
   color: var(--brand-ink);
-  font: 900 0.875rem/1 var(--font-display);
+  font: 700 0.875rem/1 var(--font-label);
   letter-spacing: 0.05em;
   text-decoration: none;
 }
@@ -206,9 +205,7 @@
   text-decoration: underline;
 }
 
-/* ---------- Design: tight pass ----------
-   Same banner as every screen: 16px sides, the shared title size, meta lines
-   in the label font, and the action a plain button (no tail). */
+/* Use the shared banner, metadata and reading styles. */
 .header.header {
   --pad: var(--page-gutter);
   padding-block-start: 1.25rem;
@@ -260,7 +257,7 @@
   block-size: var(--ds-tail-h);
 }
 
-/* ---------- Design (demo, Dec 29): what the session is about ----------
+/* ---------- Design: what the session is about ----------
    The committee is a small line; the first agenda item is the title, in the
    small title size so a long one stays short. Under it, the time left to take
    part, and the one action: writing a point. */
@@ -366,7 +363,7 @@
   padding-block-start: 4.25rem; /* clear the tail */
 }
 
-/* ---------- Design (demo, Dec 30): banner and agenda, from the Figma ----------
+/* ---------- Design (Dec 30): banner and agenda, from the Figma ----------
    The banner holds what and when: the committee (underlined), the title in
    Frank Ruhl, then the date and the place. No tail: the tabs sit under it.
    The agenda moves into the "מה בדיון" tab as a cream panel. */
