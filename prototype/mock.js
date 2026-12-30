@@ -36,6 +36,95 @@
         Math.floor((Date.now() - 25 * 60e3) / 300e3) * 300e3,
       ).toISOString();
   })();
+  // Demo: every working day of the next two weeks has 4 or 5 sessions, on
+  // different topics. Added after the sample sessions, around them.
+  (function fillDays() {
+    var POOL = [
+      [4290, ["economy"], "הצעת תקציב משרד מבקר המדינה ונציב תלונות הציבור לשנת 2027", "מה מבקשים בתקציב השנה, ומה ישתנה לעומת השנה שעברה."],
+      [4314, ["welfare", "economy"], "העלאת שכר המינימום והשפעתה על עסקים קטנים", "האם להעלות את שכר המינימום, ואיך זה ישפיע על עובדים ועל מעסיקים."],
+      [4304, ["health"], "המחסור ברופאים בפריפריה ובבתי החולים בצפון", "כמה רופאים חסרים, איפה, ומה משרד הבריאות מתכנן."],
+      [4, ["education"], "צמצום הכיתות הצפופות בבתי הספר היסודיים", "כמה תלמידים יש בכיתה, וכמה יעלה להוסיף כיתות ומורים."],
+      [4316, ["environment", "housing"], "זיהום אוויר באזור מפרץ חיפה", "מה נמדד באוויר, מי אחראי, ומה התוכנית להפחית את הזיהום."],
+      [3, ["housing", "economy"], "מחירי הדירות ותוכנית דירה בהנחה", "מי זכאי, כמה דירות נמכרו, והאם התוכנית מורידה מחירים."],
+      [4305, ["justice"], "הצעת חוק לקיצור הליכים בבתי משפט לענייני משפחה", "איך לקצר את ההמתנה לדיונים בגירושין ובמזונות."],
+      [4317, ["security", "justice"], "היערכות כוחות ההצלה לרעידת אדמה", "האם המדינה מוכנה, ומה חסר בכוחות ההצלה ובמקלטים."],
+      [4321, ["welfare", "justice"], "פערי השכר בין נשים לגברים במגזר הציבורי", "כמה גדול הפער, ומה החוק מחייב לפרסם."],
+      [4315, ["welfare", "housing"], "דיור לעולים חדשים בשנה הראשונה בארץ", "איפה גרים עולים כשהם מגיעים, וכמה עולה הסיוע."],
+      [4300, ["economy", "welfare"], "יוקר המחיה ומחירי מוצרי היסוד", "למה המחירים עולים, ומה אפשר לעשות כדי להוריד אותם."],
+      [4304, ["health", "welfare"], "תורים ארוכים לטיפול נפשי במרפאות הציבוריות", "כמה זמן מחכים לטיפול, ומה הקופות עושות כדי לקצר."],
+      [4, ["education", "welfare"], "הזנה בבתי הספר: ארוחה חמה לכל תלמיד", "מי מקבל ארוחה בבית הספר היום, וכמה יעלה להרחיב."],
+      [4316, ["environment"], "מעבר לאנרגיה סולארית על גגות מבני ציבור", "כמה גגות אפשר לכסות בפאנלים, ומי ישלם על זה."],
+      [4290, ["economy", "housing"], "הארכת מבצע המשכנתאות לזוגות צעירים", "מי ייהנה מההארכה, וכמה זה יעלה לקופת המדינה."],
+      [4289, ["security"], "מצב המילואימניקים והסיוע לעסקים שלהם", "איזה סיוע מקבלים משרתי מילואים, ומה עוד חסר."],
+      [4310, ["education", "justice"], "הגנה על ילדים ברשתות החברתיות", "מה אפשר לחייב את הרשתות לעשות, ואיך שומרים על פרטיות."],
+      [4313, ["welfare"], "פניות הציבור בנושא קצבאות נכות", "על מה מתלוננים, וכמה זמן לוקח לקבל תשובה."],
+      [4299, ["housing", "environment"], "חיזוק התחבורה הציבורית בנגב ובגליל", "אילו קווים חסרים, ומה התוכנית לשנים הקרובות."],
+      [6, ["education", "economy"], "שילוב בינה מלאכותית במשרדי הממשלה", "איפה כבר משתמשים בכלים כאלה, ומה הסיכונים."],
+      [4312, ["welfare", "economy"], "עובדים זרים בחקלאות ובבנייה", "כמה עובדים חסרים, ואיך שומרים על הזכויות שלהם."],
+      [7, ["justice", "economy"], "דוח מבקר המדינה על ניהול משק המים", "מה המבקר מצא, ומה המשרדים עשו מאז."],
+      [4311, ["health", "welfare"], "מניעת שימוש באלכוהול בקרב בני נוער", "מה עובד במניעה, וכמה כסף מושקע בזה."],
+      [4295, ["security", "justice"], "מיגור הפשיעה והאלימות בחברה הערבית", "מה המצב השנה, ואילו צעדים הממשלה מתכננת."]
+    ];
+    var names = {};
+    D.committees.forEach(function (c) {
+      names[c.id] = c.name;
+    });
+    var dayKey = function (t) {
+      return new Date(t).toLocaleDateString("en-CA", {
+        timeZone: "Asia/Jerusalem",
+      });
+    };
+    var weekday = function (t) {
+      return new Date(dayKey(t) + "T12:00:00Z").getUTCDay();
+    };
+    var template = D.sessions[1];
+    var next = 100;
+    var used = 0;
+    var start = Date.now();
+    for (var d = 0; d < 14; d++) {
+      var noon = start + d * 864e5;
+      if (weekday(noon) > 4) continue; // Friday and Saturday stay empty
+      var key = dayKey(noon);
+      var have = D.sessions.filter(function (x) {
+        return dayKey(x.starts_at) === key;
+      }).length;
+      var want = d % 2 ? 5 : 4;
+      for (var k = have; k < want; k++) {
+        var row = POOL[used++ % POOL.length];
+        var hour = 7 + k * 1.5; // 9:00 to 15:00 Israel time
+        var at = new Date(key + "T00:00:00Z");
+        at.setUTCMinutes(Math.round(hour * 60));
+        var id = next++;
+        var item = {
+          id: id * 10,
+          item_id: id * 10,
+          ordinal: 1,
+          name: row[2],
+          item_type_id: 1,
+          item_status_id: null,
+          removed_at: null,
+        };
+        D.sessions.push(
+          Object.assign({}, template, {
+            id: id,
+            committee_id: row[0],
+            committee_name: names[row[0]] || template.committee_name,
+            starts_at: at.toISOString(),
+            is_cancelled: false,
+            report_status: null,
+            topic_ids: row[1],
+            agenda: [item],
+            items: [item],
+            summary_he: row[3],
+            talkback_count: 12 + ((id * 7) % 90),
+          }),
+        );
+      }
+    }
+    D.sessions.sort(function (a, b) {
+      return Date.parse(a.starts_at) - Date.parse(b.starts_at);
+    });
+  })();
   // Demo: votes and suggestions made in this tab (kept until it is closed).
   var VOTES = {}; // talkback id -> vote
   var MINE = {}; // session id -> my suggestion ids

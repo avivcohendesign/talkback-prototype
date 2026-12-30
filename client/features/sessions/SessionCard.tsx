@@ -342,7 +342,10 @@ export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
   const now = useNow(60_000).getTime();
   const left = reportLockAt(session.starts_at).getTime() - now;
   const open = !session.is_cancelled && !session.report_status && left > 0;
-  const talkbacks = useSessionTalkbacks(session.id).data?.talkbacks.length;
+  // The demo's sample sessions carry a count of their own; otherwise the list.
+  const listed = useSessionTalkbacks(session.id).data?.talkbacks.length;
+  const talkbacks =
+    (session as { talkback_count?: number }).talkback_count ?? listed;
 
   return (
     <Card
