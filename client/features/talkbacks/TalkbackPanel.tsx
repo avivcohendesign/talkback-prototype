@@ -240,7 +240,7 @@ function TalkbackCard({
   }
 
   return (
-    <Card className={styles.suggestion}>
+    <Card className={styles.suggestion} data-mine={isMine ? "" : undefined}>
       <div className={styles.cardHeader}>
         <p className={styles.author}>
           {isMine ? "ההצעה שלך" : "אזרח/ית"}

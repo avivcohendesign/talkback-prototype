@@ -62,7 +62,8 @@
   animation: posterLift 2.2s cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 @keyframes posterLift {
-  0%, 72% {
+  0%,
+  72% {
     clip-path: inset(0 0 0 0);
   }
   100% {
@@ -73,4 +74,64 @@
   .page.page::after {
     display: none;
   }
+}
+
+/* ---------- Design (demo, Dec 30): two tabs ----------
+   Under the banner, two pill buttons side by side: "מה בדיון" (the agenda and
+   the explanation) and "טוקבקים". The chosen one is navy, the other blue. */
+.page.page {
+  gap: 0;
+  padding-block-end: var(--section-gap);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 1.4375rem var(--gutter) 1.75rem;
+  padding-inline: 1.25rem;
+}
+.tab {
+  min-block-size: 3rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-blue);
+  color: var(--brand-cream);
+  font: 700 0.9375rem/1 var(--font-reading);
+  cursor: pointer;
+}
+.tab[aria-selected="true"] {
+  background: var(--brand-ink);
+}
+.tab:focus-visible {
+  outline: 3px solid var(--brand-ink);
+  outline-offset: 3px;
+}
+.context.context {
+  gap: 0;
+}
+.context[hidden],
+.talkbacks[hidden] {
+  display: none;
+}
+.context.context > :not(:first-child) {
+  margin-inline: 0;
+}
+.talkbacks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media screen and (min-width: 78rem) {
+  .page.page {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: var(--reading-width);
+  }
+  .page > :not(.context) {
+    margin-block-start: 0;
+  }
+}
+
+/* The banner runs edge to edge. */
+.page.page > header {
+  margin-inline: 0;
 }

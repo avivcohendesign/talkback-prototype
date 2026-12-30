@@ -365,3 +365,96 @@
 .header.header.header h2 {
   padding-block-start: 4.25rem; /* clear the tail */
 }
+
+/* ---------- Design (demo, Dec 30): banner and agenda, from the Figma ----------
+   The banner holds what and when: the committee (underlined), the title in
+   Frank Ruhl, then the date and the place. No tail: the tabs sit under it.
+   The agenda moves into the "מה בדיון" tab as a cream panel. */
+.header.header.header {
+  padding: 2.0625rem 1.1875rem 1.8rem;
+  row-gap: 0;
+}
+.header.header.header > .eyebrow {
+  order: 1;
+  margin: 0;
+  font: 500 1.0625rem/1.42 var(--font-reading);
+  color: var(--brand-cream);
+}
+.header.header.header > .committee {
+  order: 2;
+  margin: 0.0625rem 0 1.875rem;
+  padding-inline-end: 2.75rem;
+  font:
+    500 1.875rem/1.13 "Talkback Frank",
+    "Frank Ruhl Libre",
+    serif !important;
+  font-size: 1.875rem !important;
+  color: var(--brand-white, #fff);
+  text-wrap: pretty;
+}
+.header.header.header > time {
+  order: 3;
+  flex: 0 0 100%;
+  margin: 0;
+  font: 500 0.9375rem/1.47 var(--font-reading);
+}
+.header.header.header > .badges {
+  order: 4;
+  flex: 0 0 100%;
+  margin: 0.25rem 0;
+}
+.header.header.header > .badges:not(:has(.badgeCancelled, .badgeUpdated, .badgeDemo)) {
+  display: none;
+}
+.badges.badges.badges > span:not([class]) {
+  display: none;
+}
+.header.header.header > p {
+  order: 5;
+  margin: 0;
+  font: 500 0.9375rem/1.47 var(--font-reading);
+}
+.header.header.header > .left {
+  order: 6;
+  margin-block-start: 0.5rem;
+  font: 700 0.9375rem/1.47 var(--font-reading);
+}
+
+.agendaPanel {
+  padding: 1.625rem 1.5rem 2.25rem;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+}
+.agendaPanel :where(h2, p, ol) {
+  margin: 0;
+}
+.agendaPanel h2 {
+  font: 900 1.375rem/1.1 var(--font-display);
+}
+.agendaPanel .agenda {
+  margin-block-start: 0.5rem;
+  padding-inline-start: 1.5rem;
+  font: 400 1.0625rem/1.45 var(--font-reading);
+}
+.agendaPanel .agenda:has(> li:only-child) {
+  padding-inline-start: 0;
+  list-style: none;
+}
+.agendaPanel .agenda li::marker {
+  color: var(--brand-ink);
+  font: 700 1rem var(--font-reading);
+}
+.agendaPanel .muted {
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+}
+.agendaPanel a[target] {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin-block-start: 0.75rem;
+  color: var(--brand-ink);
+  font: 700 1.0625rem/1 var(--font-reading);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

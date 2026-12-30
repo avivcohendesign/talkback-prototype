@@ -183,7 +183,7 @@ html.tb-motion [data-tb-sheet="closed"] > * {
   display: none !important;
 }
 html.tb-motion [data-tb-sheet="closed"]::before {
-  content: "לכתוב נקודה";
+  content: "לכתוב טוקבק";
   display: flex;
   align-items: center;
   justify-content: center;
@@ -412,4 +412,19 @@ html.tb-motion [data-tb-toasted] {
     transform: scale(0) rotate(-14deg);
     opacity: 0;
   }
+}
+
+/* Design (demo, Dec 30): in the talkbacks tab, "לכתוב טוקבק" is a navy banner
+   that stays on screen above the bottom bar while you scroll the talkbacks;
+   it opens the writing sheet. */
+html.tb-motion [data-tb-sheet="closed"] {
+  position: sticky;
+  inset-block-end: calc(4.25rem + 0.75rem + env(safe-area-inset-bottom));
+  z-index: 5;
+  order: 99;
+  margin-block-start: 1.75rem !important;
+}
+html.tb-motion [data-tb-sheet="closed"]::before {
+  min-block-size: 3.625rem;
+  font: 700 1.375rem/1 var(--font-reading, "Narkis Block");
 }

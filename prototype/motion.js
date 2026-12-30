@@ -377,7 +377,7 @@
     if (c && !c.hasAttribute("data-tb-sheet")) {
       c.setAttribute("data-tb-sheet", "closed");
       c.setAttribute("role", "button");
-      c.setAttribute("aria-label", "לכתוב נקודה");
+      c.setAttribute("aria-label", "לכתוב טוקבק");
       c.tabIndex = 0;
       c.addEventListener("click", function () {
         if (c.getAttribute("data-tb-sheet") === "closed") openSheet(c);
@@ -433,7 +433,7 @@
       c.style.transform = "";
       c.setAttribute("data-tb-sheet", "closed");
       c.setAttribute("role", "button");
-      c.setAttribute("aria-label", "לכתוב נקודה");
+      c.setAttribute("aria-label", "לכתוב טוקבק");
       c.tabIndex = 0;
     };
     if (REDUCE) return done();

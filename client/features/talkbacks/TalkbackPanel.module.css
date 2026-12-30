@@ -707,3 +707,179 @@
 .participation.participation.participation a[href$="/report"] {
   font-weight: 700;
 }
+
+/* ---------- Design (demo, Dec 30): the "טוקבקים" tab, from the Figma ----------
+   The prompt sits in a cream panel at the top. Each talkback is a speech
+   bubble: cream with navy text, tails alternating sides down the list; your
+   own is blue. The vote is a quiet row of hand-cut icons with the count and
+   the word: no boxes. My choice colours its icon (support green, oppose
+   coral, unsure navy). The three choices, the top-five numbers and the line
+   to the report stay as they are. */
+.participation.participation.participation {
+  gap: 0;
+}
+.participation.participation.participation > h2 {
+  margin: 0;
+  padding: 1.5625rem 1.5rem 0;
+  background: var(--brand-cream);
+  font: 900 1.375rem/1.1 var(--font-display);
+  letter-spacing: 0;
+}
+.participation.participation.participation > h2 + * {
+  margin: 0;
+  padding: 0.5rem 1.5rem 1.75rem;
+  background: var(--brand-cream);
+}
+.participation.participation.participation > :not(h2):not(h2 + *) {
+  margin-inline: 1.25rem;
+}
+.list.list.list {
+  gap: 1.75rem;
+  margin-block-start: 1.5rem;
+}
+.suggestion.suggestion.suggestion {
+  --bubble: var(--brand-cream);
+  --on-bubble: var(--brand-ink);
+  --soft: var(--brand-ink);
+  --t: 1.3125rem; /* the tail's reach */
+  padding: 0.875rem 1.25rem 1.5rem calc(1.25rem + var(--t));
+  border: 0;
+  border-radius: 0;
+  background: var(--bubble);
+  color: var(--on-bubble);
+  /* tail on the left (inline end), as the first cream bubble in the Figma */
+  clip-path: polygon(
+    var(--t) 4px,
+    100% 0,
+    100% 100%,
+    var(--t) calc(100% - 7px),
+    var(--t) 62px,
+    0 65px,
+    var(--t) 37px
+  );
+}
+.list.list.list > li:nth-child(even) .suggestion.suggestion.suggestion,
+.suggestion.suggestion.suggestion[data-mine] {
+  padding-inline: calc(1.25rem + var(--t)) 1.25rem;
+  /* tail on the right (inline start) */
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--t)) 0,
+    calc(100% - var(--t)) 37px,
+    100% 65px,
+    calc(100% - var(--t)) 61px,
+    calc(100% - var(--t)) calc(100% - 7px),
+    0 100%
+  );
+}
+.suggestion.suggestion.suggestion[data-mine] {
+  --bubble: var(--brand-blue);
+  --on-bubble: var(--brand-white, #fff);
+  --soft: #dbdbdb;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--t)) 0,
+    calc(100% - var(--t)) 40px,
+    100% 31px,
+    calc(100% - var(--t)) 66px,
+    calc(100% - var(--t)) calc(100% - 8px),
+    0 100%
+  );
+}
+.suggestion.suggestion.suggestion .author {
+  color: var(--on-bubble);
+  font: 500 0.9375rem/1.3 var(--font-reading);
+}
+.suggestion.suggestion.suggestion[data-mine] .author {
+  color: var(--soft);
+}
+.suggestion.suggestion.suggestion .body {
+  margin-block-start: 0.5rem;
+  color: var(--on-bubble);
+  font: 400 1.0625rem/1.4 var(--font-reading);
+  letter-spacing: 0.02em;
+}
+.suggestion.suggestion.suggestion .choices[role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-block-start: 1.25rem;
+}
+.suggestion.suggestion.suggestion .choices .choice.choice,
+.suggestion.suggestion.suggestion .choices .choice.choice + .choice {
+  flex-direction: row;
+  gap: 0.375rem;
+  min-block-size: 2.75rem;
+  min-inline-size: 0;
+  padding: 0;
+  background: none;
+  color: var(--on-bubble);
+  font: 500 0.9375rem/1 var(--font-reading);
+}
+.suggestion.suggestion.suggestion .choices .choice.choice::before {
+  content: "";
+  flex: none;
+  inline-size: 1.375rem;
+  block-size: 1.625rem;
+  background: var(--soft);
+  mask: var(--icon) center / contain no-repeat;
+}
+.suggestion.suggestion.suggestion .choices .choice.choice:nth-child(1) {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 27.4'%3E%3Cpath transform='rotate(-5 9.5 13.7)' d='M18.91 1.32 18.51 23.88 13.96 27.37 13.13 18.12 0 18.76 3.46 0z'/%3E%3C/svg%3E");
+}
+.suggestion.suggestion.suggestion .choices .choice.choice:nth-child(2) {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23.3 24.3'%3E%3Cpath transform='rotate(5 11.6 12.1)' d='M23.23 2.85 15.55 22.31 9.28 24.25 11.67 17.39 0 16.4 6.37 0z'/%3E%3C/svg%3E");
+}
+.suggestion.suggestion.suggestion .choices .choice.choice:nth-child(3) {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m1 2 14-2 1 14-16 2z'/%3E%3C/svg%3E");
+}
+.suggestion.suggestion.suggestion .choices .choice.choice[aria-pressed="true"] {
+  background: none;
+  color: var(--on-bubble);
+  font-weight: 700;
+}
+.suggestion.suggestion.suggestion
+  .choices
+  .choice.choice:nth-child(1)[aria-pressed="true"]::before {
+  background: #007c40;
+}
+.suggestion.suggestion.suggestion
+  .choices
+  .choice.choice:nth-child(2)[aria-pressed="true"]::before {
+  background: var(--brand-coral, #fd5c57);
+}
+.suggestion.suggestion.suggestion
+  .choices
+  .choice.choice:nth-child(3)[aria-pressed="true"]::before {
+  background: var(--brand-blue);
+}
+.choiceCount.choiceCount.choiceCount {
+  font: inherit;
+  font-size: inherit !important;
+}
+/* The counts row (shown on your own talkback, and once voting closes) in the
+   same quiet style. */
+.suggestion.suggestion.suggestion .counts.counts {
+  gap: 0.25rem 1.25rem;
+  margin-block-start: 1.25rem;
+}
+.suggestion.suggestion.suggestion .counts.counts > span {
+  color: var(--on-bubble);
+  font: 500 0.9375rem/1 var(--font-reading);
+}
+.suggestion.suggestion.suggestion[data-mine] .counts.counts > span {
+  color: var(--soft);
+}
+.suggestion.suggestion.suggestion .counts.counts > span::before {
+  inline-size: 1.25rem;
+  block-size: 1.5rem;
+  background: var(--soft);
+}
+.suggestion.suggestion.suggestion .cardHeader button {
+  color: var(--on-bubble);
+}
+/* A column, so the writing banner can move to the end and stay in view. */
+.participation.participation.participation {
+  display: flex;
+  flex-direction: column;
+}
