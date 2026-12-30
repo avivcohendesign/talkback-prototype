@@ -550,3 +550,15 @@ button.settingsLink {
 .popup .item.item.item.unread::after {
   display: none;
 }
+/* Figma (Dec 30): no tail under the banner; the list starts 64px below it.
+   "סימון הכול כנקרא" is not underlined. */
+.popup.popup.popup > h2::after {
+  display: none !important;
+}
+.popup .panel.panel.panel {
+  padding-block-start: 4rem;
+}
+.popup.popup.popup > div > button:not(.close) {
+  text-decoration: none;
+  font-weight: 700;
+}

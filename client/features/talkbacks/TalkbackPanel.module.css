@@ -1047,3 +1047,13 @@ html .participation.participation.participation > [data-tb-sheet="closed"] {
   > :is(ul, div, p):not([data-tb-sheet], :has(> a[href$="/signin"])) {
   margin-inline: 0 !important;
 }
+/* Measured against the Figma frame (Dec 30, second pass): bubbles 10px apart. */
+.list.list.list {
+  gap: 0.625rem;
+}
+.list.list.list .suggestion.suggestion.suggestion {
+  padding-block: 0.875rem 1.25rem;
+}
+.list.list.list .suggestion .choices {
+  margin-block-start: 1.25rem;
+}

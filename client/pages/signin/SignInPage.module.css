@@ -276,3 +276,14 @@
   padding-inline: 1rem;
   font: 700 1.0625rem/1 var(--font-reading) !important;
 }
+/* Measured against the Figma frame (Dec 30, second pass). */
+.form.form.form {
+  margin-block-start: 6.875rem;
+}
+.form.form.form .divider {
+  margin-block: 2.1875rem 2.5rem;
+}
+.form.form.form .field {
+  gap: 0.625rem;
+  margin-block-end: 1.6875rem;
+}

@@ -124,6 +124,21 @@
     D.sessions.sort(function (a, b) {
       return Date.parse(a.starts_at) - Date.parse(b.starts_at);
     });
+    // Every day has at least one cancelled session (not the one happening
+    // now): the third of the day, or the last if there are fewer.
+    var byDay = {};
+    D.sessions.forEach(function (x) {
+      (byDay[dayKey(x.starts_at)] = byDay[dayKey(x.starts_at)] || []).push(x);
+    });
+    var nowMs = Date.now();
+    Object.keys(byDay).forEach(function (key) {
+      var day = byDay[key];
+      if (day.some(function (x) { return x.is_cancelled; })) return;
+      var pick = day[Math.min(2, day.length - 1)];
+      if (Math.abs(Date.parse(pick.starts_at) - nowMs) < 3600e3 && day.length > 1)
+        pick = day[day.length - 1] === pick ? day[0] : day[day.length - 1];
+      pick.is_cancelled = true;
+    });
   })();
   // Demo: votes and suggestions made in this tab (kept until it is closed).
   var VOTES = {}; // talkback id -> vote

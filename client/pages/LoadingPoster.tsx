@@ -6,7 +6,7 @@ import styles from "./LoadingPoster.module.css";
  *  every arrival is a little different. Six in all: the bubble grid and five
  *  posters with their own motion. Decorative only (aria-hidden). */
 
-const CREAM = "#f3f0e9";
+const CREAM = "#f2f0e8";
 const YELLOW = "#fcd37b";
 const BLUE = "#3766e6";
 const RED = "#fd5c57";
@@ -79,16 +79,27 @@ function Lines({
 const ChangeLines = ["בואו", "נייצר", "שינוי"];
 const ChangeYs = [705, 910, 1115];
 
-/** 1. Blue, "let's make change": lines rise, the yellow bubble pops in. */
-function ChangeBlue() {
+/** 1. Figma (Dec 30): yellow, with a big blue bubble that unfurls from its
+ *  tail; "טוקבק" fades in, the lines rise, the megaphone pops. */
+function ChangeYellow() {
   return (
-    <Poster color={BLUE}>
+    <Poster color={YELLOW}>
+      <g
+        className={styles.unfurl}
+        style={{ ...delay(0.05), transformOrigin: "666px 1684px" }}
+      >
+        <path
+          fill={BLUE}
+          transform="translate(38 66) scale(2)"
+          d="M70.3926 0L0 23.5085V518.21L16.6469 752.784L114.15 767.093H250.179L313.913 809L293.937 742.052H361L345.78 37.8181L325.804 0H70.3926Z"
+        />
+      </g>
       <text
-        x={390}
-        y={470}
+        x={391}
+        y={412}
         textAnchor="middle"
         className={`${styles.levit} ${styles.small} ${styles.fade}`}
-        style={delay(0.05)}
+        style={delay(0.35)}
       >
         טוקבק
       </text>
@@ -96,21 +107,28 @@ function ChangeBlue() {
         lines={ChangeLines}
         ys={ChangeYs}
         anim="rise"
-        start={0.15}
+        start={0.45}
         step={0.14}
       />
-      <path
+      <g
         className={styles.popTail}
-        style={{ ...delay(0.7), transformOrigin: "133px 1498px" }}
-        fill={YELLOW}
-        d="M79 1262 355 1194 358 1476 202 1472 207 1545 133 1498z"
-      />
+        style={{ ...delay(1), transformOrigin: "390px 1300px" }}
+      >
+        <g transform="translate(282 1204) scale(2)" fill={YELLOW}>
+          <path d="M13.856 24.5046H0V49.9996H13.856V24.5046Z" />
+          <path d="M98.6545 12.1865L115.737 0L119.397 6.09325L102.315 18.2797L98.6545 12.1865Z" />
+          <path d="M126.16 28.0291H106.637V35.341H126.16V28.0291Z" />
+          <path d="M102.315 45.0901L119.397 57.2766L115.737 63.3698L98.6545 51.1833L102.315 45.0901Z" />
+          <path d="M50.4292 63.1066L22.7237 57.2766L22.7237 101H39.8469L50.4292 63.1066Z" />
+          <path d="M89.7867 0.672366L18.8441 23.853V49.7932L89.7867 66.6268V0.672366Z" />
+        </g>
+      </g>
     </Poster>
   );
 }
 
-/** 5. Green, same poster, different motion: the words drop in, the bubble
- *  slides in from the side. */
+/** 5. Green: the words drop in, the yellow bubble slides in from the side.
+ *  Figma (Dec 30): no "טוקבק" on this one. */
 function ChangeGreen() {
   return (
     <Poster color={GREEN}>
@@ -127,15 +145,6 @@ function ChangeGreen() {
         fill={YELLOW}
         d="M133 1263 410 1195 413 1477 256 1473 261 1545 187 1499z"
       />
-      <text
-        x={390}
-        y={470}
-        textAnchor="middle"
-        className={`${styles.levit} ${styles.small} ${styles.fade}`}
-        style={delay(1)}
-      >
-        טוקבק
-      </text>
     </Poster>
   );
 }
@@ -388,7 +397,7 @@ function Signs() {
 
 const POSTERS = [
   PosterBubbles,
-  ChangeBlue,
+  ChangeYellow,
   QuoteRed,
   Signs,
   QuoteBlue,

@@ -539,3 +539,16 @@
   color: var(--brand-ink);
   font: 400 1.0625rem/1.3 var(--font-reading);
 }
+/* The bubbles take turns: the first one's tail on the start side. */
+.list.list.list > li:nth-child(odd) .card.card.card {
+  padding-inline: calc(1.25rem + var(--t)) 1.5rem;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--t)) 4px,
+    calc(100% - var(--t)) 32px,
+    100% 30px,
+    calc(100% - var(--t)) 58px,
+    calc(100% - var(--t)) calc(100% - 7px),
+    0 100%
+  );
+}

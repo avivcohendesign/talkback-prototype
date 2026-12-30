@@ -134,7 +134,9 @@ export function SessionList({
               setPicked(order[order.indexOf(current) - 1]);
             }}
           >
-            <span aria-hidden="true">›</span>
+            <svg aria-hidden="true" viewBox="0 0 10 17" width="10" height="17">
+              <path d="M1 1l7.5 7.5L1 16" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
           </button>
         <div
           ref={pickerRef}
@@ -215,7 +217,9 @@ export function SessionList({
               setPicked(order[order.indexOf(current) + 1]);
             }}
           >
-            <span aria-hidden="true">‹</span>
+            <svg aria-hidden="true" viewBox="0 0 10 17" width="10" height="17">
+              <path d="M9 1L1.5 8.5 9 16" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
           </button>
         </div>
         <section

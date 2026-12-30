@@ -10,7 +10,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.00s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -18,7 +18,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.06s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -26,7 +26,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.12s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -34,7 +34,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.18s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -42,7 +42,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.24s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -50,7 +50,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.30s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -66,7 +66,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.42s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -74,7 +74,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.48s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -82,7 +82,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.54s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -90,7 +90,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.60s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -98,7 +98,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.66s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -106,7 +106,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.72s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -114,7 +114,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.78s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -122,7 +122,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.84s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>
@@ -130,7 +130,7 @@ export function PosterBubbles() {
           <path
             className={styles.b}
             style={{ animationDelay: "0.90s" }}
-            fill="#f3f0e9"
+            fill="#f2f0e8"
             d="M0 2.5 20 0 20 20.5 9 20.5 5.5 25 4.5 21 0 21z"
           />
         </g>

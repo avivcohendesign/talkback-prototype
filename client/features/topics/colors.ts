@@ -14,7 +14,7 @@ export const ILLUSTRATION_COLOR: Record<string, string> = {
   environment: "#3766e6",
   equal: "#fd5c57",
   equality: "#3766e6",
-  health: "#ee7bcb",
+  health: "#fd5c57",
   housing: YELLOW,
   immigration: "#3766e6",
   inquiry: "#fd5c57",

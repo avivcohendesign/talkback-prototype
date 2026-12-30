@@ -15,7 +15,7 @@
   font-family: var(--font-display);
   font-weight: 900;
   font-size: 300px;
-  fill: #f3f0e9;
+  fill: #f2f0e8;
 }
 .small {
   font-size: 144px;
@@ -30,7 +30,7 @@
   font-family: "Narkis Block", Arial, sans-serif;
   font-weight: 700;
   font-size: 122px;
-  fill: #f3f0e9;
+  fill: #f2f0e8;
   direction: rtl;
   text-anchor: start;
 }

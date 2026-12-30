@@ -266,7 +266,7 @@
     var x = e.clientX || r.left + r.width / 2,
       y = e.clientY || r.top + r.height / 2;
     var label = btn.textContent.trim();
-    var color = VOTE_COLOR[label] || "var(--brand-pink, #ee7bcb)";
+    var color = VOTE_COLOR[label] || "var(--brand-pink, #fd5c57)";
     var pop = document.createElement("div");
     pop.className = "tb-pop";
     pop.textContent = "+1";
@@ -563,7 +563,7 @@
     "#3766e6",
     "#3766e6",
     "#3766e6",
-    "#ee7bcb",
+    "#fd5c57",
     "#3766e6",
     "#3766e6",
   ];
@@ -1123,7 +1123,7 @@
         ' 0)" style="animation-delay:' +
         (0.35 + i * 0.08) +
         's" fill="' +
-        (i === 2 ? "#fcd37b" : "#f3f0e9") +
+        (i === 2 ? "#fcd37b" : "#f2f0e8") +
         '" d="' +
         BUBBLE +
         '"/>';
@@ -1180,7 +1180,7 @@
           flyer
             .animate(
               [
-                { transform: "none", color: "#f3f0e9" },
+                { transform: "none", color: "#f2f0e8" },
                 {
                   transform:
                     "translate(" +

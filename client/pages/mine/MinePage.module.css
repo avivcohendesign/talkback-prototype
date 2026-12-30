@@ -631,3 +631,25 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* Measured against the Figma frame (Dec 30, second pass): the banner is
+   159px; the photo, then the greeting right under it. */
+.page.page > header.hello {
+  min-block-size: 9.9375rem;
+  padding-block: 1.25rem 0;
+}
+.page.page > header.hello h1 {
+  margin: 0 !important;
+  padding: 0;
+  line-height: 1 !important;
+}
+.page.page > header.hello > * + * {
+  margin-block-start: 0 !important;
+}
+.page.page > header.hello,
+.page.page > header.hello h1 {
+  block-size: auto !important;
+  min-block-size: 0;
+}
+.page.page > header.hello {
+  min-block-size: 9.9375rem;
+}

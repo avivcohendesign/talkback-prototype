@@ -308,3 +308,7 @@
     grid-column: 3;
   }
 }
+/* Figma (Dec 30): the header strip is cream on the white page. */
+.header.header {
+  background: var(--brand-cream);
+}

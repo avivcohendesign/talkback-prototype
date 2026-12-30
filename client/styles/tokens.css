@@ -121,8 +121,8 @@
   --target-size: 2.75rem;
 
   /* Talkback editorial palette, Figma 4:8 and 5:114. */
-  --brand-paper: #f9f6ee;
-  --brand-cream: #f3f0e9;
+  --brand-paper: #ffffff; /* Figma (Dec 30): pages are white */
+  --brand-cream: #f2f0e8;
   --brand-coral: var(--brand-red); /* Palette: coral folded into the red */
   --topic-social: var(--brand-blue);
   --topic-economy: var(--brand-yellow);
@@ -137,8 +137,8 @@
   --brand-yellow: #fcd37b;
   --brand-red: #fd5c57;
   --brand-brown: var(--brand-pink); /* Palette: brown retired */
-  --brand-pink: #ee7bcb;
-  --brand-muted: #6b6b6b;
+  --brand-pink: #fd5c57; /* Figma (Dec 30): no pink; the coral takes its place */
+  --brand-muted: #666666; /* Figma (Dec 30) */
 
   --brand-radius: 0;
   --brand-card-border: 1px solid transparent; /* Palette: no outlines between blocks */

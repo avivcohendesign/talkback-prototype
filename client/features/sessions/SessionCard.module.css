@@ -816,3 +816,65 @@
     "Frank Ruhl Libre",
     serif !important;
 }
+
+/* Measured against the Figma frame (Dec 30, second pass). */
+.dayRow.dayRow {
+  grid-template-columns: 1.25rem minmax(0, 1fr) 1.25rem;
+  column-gap: 0.25rem;
+  margin-inline: -0.125rem;
+}
+.dayRow .dayStep {
+  inline-size: 1.25rem;
+}
+.dayInfo.dayInfo {
+  margin-block: 1rem 2.0625rem;
+}
+.days[data-pick-day].days[data-pick-day] {
+  gap: 0;
+}
+.card.card.card {
+  padding: 0;
+}
+.card.card.card .content {
+  min-block-size: 16.25rem;
+  padding-block: 1.1875rem 1.5625rem;
+  padding-inline: 1.4375rem;
+}
+.card.card.card .chips {
+  margin-block-start: 0.75rem;
+}
+.card.card.card .title {
+  margin-block: 0.5rem 1.5rem;
+}
+.card.card.card .chips li {
+  line-height: 1.3125rem;
+}
+.dayInfo.dayInfo {
+  margin-block-end: 1.8125rem;
+}
+
+/* The whole card opens the session: the arrow link stretches over it. */
+.card.card.card {
+  position: relative;
+  cursor: pointer;
+}
+.card.card.card .bottom .link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card.card.card .bottom .report {
+  position: relative;
+  z-index: 1;
+}
+/* Figma (Dec 30): a cancelled card is grey through and through, the arrow
+   and the talkback icon too; "הישיבה בוטלה" in coral, bold. */
+.card.card.card[data-cancelled] .bottom .link img {
+  opacity: 0.6;
+}
+.card.card.card[data-cancelled] .top .cancelled {
+  font-weight: 700;
+}
+.card.card.card[data-cancelled] .title {
+  text-decoration-thickness: 1.5px;
+}

@@ -471,3 +471,10 @@
 .agendaPanel.agendaPanel a[target] {
   margin-block-start: 0.5rem;
 }
+/* The Figma agenda shows the item's name only, without "(פריט)". */
+.agendaPanel.agendaPanel .agenda .muted {
+  display: none;
+}
+.agendaPanel.agendaPanel {
+  padding-block-end: 0.75rem;
+}

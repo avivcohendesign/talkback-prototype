@@ -102,7 +102,7 @@ html.tb-motion [class*="_tabBar_"] [aria-current] :is(svg, img, span) {
   block-size: 2.75rem;
   margin: -1.375rem 0 0 -1.375rem;
   border-radius: 50%;
-  background: var(--brand-pink, #ee7bcb);
+  background: var(--brand-pink, #fd5c57);
   color: var(--brand-ink, #21164a);
   font: 900 1.0625rem/1 var(--font-display, "Talkback Levit");
   pointer-events: none;
@@ -303,7 +303,7 @@ html.tb-skip-poster main header::after {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: var(--brand-cream, #f3f0e9);
+  background: var(--brand-cream, #f2f0e8);
   pointer-events: none;
 }
 .tb-peek-banner {
@@ -311,7 +311,7 @@ html.tb-skip-poster main header::after {
   place-items: center;
   padding: 1rem 1.375rem;
   box-sizing: border-box;
-  color: var(--brand-cream, #f3f0e9);
+  color: var(--brand-cream, #f2f0e8);
   font: 900 var(--size-title-lg, 3rem) / 0.95 var(--font-display, "Talkback Levit");
   text-align: center;
   overflow: hidden;
@@ -354,7 +354,7 @@ html.tb-skip-poster main header::after {
 .tb-toast {
   padding: 0.75rem 1.25rem;
   background: var(--brand-ink, #21164a);
-  color: var(--brand-cream, #f3f0e9);
+  color: var(--brand-cream, #f2f0e8);
   box-shadow: 0 0.5rem 1.5rem rgb(33 22 74 / 0.25);
 }
 html.tb-motion [data-tb-toasted] {
@@ -381,7 +381,7 @@ html.tb-motion [data-tb-toasted] {
 }
 .tb-splash-word {
   font: 900 4.5rem/1 var(--font-display, "Talkback Levit");
-  color: var(--brand-cream, #f3f0e9);
+  color: var(--brand-cream, #f2f0e8);
   animation: tbWordIn 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both 0.05s;
 }
 .tb-splash-flyer {
