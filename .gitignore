@@ -39,3 +39,4 @@ coverage/
 .claude/settings.local.json
 CLAUDE.local.md
 .claude/docs/
+dist-prototype/
