@@ -153,6 +153,7 @@ export function TalkbackComposer({
           <Textarea
             ref={textarea}
             className={styles.draft}
+            placeholder="כתוב כאן..."
             value={body}
             readOnly={create.isPending}
             onChange={(event) => {
