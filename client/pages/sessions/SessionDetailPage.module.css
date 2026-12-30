@@ -138,3 +138,63 @@
 .page.page > .talkbacks {
   margin-inline: 0;
 }
+
+/* ---------- Design (Dec 30, "פלואו מעודכן"): one long page ----------
+   White page; under the banner the parts are cream panels inset 10px from the
+   edges, 11px apart. The participation block is navy with a tail down into
+   "נקודות לחשיבה". */
+.page.page {
+  padding-block-end: 0;
+  background: var(--brand-white, #fff);
+}
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6875rem;
+  padding: 2.4375rem 0.625rem 0;
+}
+.flow > * {
+  margin: 0 !important;
+}
+.count {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  margin-block: -0.25rem !important;
+  padding: 0 1rem 1.25rem;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+  text-align: center;
+}
+.count p {
+  margin: 0;
+  font: 400 1.0625rem/1.2 var(--font-reading);
+}
+.count .number {
+  margin-block-start: -0.25rem;
+  font: 900 4.6875rem/1.1 var(--font-display);
+}
+.count::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: calc(50% - 1rem);
+  inline-size: 2.0625rem;
+  block-size: 1.5rem;
+  background: var(--brand-ink);
+  clip-path: polygon(0 0, 100% 0, 55% 100%);
+}
+.page.page > .flow {
+  margin: 0 !important;
+}
+.count.count .number {
+  margin: 0;
+  padding-block-start: 0.25rem;
+  font: 900 4.6875rem/1 var(--font-display) !important;
+  letter-spacing: 0;
+}
+.count.count {
+  margin-block: 0 !important;
+  padding-block-start: 0.5rem;
+}

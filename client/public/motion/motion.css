@@ -464,3 +464,23 @@ html.tb-motion [data-tb-sheet="open"] textarea:focus-visible {
 html.tb-motion [data-tb-sheet="open"] {
   padding-inline: 1.875rem !important;
 }
+
+/* Design (Dec 30, "פלואו מעודכן"): no bottom bar. "לכתוב טוקבק" is a full
+   width blue bar fixed to the bottom of the screen; the writing sheet's
+   button is blue too. */
+html.tb-motion [data-tb-sheet="closed"] {
+  inset-block-end: 0;
+  margin-inline: -0.625rem !important;
+  margin-block-start: 2rem !important;
+  background: var(--brand-blue) !important;
+}
+html.tb-motion [data-tb-sheet="closed"]::before {
+  content: "לכתוב טוקבק";
+  min-block-size: 3.125rem;
+  background: var(--brand-blue);
+  color: var(--brand-cream);
+  font: 700 1.0625rem/1 var(--font-reading, "Narkis Block");
+}
+html.tb-motion [data-tb-sheet="open"] button[type="submit"] {
+  background: var(--brand-blue);
+}

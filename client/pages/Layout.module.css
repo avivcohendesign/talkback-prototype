@@ -293,3 +293,18 @@
     display: none;
   }
 }
+
+/* Design (Dec 30, "פלואו מעודכן"): no bottom bar, and no "הטוקבקים שלי"
+   icon in the header: the logo, the personal area and the bell. */
+.shell.shell {
+  --tab-bar-height: 0px;
+  padding-block-end: env(safe-area-inset-bottom);
+}
+@media screen and (max-width: 61.999rem) {
+  .brand .logo {
+    grid-column: 2;
+  }
+  .brand .actions {
+    grid-column: 3;
+  }
+}

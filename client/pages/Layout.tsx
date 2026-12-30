@@ -27,13 +27,6 @@ export function Layout() {
       <InstalledPushOffer />
       <header className={styles.header} data-print="hide">
         <div className={styles.brand}>
-          <NavLink
-            to="/mine/talkbacks"
-            className={`${styles.profile} ${styles.mytalkbacks}`}
-            aria-label="הטוקבקים שלי"
-          >
-            <InterfaceIcon name="talkbacks" />
-          </NavLink>
           <Dialog
             title={APP_NAME}
             className={styles.drawer}
@@ -84,7 +77,7 @@ export function Layout() {
           <Outlet />
         </Suspense>
       </div>
-      <TabBar />
+      {/* Design (Dec 30, "פלואו מעודכן"): no bottom tab bar. */}
       <footer className={styles.footer} data-print="hide">
         <p>טוקבק: להשמיע את קול הציבור בוועדות הכנסת.</p>
         <p>הסדנא לידע ציבורי</p>
@@ -112,22 +105,6 @@ function Navigation() {
       <div className={styles.account}>
         <AuthAction />
       </div>
-    </nav>
-  );
-}
-
-/** The bottom tab bar on phones. Hidden where the side rail shows. */
-function TabBar() {
-  return (
-    <nav className={styles.tabBar} aria-label="ניווט תחתון" data-print="hide">
-      <NavLink to="/" end>
-        <InterfaceIcon name="calendar" />
-        השבוע בכנסת
-      </NavLink>
-      <NavLink to="/committees">
-        <InterfaceIcon name="house" />
-        ועדות
-      </NavLink>
     </nav>
   );
 }

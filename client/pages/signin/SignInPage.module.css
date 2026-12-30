@@ -224,3 +224,55 @@
   border-color: transparent;
   visibility: hidden;
 }
+
+/* ---------- Design (Dec 30, "פלואו מעודכן") ----------
+   White page under the blue banner. The Google button, the fields and both
+   action buttons are cream, without frames; labels in Levit. "התחברות" on the
+   start side, "פתיחת חשבון" on the end side. */
+.page.page.page {
+  background: var(--brand-white, #fff);
+}
+.form.form.form {
+  margin-block-start: 4.0625rem;
+  padding: 0 1.375rem;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.form.form.form button,
+.form.form.form input {
+  min-block-size: 3rem;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--brand-cream) !important;
+  color: var(--brand-ink) !important;
+  box-shadow: none !important;
+}
+.form.form.form .fullWidth {
+  inline-size: 100%;
+  font: 900 1.0625rem/1 var(--font-display) !important;
+}
+.form.form.form .divider {
+  margin-block: 1.5rem 1.25rem;
+  font: 900 1.0625rem/1 var(--font-display);
+}
+.form.form.form .field label,
+.form.form.form .field > :first-child {
+  font: 900 1.0625rem/1 var(--font-display);
+  color: var(--brand-ink);
+}
+.form.form.form .field {
+  gap: 0.25rem;
+  margin-block-end: 1rem;
+}
+.form.form.form .actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+}
+.form.form.form .actions button {
+  min-inline-size: 7.25rem;
+  padding-inline: 1rem;
+  font: 700 1.0625rem/1 var(--font-reading) !important;
+}

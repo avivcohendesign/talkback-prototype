@@ -25,7 +25,9 @@ function prototype(): Plugin {
       let out = code
         .replace(/src="\/art\//g, 'src={import.meta.env.BASE_URL + "art/')
         .replace(/(src=\{import\.meta\.env\.BASE_URL \+ "art\/[^"]*")/g, "$1}")
-        .replace(/src=\{`\/art\//g, "src={`${import.meta.env.BASE_URL}art/");
+        .replace(/src=\{`\/art\//g, "src={`${import.meta.env.BASE_URL}art/")
+        // CSS urls written in a style prop, such as a topic's glyph.
+        .replace(/`url\(\/art\//g, "`url(${import.meta.env.BASE_URL}art/");
       // Sign-in and sign-up go through with empty boxes.
       if (id.endsWith("/client/pages/signin/SignInPage.tsx"))
         out = out

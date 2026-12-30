@@ -169,3 +169,64 @@
 .thinking .points li {
   min-block-size: 1.75rem;
 }
+
+/* ---------- Design (Dec 30, "פלואו מעודכן") ----------
+   "על מה מדברים?" is a cream panel with the heading and the text only.
+   "נקודות לחשיבה" is a cream panel with the yellow bulb at the inline end. */
+.explanation.explanation {
+  gap: 1.0625rem;
+  padding: 1.625rem 0.9375rem 1.25rem;
+  background: var(--brand-cream);
+  line-height: 1.47;
+}
+.explanation.explanation .impact,
+.explanation.explanation .source,
+.explanation.explanation > p:has(> a[href*="/mine"]) {
+  display: none;
+}
+.thinking.thinking {
+  position: relative;
+  gap: 0.625rem;
+  padding-block: 1.25rem 1.125rem;
+  padding-inline: 1.4375rem 8rem;
+  min-block-size: 9rem;
+}
+.thinking.thinking::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 1.375rem;
+  inset-inline-end: 0.875rem;
+  inline-size: 5.9375rem;
+  block-size: 6rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 95 96'%3E%3Cpath fill='%23FCD37B' fill-rule='evenodd' d='M60.1673 3.16699L82.334 9.50033L95.0006 28.5003L91.834 50.667L77.584 64.917L76.0006 74.417H44.334L42.7507 64.917L28.5007 50.667L25.334 28.5003L38.0007 9.50033L60.1673 3.16699ZM52.2507 38.0003L57.0006 37.2087L57.7923 64.917H53.0423L52.2507 38.0003ZM63.334 37.2087L68.084 38.0003L67.2923 64.917H62.5423L63.334 37.2087ZM45.9173 79.167L74.4173 78.3753L74.1798 85.5003L46.1548 86.292L45.9173 79.167ZM49.084 89.4587L71.2506 88.667L68.084 95.792H52.2507L49.084 89.4587Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.thinking.thinking .points,
+.thinking.thinking .ideas {
+  padding-inline-start: 1.25rem;
+  line-height: 1.47;
+}
+.thinking.thinking .points li > button {
+  display: inline !important;
+  min-block-size: 0 !important;
+  padding: 0 !important;
+  white-space: normal;
+}
+/* A button lines up on its last line, so the bullet is drawn here. */
+.thinking.thinking .points {
+  padding-inline-start: 0;
+  list-style: none;
+}
+.thinking.thinking .points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+.thinking.thinking .points li::before {
+  content: "";
+  flex: none;
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  margin-block-start: 0.6rem;
+  border-radius: 50%;
+  background: var(--brand-ink);
+}

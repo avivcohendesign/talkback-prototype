@@ -34,6 +34,24 @@ import styles from "./TalkbackPanel.module.css";
  * What is in the report right now is marked as specs/12-committee-report.md says.
  */
 
+type Order = "interest" | "new" | "top";
+
+const ORDERS: { value: Order; label: string }[] = [
+  { value: "interest", label: "יכול לעניין אותך" },
+  { value: "new", label: "הכי חדש" },
+  { value: "top", label: "מובילות" },
+];
+
+/** The list in the chosen order. "interest" keeps the order it came in. */
+function ordered(talkbacks: Talkback[], order: Order): Talkback[] {
+  if (order === "new")
+    return [...talkbacks].sort((a, b) =>
+      b.created_at.localeCompare(a.created_at),
+    );
+  if (order === "top") return [...talkbacks].sort((a, b) => b.score - a.score);
+  return talkbacks;
+}
+
 export function TalkbackPanel({ sessionId }: { sessionId: number }) {
   const { user } = useAuth();
   // A new key starts over, so another account never sees this one's draft.
@@ -57,6 +75,9 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
   // Always on the page, because a screen reader only announces changes
   // inside a status element that was already there.
   const [notice, setNotice] = useState("");
+  // Design (Dec 30, "פלואו מעודכן"): three chips above the list change only
+  // the order in which the talkbacks are shown.
+  const [order, setOrder] = useState<Order>("interest");
   const { ask, sheet } = usePushPrompt();
   const offerPush = (reason: PromptReason) => {
     if (session.data) void ask(reason, session.data.committee_name);
@@ -123,8 +144,25 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
                   ? " אפשר להצביע על הצעות של אחרים ולשנות את הבחירה. לחיצה נוספת על אותה בחירה מבטלת אותה."
                   : null}
               </p>
+              <div
+                className={styles.orders}
+                role="group"
+                aria-label="סדר הטוקבקים"
+              >
+                {ORDERS.map(({ value, label }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className={styles.order}
+                    aria-pressed={order === value}
+                    onClick={() => setOrder(value)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
               <ul className={styles.list}>
-                {talkbacks.map((talkback, index) => (
+                {ordered(talkbacks, order).map((talkback, index) => (
                   <li
                     key={talkback.id}
                     data-rank={
@@ -241,7 +279,7 @@ function TalkbackCard({
     <Card className={styles.suggestion} data-mine={isMine ? "" : undefined}>
       <div className={styles.cardHeader}>
         <p className={styles.author}>
-          {isMine ? "ההצעה שלך" : "אזרח/ית"}
+          {isMine ? "הטוקבק שלך" : "אזרח/ית"}
           {isInReport ? " · כרגע בדו״ח" : null}
         </p>
         {isMine && !canDelete ? (

@@ -455,3 +455,19 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* Design (Dec 30, "פלואו מעודכן"): the banner ends with the place: no
+   "נשארו … ימים" line. The agenda is a cream panel inset from the edges. */
+.header.header.header > .left {
+  display: none;
+}
+.agendaPanel.agendaPanel {
+  padding: 1.6875rem 0.9375rem 1.4375rem;
+}
+.agendaPanel.agendaPanel .agenda {
+  margin-block-start: 0.5rem;
+  line-height: 1.47;
+}
+.agendaPanel.agendaPanel a[target] {
+  margin-block-start: 0.5rem;
+}

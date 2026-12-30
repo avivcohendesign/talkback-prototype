@@ -86,7 +86,9 @@ export function ExplanationPanel({
       className={styles.explanation}
       aria-labelledby="explanation-heading"
     >
-      <h2 id="explanation-heading">מה על השולחן?</h2>
+      <h2 id="explanation-heading">
+        {part === "about" ? "על מה מדברים?" : "מה על השולחן?"}
+      </h2>
       {notFound ? (
         <MissingExplanation sessionId={sessionId} />
       ) : expiredAt === updatedAt ? (

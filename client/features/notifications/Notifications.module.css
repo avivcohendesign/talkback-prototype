@@ -540,3 +540,13 @@ button.settingsLink {
   position: relative;
   margin-block-end: 2rem; /* clear the tail */
 }
+
+/* Design (Dec 30, "פלואו מעודכן"): every date square is blue with cream
+   numbers, and an unread one is marked by its white card only. */
+.popup .item.item.item::before {
+  background: var(--brand-blue) !important;
+  color: var(--brand-cream) !important;
+}
+.popup .item.item.item.unread::after {
+  display: none;
+}

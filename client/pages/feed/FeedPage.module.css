@@ -380,3 +380,23 @@
 .feed:has([data-pick-day]) {
   overflow-x: clip;
 }
+
+/* Design (Dec 30, "פלואו מעודכן"): under the title, the week and how many
+   sessions it has. The days start under the tail. */
+.banner.banner.banner.banner {
+  block-size: 12.3125rem;
+  margin-block-end: 2.6875rem;
+  gap: 0.25rem;
+}
+.banner.banner.banner .summary {
+  display: block;
+  margin-block-start: 0.5rem;
+  font: 900 1.0625rem/1 var(--font-reading);
+  color: var(--brand-cream);
+}
+.views.views.views {
+  margin-block-start: 0;
+}
+.feed .views .panel {
+  padding-inline: 0;
+}

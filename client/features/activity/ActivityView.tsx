@@ -163,12 +163,13 @@ function OpenCard({ session, left }: { session: OpenSession; left: number }) {
         )}
         <strong>{involvementText(session)}</strong>
       </p>
+      {/* Design (Dec 30, "פלואו מעודכן"): back to the session's talkbacks. */}
       <Link
         className={styles.secondaryLink}
-        to={`/sessions/${session.session_id}/report`}
-        aria-label={`${locking ? "צפייה בדו״ח" : "צפייה בטיוטת הדו״ח"}: ${session.committee_name}`}
+        to={`/sessions/${session.session_id}`}
+        aria-label={`מעבר לתגובה: ${session.committee_name}`}
       >
-        {locking ? "צפייה בדו״ח" : "צפייה בטיוטת הדו״ח"}
+        מעבר לתגובה
       </Link>
     </Card>
   );

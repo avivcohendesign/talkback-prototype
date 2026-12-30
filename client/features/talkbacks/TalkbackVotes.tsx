@@ -18,8 +18,9 @@ export type VotingState =
   | "open";
 
 const CHOICES: { vote: VoteValue; label: string }[] = [
-  { vote: "support", label: "תומך/ת" },
-  { vote: "oppose", label: "מתנגד/ת" },
+  // Design (Dec 30, "פלואו מעודכן"): "בעד" and "נגד".
+  { vote: "support", label: "בעד" },
+  { vote: "oppose", label: "נגד" },
   { vote: "unsure", label: "לא בטוח/ה" },
 ];
 
@@ -117,9 +118,9 @@ export function TalkbackVotes({
   return (
     <div ref={area}>
       <p className={styles.counts}>
-        <span>תומכים {format(talkback.support_count)}</span>
+        <span>{format(talkback.support_count)} בעד</span>
         {" · "}
-        <span>מתנגדים {format(talkback.oppose_count)}</span>
+        <span>{format(talkback.oppose_count)} נגד</span>
         {" · "}
         <span>לא בטוחים {format(talkback.unsure_count)}</span>
       </p>

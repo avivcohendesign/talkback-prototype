@@ -1,11 +1,15 @@
-import { Link } from "react-router";
+import { useState } from "react";
+import { Link, useLocation } from "react-router";
 import { InterfaceIcon } from "../../components/InterfaceIcon";
 import { Button, Card } from "../../components";
 import { MySituations } from "../../features/personalization/MySituations";
 import { PreferenceStrip } from "../../features/preferences/PreferenceStrip";
 import { useAuth } from "../../lib/auth";
 import { useSignOut } from "../../lib/useSignOut";
-import { useActivity } from "../../features/activity/hooks";
+import {
+  ActivitySummary,
+  ActivityView,
+} from "../../features/activity/ActivityView";
 import styles from "./MinePage.module.css";
 
 /**
@@ -57,80 +61,95 @@ export function Invitation({ from = "/mine" }: { from?: string }) {
   );
 }
 
+/**
+ * Design (Dec 30, "פלואו מעודכן"): a blue banner with the photo, "שלום" and
+ * the sign-out link, then two tabs: "הטוקבקים שלי" (the activity) and
+ * "הגדרות" (the account, the topics and committees, what describes me).
+ */
 function MyArea({ email }: { email: string }) {
   const signOut = useSignOut();
+  const { hash } = useLocation();
+  const [tab, setTab] = useState<"talkbacks" | "settings">(
+    hash === "#settings" || hash === "#preferences" ? "settings" : "talkbacks",
+  );
   return (
     <>
-      <header>
-        <h1>אזור אישי</h1>
+      <header className={styles.hello}>
+        <span className={styles.photo} aria-hidden="true">
+          <InterfaceIcon name="person" />
+        </span>
+        <h1>שלום, אביב</h1>
+        <button
+          type="button"
+          className={styles.signOutLink}
+          disabled={signOut.pending}
+          onClick={() => void signOut.run()}
+        >
+          התנתקות
+        </button>
         {signOut.failed && (
           <p role="alert">ההתנתקות לא הושלמה. אפשר לנסות שוב.</p>
         )}
       </header>
-      <section aria-labelledby="my-details" className={styles.profile}>
-        <span className={styles.avatar} aria-hidden="true">
-          <InterfaceIcon name="person" />
-        </span>
-        <div className={styles.identity}>
-          <h2 id="my-details">החשבון שלי</h2>
-          <p>
-            <bdi>{email}</bdi>
-          </p>
-        </div>
-      </section>
-      <Link to="/mine/talkbacks" className={styles.tile}>
-        <InterfaceIcon name="talkbacks" />
-        <span>הטוקבקים שלי</span>
-      </Link>
-      <VoicePoster />
-      <nav aria-label="קיצורי דרך באזור האישי" className={styles.shortcuts}>
-        <a href="#preferences">העדפות</a>
-      </nav>
-      <div className={styles.dashboard}>
-        <div className={styles.column}>
-          <div id="preferences" tabIndex={-1}>
-            <PreferenceStrip />
-          </div>
+      <div className={styles.areaTabs} role="tablist" aria-label="האזור האישי">
+        <button
+          type="button"
+          role="tab"
+          id="mine-tab-talkbacks"
+          aria-controls="mine-panel-talkbacks"
+          aria-selected={tab === "talkbacks"}
+          onClick={() => setTab("talkbacks")}
+        >
+          הטוקבקים שלי
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="mine-tab-settings"
+          aria-controls="mine-panel-settings"
+          aria-selected={tab === "settings"}
+          onClick={() => setTab("settings")}
+        >
+          הגדרות
+        </button>
+      </div>
+      <div
+        role="tabpanel"
+        id="mine-panel-talkbacks"
+        aria-labelledby="mine-tab-talkbacks"
+        hidden={tab !== "talkbacks"}
+        className={styles.areaPanel}
+      >
+        <ActivitySummary />
+        <div id="activity" tabIndex={-1} className={styles.column}>
+          <ActivityView />
         </div>
       </div>
-      <section aria-labelledby="my-settings" className={styles.settings}>
-        <h2 id="my-settings">הגדרות</h2>
-        <MySituations />
-        <Button
-          variant="ghost"
-          className={styles.signOut}
-          loading={signOut.pending}
-          onClick={() => void signOut.run()}
-        >
-          התנתקות
-        </Button>
-      </section>
+      <div
+        role="tabpanel"
+        id="mine-panel-settings"
+        aria-labelledby="mine-tab-settings"
+        hidden={tab !== "settings"}
+        className={styles.areaPanel}
+      >
+        <section aria-labelledby="my-details" className={styles.account}>
+          <h2 id="my-details">הגדרות</h2>
+          <p>
+            מייל: <bdi>{email}</bdi>
+          </p>
+          <p>סיסמה: ••••••</p>
+        </section>
+        <div id="preferences" tabIndex={-1}>
+          <PreferenceStrip />
+        </div>
+        <section aria-labelledby="my-settings" className={styles.settings}>
+          <h2 id="my-settings" className={styles.hidden}>
+            מה מתאר אותי
+          </h2>
+          <MySituations />
+        </section>
+      </div>
     </>
   );
 }
 
-/** Design: "your voice" in big numbers, like a card to photograph and
- *  share. From the personal activity; nothing until it has loaded. */
-function VoicePoster() {
-  const first = useActivity().data?.pages[0];
-  if (!first) return null;
-  const open = first.open_sessions.length;
-  const stats = [
-    { value: first.summary.locked_count + open, label: "ישיבות שהשתתפת בהן" },
-    { value: first.summary.in_top5_count, label: "פעמים ב-5 המובילות" },
-    { value: open, label: "ישיבות פתוחות עכשיו" },
-  ];
-  return (
-    <section aria-labelledby="my-voice" className={styles.voice}>
-      <h2 id="my-voice">הקול שלך</h2>
-      <dl>
-        {stats.map(({ value, label }) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value.toLocaleString("he")}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}

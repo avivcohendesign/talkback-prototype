@@ -1,9 +1,8 @@
 import { parseKnessetId } from "@shared/knesset";
-import { useState } from "react";
-import { useLocation, useParams } from "react-router";
-import { Separator } from "../../components";
+import { useParams } from "react-router";
 import { ExplanationPanel } from "../../features/explanations/ExplanationPanel";
 import { SessionHeader } from "../../features/sessions/SessionHeader";
+import { useSessionTalkbacks } from "../../features/talkbacks/hooks";
 import { SuggestionProvider } from "../../features/talkbacks/SuggestionProvider";
 import { TalkbackPanel } from "../../features/talkbacks/TalkbackPanel";
 import NotFoundPage from "../NotFoundPage";
@@ -20,69 +19,47 @@ import styles from "./SessionDetailPage.module.css";
  *
  * SuggestionProvider lets a point of the explanation start a suggestion.
  *
- * Design (Dec 30): under the banner, two tabs. "מה בדיון" is the agenda and the
- * explanation; "טוקבקים" is the points to think about and the talkbacks. A
- * link ending in #talkbacks opens on the talkbacks. Both panels stay mounted,
- * so a draft or a vote isn't lost on switching.
+ * Design (Dec 30, "פלואו מעודכן"): one long page, no tabs. Under the banner,
+ * cream panels on white: the agenda, "על מה מדברים?", a navy block with how
+ * many people took part, "נקודות לחשיבה", then the talkbacks. The writing bar
+ * stays at the bottom of the screen.
  */
 export default function SessionDetailPage() {
   const id = parseKnessetId(useParams().id);
-  const { hash } = useLocation();
-  const [tab, setTab] = useState<"about" | "talkbacks">(
-    hash === "#talkbacks" ? "talkbacks" : "about",
-  );
   if (id === undefined) return <NotFoundPage />;
 
   return (
     <SuggestionProvider key={id} sessionId={id}>
       <main className={styles.page}>
         <SessionHeader sessionId={id} part="banner" />
-        <div className={styles.tabs} role="tablist" aria-label="חלקי הישיבה">
-          <button
-            type="button"
-            role="tab"
-            id="session-tab-about"
-            aria-controls="session-panel-about"
-            aria-selected={tab === "about"}
-            className={styles.tab}
-            onClick={() => setTab("about")}
-          >
-            מה בדיון
-          </button>
-          <button
-            type="button"
-            role="tab"
-            id="session-tab-talkbacks"
-            aria-controls="session-panel-talkbacks"
-            aria-selected={tab === "talkbacks"}
-            className={styles.tab}
-            onClick={() => setTab("talkbacks")}
-          >
-            טוקבקים
-          </button>
-        </div>
-        <div
-          role="tabpanel"
-          id="session-panel-about"
-          aria-labelledby="session-tab-about"
-          hidden={tab !== "about"}
-          className={styles.context}
-        >
+        <div className={styles.flow}>
           <SessionHeader sessionId={id} part="agenda" />
-          <Separator />
           <ExplanationPanel sessionId={id} part="about" />
-        </div>
-        <div
-          role="tabpanel"
-          id="session-panel-talkbacks"
-          aria-labelledby="session-tab-talkbacks"
-          hidden={tab !== "talkbacks"}
-          className={styles.talkbacks}
-        >
+          <Participants sessionId={id} />
           <ExplanationPanel sessionId={id} part="points" />
           <TalkbackPanel sessionId={id} />
         </div>
       </main>
     </SuggestionProvider>
+  );
+}
+
+/**
+ * Design: "84 · אזרחים הביעו את עמדתם לקראת הוועדה". In the demo the number is
+ * the talkbacks plus every vote on them.
+ */
+function Participants({ sessionId }: { sessionId: number }) {
+  const { data } = useSessionTalkbacks(sessionId);
+  if (!data) return null;
+  const count = data.talkbacks.reduce(
+    (sum, t) => sum + 1 + t.support_count + t.oppose_count + t.unsure_count,
+    0,
+  );
+  if (!count) return null;
+  return (
+    <section className={styles.count} aria-label="השתתפות">
+      <p className={styles.number}>{count.toLocaleString("he")}</p>
+      <p>אזרחים הביעו את עמדתם לקראת הוועדה</p>
+    </section>
   );
 }

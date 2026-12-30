@@ -962,3 +962,88 @@
 html .participation.participation.participation > [data-tb-sheet="closed"] {
   background: var(--brand-ink);
 }
+
+/* ---------- Design (Dec 30, "פלואו מעודכן") ----------
+   Three order chips over the list (the chosen one navy). The vote is "בעד"
+   and "נגד": icon, word, number; no "לא בטוח/ה". No report link and no line
+   to the report on this page. Signed out, the bar at the bottom is blue too. */
+.participation.participation.participation > * {
+  margin-inline: 0;
+}
+.orders {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-block: 0.125rem 1.25rem;
+}
+.order {
+  min-block-size: 1.8125rem;
+  padding: 0 0.6875rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-cream);
+  color: #666;
+  font: 400 1.0625rem/1 var(--font-reading);
+  cursor: pointer;
+}
+.order[aria-pressed="true"] {
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+}
+.order:focus-visible {
+  outline: 3px solid var(--brand-ink);
+  outline-offset: 2px;
+}
+.list.list.list {
+  margin-block-start: 0;
+}
+.participation.participation.participation > p:has(> a[href$="/report"]),
+.list.list.list .cutoff {
+  display: none;
+}
+.suggestion.suggestion.suggestion .choices .choice.choice:nth-child(3),
+.suggestion.suggestion.suggestion .counts.counts > span:nth-child(3) {
+  display: none;
+}
+.suggestion.suggestion.suggestion .choices .choice.choice {
+  gap: 0.5rem;
+}
+.suggestion.suggestion.suggestion .choices .choice .mark {
+  display: none;
+}
+.suggestion.suggestion.suggestion .choices .choice .choiceLabel {
+  order: 1;
+}
+.suggestion.suggestion.suggestion .choices .choice .choiceCount {
+  order: 2;
+}
+.suggestion.suggestion.suggestion .choices .choice.choice:nth-child(2)::before {
+  inline-size: 1.4375rem;
+  block-size: 1.5rem;
+}
+.suggestion.suggestion.suggestion .counts.counts > span {
+  gap: 0.5rem;
+  font: 500 0.9375rem/1 var(--font-reading);
+}
+.suggestion.suggestion.suggestion .counts.counts > span::before {
+  inline-size: 1.25rem;
+  block-size: 1.625rem;
+}
+.participation.participation.participation > p:has(> a[href$="/signin"]) {
+  inset-block-end: 0;
+  margin: 2rem -0.625rem 0;
+}
+.participation.participation.participation > p > a[href$="/signin"] {
+  min-block-size: 3.125rem;
+  background: var(--brand-blue);
+}
+.participation.participation.participation > p > a[href$="/signin"]::before {
+  content: "לכתוב טוקבק";
+  font: 700 1.0625rem/1 var(--font-reading);
+  font-size: 1.0625rem !important;
+}
+.participation.participation.participation
+  > :is(ul, div, p):not([data-tb-sheet], :has(> a[href$="/signin"])) {
+  margin-inline: 0 !important;
+}

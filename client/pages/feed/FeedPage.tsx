@@ -23,6 +23,15 @@ function FeedDate({ value }: { value: string }) {
   );
 }
 
+/** "2027-01-03" and "2027-01-10" → "3-10/1/27". */
+function weekRange(from: string, to: string) {
+  const [fy, fm, fd] = from.split("-").map(Number);
+  const [ty, tm, td] = to.split("-").map(Number);
+  const end = `${td}/${tm}/${String(ty).slice(2)}`;
+  if (fy === ty && fm === tm) return `${fd}-${end}`;
+  return `${fd}/${fm}-${end}`;
+}
+
 export default function FeedPage() {
   // The tab is in the address, so that a notification can link to it.
   const [searchParams, setSearchParams] = useSearchParams();
@@ -91,10 +100,14 @@ export default function FeedPage() {
           השבוע <span>בכנסת</span>
         </h1>
         <div className={styles.summary}>
+          {/* Design (Dec 30, "פלואו מעודכן"): "שבוע פרלמנטרי 3-10/1/27". */}
           {from && to ? (
-            <bdi dir="ltr">
-              <FeedDate value={from} /> – <FeedDate value={to} />
-            </bdi>
+            <>
+              שבוע פרלמנטרי{" "}
+              <bdi dir="ltr">
+                {weekRange(from, to)}
+              </bdi>
+            </>
           ) : from ? (
             <>
               מתאריך <FeedDate value={from} />

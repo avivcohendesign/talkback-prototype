@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { TopicIcon } from "../topics/TopicIcon";
 import { illustrationFor } from "../topics/artwork";
 import { ILLUSTRATION_COLOR } from "../topics/colors";
 import { israelToday, ISRAEL_TIME_ZONE } from "@shared/knesset";
@@ -7,21 +6,14 @@ import type { SessionListItem } from "@shared/schemas/sessions";
 import type { Topic } from "@shared/schemas/topics";
 import { Link } from "react-router";
 import { Card } from "../../components";
+import { useAuth } from "../../lib/auth";
+import { usePreferences } from "../preferences/hooks";
+import { useSessionTalkbacks } from "../talkbacks/hooks";
 import { formatSessionDate } from "../../lib/dates";
 import { useNow } from "../../lib/useNow";
 import { reportLockAt } from "@shared/participation";
 import styles from "./SessionCard.module.css";
 
-const calendar = new Intl.DateTimeFormat("he-IL", {
-  timeZone: ISRAEL_TIME_ZONE,
-  weekday: "short",
-  day: "2-digit",
-  month: "2-digit",
-  year: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
 
 type SessionCardProps = {
   session: SessionListItem;
@@ -30,10 +22,6 @@ type SessionCardProps = {
 };
 
 const HOUR = 3_600_000;
-/** Design: how long a session counts as happening now, for the "עכשיו" tag. */
-const LIVE_HOURS = 3;
-/** Design: the countdown bar fills over the last week before participation closes. */
-const WINDOW = 7 * 24 * HOUR;
 
 function leftText(ms: number) {
   const hours = ms / HOUR;
@@ -134,6 +122,20 @@ export function SessionList({
     return (
       <div className={styles.days} data-pick-day="">
         {/* One row of days; it scrolls sideways into the next week. */}
+        {/* Design (Dec 30, "פלואו מעודכן"): arrows at both ends step a day. */}
+        <div className={styles.dayRow}>
+          <button
+            type="button"
+            className={styles.dayStep}
+            aria-label="היום הקודם"
+            disabled={order.indexOf(current) <= 0}
+            onClick={() => {
+              setDir("back");
+              setPicked(order[order.indexOf(current) - 1]);
+            }}
+          >
+            <span aria-hidden="true">›</span>
+          </button>
         <div
           ref={pickerRef}
           className={styles.dayPicker}
@@ -179,8 +181,9 @@ export function SessionList({
                   setPicked(date);
                 }}
               >
+                <span className={styles.dayWord}>יום</span>
                 <span className={styles.dayLetter}>
-                  {dayLetter.format(at).replace("יום ", "")}
+                  {dayLetter.format(at).replace("יום ", "").replace("׳", "")}
                 </span>
                 <span className={styles.dayDate}>{dayOfMonth.format(at)}</span>
                 {/* One dot per topic discussed that day, in the topic's colour. */}
@@ -202,15 +205,26 @@ export function SessionList({
             );
           })}
         </div>
+          <button
+            type="button"
+            className={styles.dayStep}
+            aria-label="היום הבא"
+            disabled={order.indexOf(current) >= order.length - 1}
+            onClick={() => {
+              setDir("next");
+              setPicked(order[order.indexOf(current) + 1]);
+            }}
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+        </div>
         <section
           key={current}
           role="tabpanel"
           data-dir={dir}
           className={styles.dayPanel}
         >
-          <time className={styles.date} dir="auto" dateTime={current}>
-            {dayLabel.format(dayAt(current))}
-          </time>
+          <DayInfo date={current} rows={rows} />
           {rows.length ? (
             <ul className={styles.list}>
               {rows.map((session) => (
@@ -255,115 +269,135 @@ const dayOfMonth = new Intl.DateTimeFormat("he-IL", {
   day: "numeric",
   timeZone: ISRAEL_TIME_ZONE,
 });
+/**
+ * Design (Dec 30, "פלואו מעודכן"): the line under the days. "יום ראשון ·
+ * 29/12 · 5 ישיבות · 2 בנושאים שבחרת"; the last part, in coral, only for a
+ * person who follows something.
+ */
+function DayInfo({ date, rows }: { date: string; rows: SessionListItem[] }) {
+  const { user } = useAuth();
+  const { data: prefs } = usePreferences({ enabled: Boolean(user) });
+  const at = dayAt(date);
+  const mine = prefs
+    ? rows.filter(
+        (row) =>
+          prefs.committee_ids.includes(row.committee_id) ||
+          (row.topic_ids ?? []).some((id) => prefs.topic_ids.includes(id)),
+      ).length
+    : 0;
+  const count = rows.length === 1 ? "ישיבה אחת" : `${rows.length} ישיבות`;
+  return (
+    <p className={styles.dayInfo}>
+      <time dateTime={date}>
+        {weekdayLong.format(at)} · {shortDate.format(at).replace(".", "/")}
+      </time>
+      {" · "}
+      {count}
+      {mine ? (
+        <>
+          {" · "}
+          <span className={styles.dayMine}>
+            {mine === 1 ? "אחת בנושאים שבחרת" : `${mine} בנושאים שבחרת`}
+          </span>
+        </>
+      ) : null}
+    </p>
+  );
+}
+const weekdayLong = new Intl.DateTimeFormat("he-IL", {
+  weekday: "long",
+  timeZone: ISRAEL_TIME_ZONE,
+});
+const shortDate = new Intl.DateTimeFormat("he-IL", {
+  day: "numeric",
+  month: "numeric",
+  timeZone: ISRAEL_TIME_ZONE,
+});
+const clock = new Intl.DateTimeFormat("he-IL", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+  timeZone: ISRAEL_TIME_ZONE,
+});
+
+/** Hours left to respond, as the Figma says it: "נשארו 18 שעות להגיב". */
+function respondText(ms: number) {
+  return leftText(ms).replace("להצביע", "להגיב");
+}
+
+/**
+ * Design (Dec 30, "פלואו מעודכן"): a cream card. The committee and the time,
+ * the topics as outlined pills, the first agenda item as the title, and at
+ * the bottom how long is left, how many talkbacks, and an arrow into the
+ * session. A cancelled session is grey with its title crossed out.
+ */
 export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
   const updated =
     session.change_state === "updated" && asOf < Date.parse(session.starts_at);
   const date = formatSessionDate(session.starts_at);
-  const parts = calendar.formatToParts(new Date(session.starts_at));
-  const part = (type: Intl.DateTimeFormatPartTypes) =>
-    parts.find((p) => p.type === type)?.value;
-  const [first, ...remaining] = session.agenda ?? [];
+  const [first] = session.agenda ?? [];
   const labels = topics.filter((topic) =>
     session.topic_ids?.includes(topic.id),
   );
-
   const now = useNow(60_000).getTime();
-  const start = Date.parse(session.starts_at);
-  const live =
-    !session.is_cancelled &&
-    !session.finished_at &&
-    now >= start &&
-    now < start + LIVE_HOURS * HOUR;
   const left = reportLockAt(session.starts_at).getTime() - now;
   const open = !session.is_cancelled && !session.report_status && left > 0;
+  const talkbacks = useSessionTalkbacks(session.id).data?.talkbacks.length;
 
   return (
     <Card
       variant="editorial"
       padding="none"
       className={styles.card}
-      data-live={live || undefined}
+      data-cancelled={session.is_cancelled || undefined}
     >
-      {labels.length > 0 && (
-        <ul className={styles.labels} aria-label="נושאים">
-          {labels.map((topic) => (
-            <li key={topic.id}>
-              <TopicIcon id={topic.id} compact />
-              <span>{topic.name_he}</span>
-            </li>
-          ))}
-        </ul>
-      )}
       <div className={styles.content}>
-        <time
-          className={styles.calendar}
-          dateTime={session.starts_at}
-          aria-label={date}
-        >
-          <span className={styles.dayBlock}>
-            <bdi dir="ltr">
-              {part("day")}|{part("month")}|{part("year")}
-            </bdi>
-            <strong>{part("weekday")?.replace(/^יום /, "")}</strong>
+        <p className={styles.top}>
+          <span>
+            {session.committee_name} ·{" "}
+            <time dateTime={session.starts_at} aria-label={date}>
+              {clock.format(new Date(session.starts_at))}
+            </time>
           </span>
-          <bdi dir="ltr">
-            {part("hour")}:{part("minute")}
-          </bdi>
-        </time>
-        <h2 className={styles.title}>{first?.name ?? "סדר היום טרם פורסם."}</h2>
-        <div className={styles.meta}>
-          <span>{session.committee_name}</span>
-          {live && <strong className={styles.live}>עכשיו</strong>}
-
           {session.is_cancelled ? (
-            <strong className={styles.cancelled}>בוטלה</strong>
+            <strong className={styles.cancelled}>הישיבה בוטלה</strong>
           ) : updated ? (
             <strong className={styles.updated}>עודכנה</strong>
           ) : null}
-          {session.report_status === "locked" && (
-            <strong className={styles.reportLocked}>הדו״ח כבר נחתם</strong>
-          )}
-          {session.is_demo && <span>נתוני הדגמה</span>}
-        </div>
-        {remaining.length > 0 && (
-          <ul className={styles.agenda}>
-            {remaining.map((item) => (
-              <li key={item.id}>{item.name}</li>
+        </p>
+        {labels.length > 0 && (
+          <ul className={styles.chips} aria-label="נושאים">
+            {labels.map((topic) => (
+              <li key={topic.id}>{topic.name_he}</li>
             ))}
           </ul>
         )}
-        {open && (
-          <div className={styles.countdown}>
-            <span>{leftText(left)}</span>
-            <span
-              className={styles.bar}
-              aria-hidden="true"
-              style={{
-                ["--fill" as string]: Math.min(
-                  1,
-                  Math.max(0.04, 1 - left / WINDOW),
-                ),
-              }}
-            />
-          </div>
-        )}
-        {session.report_status === "locked" && (
+        <h2 className={styles.title}>{first?.name ?? "סדר היום טרם פורסם."}</h2>
+        <div className={styles.bottom}>
+          {open ? <span className={styles.left}>{respondText(left)}</span> : null}
+          {talkbacks ? (
+            <span className={styles.talkbacks}>
+              <span aria-hidden="true" className={styles.bubble} />+
+              {talkbacks.toLocaleString("he")} טוקבקים
+            </span>
+          ) : null}
+          {session.report_status === "locked" && (
+            <Link
+              className={styles.report}
+              to={`/sessions/${session.id}/report`}
+              aria-label={`לצפייה בדו״ח של ${session.committee_name}, ${date}`}
+            >
+              לצפייה בדו״ח
+            </Link>
+          )}
           <Link
-            className={styles.report}
-            to={`/sessions/${session.id}/report`}
-            aria-label={`לצפייה בדו״ח של ${session.committee_name}, ${date}`}
+            className={styles.link}
+            to={`/sessions/${session.id}`}
+            aria-label={`לפרטי הישיבה של ${session.committee_name}, ${date}`}
           >
-            לצפייה בדו״ח
+            <img src="/art/arrow.svg" alt="" />
           </Link>
-        )}
-        <Link
-          className={styles.link}
-          to={`/sessions/${session.id}`}
-          aria-label={`לפרטי הישיבה של ${session.committee_name}, ${date}`}
-        >
-          <span>לפרטי הישיבה</span>
-          <img src="/art/arrow.svg" alt="" />
-        </Link>
+        </div>
       </div>
     </Card>
   );

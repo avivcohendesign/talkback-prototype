@@ -462,3 +462,80 @@
   background: var(--brand-cream);
   color: var(--brand-ink);
 }
+
+/* ---------- Design (Dec 30, "פלואו מעודכן") ----------
+   Each session is a cream speech bubble with its tail on the end side near
+   the top: the committee in bold, the date in grey, the text, and "מעבר
+   לתגובה". In the history, "הנקודה שכתבת נכנסה לדו״ח ✓" opens the bubble. */
+.list.list.list {
+  gap: 2rem;
+}
+.card.card.card {
+  --t: 1.375rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-block: 1.25rem 1.5rem;
+  padding-inline: 1.5rem calc(1.25rem + var(--t));
+  border: 0;
+  border-radius: 0;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+  box-shadow: none;
+  clip-path: polygon(
+    var(--t) 4px,
+    100% 0,
+    100% 100%,
+    var(--t) calc(100% - 7px),
+    var(--t) 54px,
+    0 58px,
+    var(--t) 32px
+  );
+}
+.card.card.card .pill {
+  order: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: 700 1.0625rem/1.4 var(--font-reading);
+}
+.card.card.card > .pill:not(.entered) {
+  display: none;
+}
+.card.card.card .committee {
+  order: 1;
+  margin: 0;
+  font: 700 1.375rem/1.2 var(--font-reading);
+}
+.card.card.card .facts {
+  order: 2;
+  margin: 0;
+  color: #666;
+  font: 500 1.0625rem/1.3 var(--font-reading);
+}
+.card.card.card .facts > :not(time) {
+  display: none;
+}
+.card.card.card .title {
+  order: 3;
+  margin: 0.375rem 0 0;
+  font: 400 1.0625rem/1.45 var(--font-reading);
+}
+.card.card.card .secondaryLink {
+  order: 4;
+  align-self: flex-start;
+  margin-block-start: 0.75rem;
+  color: var(--brand-ink);
+  font: 700 1.0625rem/1 var(--font-reading);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.card.card.card .note {
+  order: 5;
+}
+.summary.summary {
+  margin: 0;
+  color: var(--brand-ink);
+  font: 400 1.0625rem/1.3 var(--font-reading);
+}
