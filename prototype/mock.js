@@ -3,6 +3,26 @@
 // The app's own code is not changed: this file is added to the page only
 // by prototype/vite.config.ts.
 (function () {
+  // Demo (Jan 2): every visit starts from the beginning, at sign-in and then
+  // the opening screens. A visit is a tab: reloading inside it keeps going.
+  // A screen of the screen tree (?as=…) keeps its own state.
+  (function freshStart() {
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.get("as") || sessionStorage.getItem("tb-demo-started")) return;
+      sessionStorage.setItem("tb-demo-started", "1");
+      Object.keys(localStorage)
+        .filter(function (k) {
+          return k.indexOf("talkback-prototype") === 0;
+        })
+        .forEach(function (k) {
+          localStorage.removeItem(k);
+        });
+      var base = "/talkback-prototype/";
+      if (location.pathname.indexOf(base) === 0 && location.pathname !== base + "signin")
+        history.replaceState(null, "", base + "signin");
+    } catch (e) {}
+  })();
   var D = window.__TALKBACK_DATA__;
   // Demo (Jan 2, "פלואו מעודכן"): the nine topics of the topic screen, in its
   // order. Sessions that pointed at a topic that is gone move to the nearest.

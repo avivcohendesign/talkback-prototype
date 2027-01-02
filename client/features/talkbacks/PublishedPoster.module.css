@@ -148,3 +148,85 @@
     animation: none;
   }
 }
+.flyer {
+  position: fixed;
+  z-index: 80;
+  box-sizing: border-box;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1rem 1.125rem;
+  overflow: hidden;
+  pointer-events: none;
+  font: 400 1.0625rem/1.4 var(--font-reading);
+  box-shadow: 0 0.75rem 1.5rem rgb(33 22 74 / 0.25);
+}
+.flyer p {
+  margin: 0;
+}
+.flyer p:first-child {
+  font: 700 0.9375rem/1.3 var(--font-reading);
+}
+
+/* Design (Jan 2): confetti that really falls. Each piece drops from above the
+   screen with a little gravity, sways from side to side and flutters as it
+   turns, twice over; the composed confetti of the Figma settles at the top. */
+.rain {
+  position: fixed;
+  inset: 3.25rem 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.flake {
+  position: absolute;
+  inset-block-start: -3rem;
+  animation: tb-flake-fall var(--fall) cubic-bezier(0.3, 0.2, 0.6, 1) var(--delay) 2 both;
+}
+@keyframes tb-flake-fall {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(calc(100vh + 3rem));
+    opacity: 0;
+  }
+}
+.sway {
+  display: block;
+  animation: tb-flake-sway var(--sway-time) ease-in-out infinite alternate;
+}
+@keyframes tb-flake-sway {
+  from {
+    transform: translateX(calc(var(--sway) * -1));
+  }
+  to {
+    transform: translateX(var(--sway));
+  }
+}
+.flake svg {
+  display: block;
+  inline-size: calc(2.25rem * var(--size));
+  block-size: calc(2rem * var(--size));
+  animation: tb-flake-spin var(--spin-time) linear infinite;
+}
+@keyframes tb-flake-spin {
+  from {
+    transform: rotate3d(0.3, 1, 0.2, 0deg) rotate(0deg);
+  }
+  to {
+    transform: rotate3d(0.3, 1, 0.2, 720deg) rotate(var(--spin));
+  }
+}
+.inner {
+  z-index: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rain {
+    display: none;
+  }
+}

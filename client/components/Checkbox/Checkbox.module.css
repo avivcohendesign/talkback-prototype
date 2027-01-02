@@ -155,3 +155,16 @@
   outline: var(--focus-ring-width) solid var(--brand-blue);
   outline-offset: var(--focus-ring-offset);
 }
+/* Design (Jan 2): the check on a chosen topic pops in. */
+.disc .box {
+  transition: opacity 0.15s ease;
+}
+.disc .box[data-checked] {
+  animation: tb-check-pop 0.42s cubic-bezier(0.3, 1.8, 0.5, 1) 0.12s both;
+}
+@keyframes tb-check-pop {
+  from { opacity: 0; transform: scale(0.2) rotate(-25deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disc .box[data-checked] { animation: none; }
+}

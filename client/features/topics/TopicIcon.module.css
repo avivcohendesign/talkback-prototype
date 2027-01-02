@@ -44,3 +44,41 @@ label:has([data-checked]) .disc::before {
     background: CanvasText;
   }
 }
+
+/* Design (Jan 2): choosing a topic fills its circle with colour from the
+   middle out, and the check pops in; choosing it again empties it. */
+.disc {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--disc);
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 0.38s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+label:has([data-checked]) .disc {
+  background: color-mix(in oklab, var(--brand-cream), var(--brand-ink) 5%);
+}
+label:has([data-checked]) .disc::after {
+  clip-path: circle(71% at 50% 50%);
+}
+.disc::before {
+  position: relative;
+  transition: background-color 0.2s ease 0.1s;
+}
+label:has([data-checked]) .disc {
+  animation: tb-disc-press 0.38s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes tb-disc-press {
+  35% { transform: scale(0.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disc::after { transition: none; }
+  label:has([data-checked]) .disc { animation: none; }
+}
