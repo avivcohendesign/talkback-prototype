@@ -484,3 +484,13 @@ html.tb-motion [data-tb-sheet="closed"]::before {
 html.tb-motion [data-tb-sheet="open"] button[type="submit"] {
   background: var(--brand-blue);
 }
+
+/* Design (Jan 2, "פלואו מעודכן11"): "לכתוב טוקבק" at the bottom of the
+   session page and the sheet's "פרסום הטוקבק" are navy. */
+html.tb-motion [data-tb-sheet="closed"],
+html.tb-motion [data-tb-sheet="closed"]::before {
+  background: var(--brand-ink) !important;
+}
+html.tb-motion [data-tb-sheet="open"] button[type="submit"] {
+  background: var(--brand-ink);
+}

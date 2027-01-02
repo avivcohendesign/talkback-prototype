@@ -156,7 +156,9 @@ function SessionHeaderView({
         ) : null}
       </div>
 
-      {session.location ? <p>מיקום: {session.location}</p> : null}
+      {session.location ? (
+        <p className={styles.place}>מיקום: {session.location}</p>
+      ) : null}
       {session.finished_at ? (
         <p>שעת סיום לפי הכנסת: {formatSessionDate(session.finished_at)}</p>
       ) : null}

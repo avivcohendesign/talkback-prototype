@@ -478,3 +478,9 @@
 .agendaPanel.agendaPanel {
   padding-block-end: 0.75rem;
 }
+
+/* Design (Jan 2, "פלואו מעודכן11"): the banner ends with the date; the place
+   is left out. */
+.header.header.header > .place {
+  display: none;
+}

@@ -18,6 +18,12 @@ function prototype(): Plugin {
     resolveId(source, importer) {
       if (source === "./supabase" && importer?.includes("/client/lib/"))
         return here("./fake-supabase.ts");
+      // Push without a push server (see prototype/fake-push.ts).
+      if (
+        source === "./push" &&
+        importer?.endsWith("/notifications/pushHooks.ts")
+      )
+        return here("./fake-push.ts");
     },
     // The site lives under /talkback-prototype/, not at the domain's root.
     transform(code, id) {

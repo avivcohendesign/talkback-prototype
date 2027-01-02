@@ -111,3 +111,31 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Design (Jan 2, "פלואו מעודכן11"): the main button is a navy block also
+   before anything is chosen (it stays disabled then). On the topics screen
+   "דילוג" is a small navy block under it; on "מה מתאר אותך" a plain word. */
+.bar.bar > button:first-of-type,
+.bar.bar > button:first-of-type:disabled {
+  inline-size: 100%;
+  min-block-size: 3.375rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+  font: 700 1.0625rem/1 var(--font-reading);
+  opacity: 1;
+}
+.bar.bar .skip {
+  justify-self: center;
+  min-block-size: 2.75rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--brand-ink);
+}
+.scroll:has(> [data-colour="blue"]) + .bar.bar .skip {
+  padding-inline: 1.5rem;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+}

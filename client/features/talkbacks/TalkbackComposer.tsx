@@ -199,14 +199,14 @@ export function TalkbackComposer({
     <Card className={styles.composer}>
       <form onSubmit={submit}>
         <Field
-          label="מה חשוב לך שהוועדה תדון בו?"
-          description="נקודה או שאלה אחת שקשורה לסדר היום, 10 עד 1,000 תווים. ההצעה תפורסם בלי שם, ואי אפשר לערוך אותה אחרי הפרסום."
+          label="על מה כדאי שהוועדה תדבר?"
+          description="נקודה אחת, קצרה וברורה. היא תופיע בלי השם שלך, ואי אפשר לערוך אותה אחרי הפרסום."
           error={bodyError}
         >
           <Textarea
             ref={textarea}
             className={styles.draft}
-            placeholder="כתוב כאן..."
+            placeholder="למשל: שהוועדה תבדוק כמה זה יעלה, ומי ישלם…"
             value={body}
             readOnly={create.isPending}
             onChange={(event) => {
@@ -226,10 +226,15 @@ export function TalkbackComposer({
             length > TALKBACK_MAX_LENGTH && styles.tooLong,
           )}
         >
-          {length.toLocaleString("he")} מתוך{" "}
-          {TALKBACK_MAX_LENGTH.toLocaleString("he")} תווים
+          <span>
+            אפשר עד {MAX_TALKBACKS_PER_SESSION} טוקבקים לישיבה · נשארו {left}
+          </span>
+          <span dir="ltr">
+            {length.toLocaleString("he")}/
+            {TALKBACK_MAX_LENGTH.toLocaleString("he")}
+          </span>
         </p>
-        <p className={styles.meta}>
+        <p className={styles.meta} hidden>
           אפשר לשלוח הצעות ולהצביע עד שעתיים לפני הישיבה:{" "}
           {formatSessionDate(closesAt.toISOString())}. {leftText(left)}
         </p>
@@ -241,7 +246,7 @@ export function TalkbackComposer({
           </p>
         ) : null}
         <Button type="submit" loading={create.isPending} focusableWhenDisabled>
-          פרסום ההצעה
+          פרסום הטוקבק
         </Button>
         {create.isError && !bodyError ? (
           <p role="alert">

@@ -552,3 +552,131 @@
     0 100%
   );
 }
+
+/* ---------- Design (Jan 2, "פלואו מעודכן11") ----------
+   Open now: the committee and the coral time left, a cream speech bubble with
+   the subject and what the reader did, and "מעבר לתגובה" with the arrow.
+   History: a blue card when the reader's voice entered the report, cream
+   otherwise: the mark, the committee and the date, then the subject. */
+.openItem {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--brand-ink);
+}
+.openMeta {
+  margin: 0;
+  font: 700 0.9375rem/1.3 var(--font-reading);
+}
+.openLeft {
+  color: var(--brand-coral);
+}
+.bubble {
+  position: relative;
+  display: grid;
+  gap: 0.625rem;
+  margin-block-end: 0.875rem;
+  padding: 0.875rem 1rem;
+  background: var(--brand-cream);
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(100% - 1px);
+  inset-inline-start: 1.25rem;
+  inline-size: 1.375rem;
+  block-size: 0.875rem;
+  background: var(--brand-cream);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.bubble p {
+  margin: 0;
+}
+.bubble .title,
+.bubble .title a {
+  color: var(--brand-ink);
+  font: 400 1.0625rem/1.45 var(--font-reading);
+  text-decoration: none;
+}
+.bubble .facts {
+  display: block;
+  font: 700 0.9375rem/1.3 var(--font-reading);
+}
+.openItem .secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  min-block-size: 2.75rem;
+  color: var(--brand-ink);
+  font: 700 0.9375rem/1 var(--font-reading);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.openItem .secondaryLink::after {
+  content: "";
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12H4M11 5l-7 7 7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.card.card.card:has(.pill) {
+  display: grid;
+  gap: 0.375rem;
+  padding: 1rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+  clip-path: none;
+}
+.card.card.card:has(.entered) {
+  background: var(--brand-blue);
+  color: var(--brand-cream);
+}
+.card.card.card:has(.pill) > * {
+  margin: 0;
+  color: inherit;
+}
+.card.card.card:has(.pill) .pill {
+  order: 1;
+  padding: 0;
+  background: none;
+  font: 700 0.9375rem/1.3 var(--font-reading);
+}
+.card.card.card:has(.pill) .committee {
+  order: 2;
+  font: 700 0.9375rem/1.3 var(--font-reading);
+}
+.card.card.card:has(.pill) .committee a {
+  color: inherit;
+}
+.card.card.card:has(.pill) .facts {
+  order: 3;
+  font: 700 0.9375rem/1.3 var(--font-reading);
+}
+.card.card.card:has(.pill) .title {
+  order: 4;
+  font: 400 1.0625rem/1.45 var(--font-reading);
+}
+.card.card.card:has(.pill) .note {
+  order: 5;
+}
+.card.card.card:has(.pill)::before,
+.card.card.card:has(.pill)::after {
+  content: none;
+}
+/* Override the earlier alternating bubble shapes and the rotated arrow. */
+.list.list.list.list > li .card.card.card:has(.pill) {
+  padding: 1rem;
+  clip-path: none;
+}
+.card.card.card.card:has(.pill) > .pill {
+  display: block;
+}
+.card.card.card.card:has(.entered) .facts {
+  color: inherit;
+}
+.openItem .secondaryLink.secondaryLink::after {
+  transform: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12H4M11 5l-7 7 7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}

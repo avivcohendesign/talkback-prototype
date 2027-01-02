@@ -74,22 +74,17 @@ function MyArea({ email }: { email: string }) {
   );
   return (
     <>
+      {/* Design (Jan 2, "פלואו מעודכן11"): a low blue banner with the photo,
+          "שלום" and the one-line summary. Signing out moved to the bottom of
+          the settings tab. */}
       <header className={styles.hello}>
         <span className={styles.photo} aria-hidden="true">
           <InterfaceIcon name="person" />
         </span>
-        <h1>שלום, אביב</h1>
-        <button
-          type="button"
-          className={styles.signOutLink}
-          disabled={signOut.pending}
-          onClick={() => void signOut.run()}
-        >
-          התנתקות
-        </button>
-        {signOut.failed && (
-          <p role="alert">ההתנתקות לא הושלמה. אפשר לנסות שוב.</p>
-        )}
+        <div className={styles.helloText}>
+          <h1>שלום, אביב</h1>
+          <ActivitySummary />
+        </div>
       </header>
       <div className={styles.areaTabs} role="tablist" aria-label="האזור האישי">
         <button
@@ -120,7 +115,6 @@ function MyArea({ email }: { email: string }) {
         hidden={tab !== "talkbacks"}
         className={styles.areaPanel}
       >
-        <ActivitySummary />
         <div id="activity" tabIndex={-1} className={styles.column}>
           <ActivityView />
         </div>
@@ -133,11 +127,15 @@ function MyArea({ email }: { email: string }) {
         className={styles.areaPanel}
       >
         <section aria-labelledby="my-details" className={styles.account}>
-          <h2 id="my-details">הגדרות</h2>
-          <p>
-            מייל: <bdi>{email}</bdi>
+          <h2 id="my-details">החשבון</h2>
+          <p className={styles.row}>
+            <span>מייל</span>
+            <bdi>{email}</bdi>
           </p>
-          <p>סיסמה: ••••••</p>
+          <p className={styles.row}>
+            <span>סיסמה</span>
+            <span>••••••</span>
+          </p>
         </section>
         <div id="preferences" tabIndex={-1}>
           <PreferenceStrip />
@@ -148,8 +146,18 @@ function MyArea({ email }: { email: string }) {
           </h2>
           <MySituations />
         </section>
+        <button
+          type="button"
+          className={styles.signOutLink}
+          disabled={signOut.pending}
+          onClick={() => void signOut.run()}
+        >
+          התנתקות
+        </button>
+        {signOut.failed && (
+          <p role="alert">ההתנתקות לא הושלמה. אפשר לנסות שוב.</p>
+        )}
       </div>
     </>
   );
 }
-

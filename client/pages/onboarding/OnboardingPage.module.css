@@ -185,3 +185,24 @@
   padding: 0;
   color: var(--brand-ink);
 }
+
+/* Design (Jan 2): the device offer is a blue poster. The top bar turns
+   transparent with cream text and no logo; the step has no card around it. */
+.page.page.page:has([data-step="notifications"]) {
+  background: var(--brand-blue);
+}
+.page:has([data-step="notifications"]) .top.top {
+  background: transparent;
+  color: var(--brand-cream);
+}
+.page:has([data-step="notifications"]) .logo {
+  visibility: hidden;
+}
+.page:has([data-step="notifications"]) .top .back.back {
+  color: var(--brand-cream);
+}
+.step.step[data-step="notifications"] {
+  padding: 1.5rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  border: 0;
+  background: none;
+}

@@ -287,3 +287,25 @@
   gap: 0.625rem;
   margin-block-end: 1.6875rem;
 }
+
+/* Design (Jan 2, "פלואו מעודכן11"): the main button is a full-width blue
+   block; opening an account (or going back to sign in) is an underlined line
+   under it. Google stays a cream block. */
+.form.form.form .actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.25rem;
+}
+.form.form.form .actions button[type="submit"] {
+  inline-size: 100%;
+  background: var(--brand-blue) !important;
+  color: var(--brand-cream) !important;
+}
+.form.form.form .actions button[type="button"] {
+  align-self: center;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  background: none !important;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

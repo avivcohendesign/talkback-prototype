@@ -24,6 +24,13 @@
   })();
   // Demo: the first session is happening now, for the "עכשיו" tag.
   (function liveNow() {
+    // No Knesset sessions on Friday and Saturday: the demo then keeps the
+    // working days, so the day row never shows a weekend day.
+    var wd = new Date().toLocaleDateString("en-US", {
+      weekday: "short",
+      timeZone: "Asia/Jerusalem",
+    });
+    if (wd === "Fri" || wd === "Sat") return;
     var first = D.sessions
       .filter(function (x) {
         return !x.is_cancelled;
@@ -281,24 +288,33 @@
         items: [
           {
             id: "00000000-0000-4000-8000-0000000000a1",
+            type: "reminder_24h",
+            title: "מחר בוועדת הכלכלה",
+            body: "נשארו 24 שעות לכתוב טוקבק לפני הישיבה.",
+            url: "/sessions/5",
+            is_read: false,
+            created_at: new Date(Date.now() - 40 * 60e3).toISOString(),
+          },
+          {
+            id: "00000000-0000-4000-8000-0000000000a2",
             type: "entered_top5",
             title: "הנקודה שלך בין המובילות",
             body: "הנקודה שכתבת לוועדת הכספים נכנסה לחמש הראשונות.",
             url: "/sessions/2",
             is_read: false,
-            created_at: "2026-12-23T08:00:00Z",
+            created_at: new Date(Date.now() - 3 * 3600e3).toISOString(),
           },
           {
-            id: "00000000-0000-4000-8000-0000000000a2",
-            type: "reminder_24h",
-            title: "מחר בוועדת הכלכלה",
-            body: "נשארו 24 שעות לכתוב נקודה לפני הישיבה.",
-            url: "/sessions/5",
+            id: "00000000-0000-4000-8000-0000000000a3",
+            type: "report_locked",
+            title: "הדו״ח לוועדת החינוך נחתם",
+            body: "הדו״ח עם 5 הטוקבקים המובילים נשלח לוועדה לפני הישיבה.",
+            url: "/sessions/4/report",
             is_read: true,
-            created_at: "2026-12-22T08:00:00Z",
+            created_at: new Date(Date.now() - 3 * 86400e3).toISOString(),
           },
         ],
-        unread_count: 1,
+        unread_count: 2,
         has_more: false,
       });
     }

@@ -799,3 +799,144 @@
 .story[data-slide="2"] + .actions.actions.actions button + button {
   color: var(--brand-cream);
 }
+
+/* ---------- Design (Jan 2, "פלואו מעודכן11") ----------
+   The intro posters get a back arrow in the top corner (right in Hebrew),
+   opposite "דילוג", which is underlined. */
+.slideBack {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  inline-size: var(--target-size, 2.75rem);
+  block-size: var(--target-size, 2.75rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-cream);
+  cursor: pointer;
+}
+.slideBack:focus-visible {
+  outline: 3px solid var(--brand-cream);
+  outline-offset: 2px;
+}
+.story[data-slide] + .actions.actions.actions button + button {
+  color: var(--brand-cream);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* The device offer as a poster: blue page, one cream speech bubble with the
+   title, the bell and the text, the navy button and a quiet "אולי אחר כך". */
+[data-step="notifications"] {
+  color: var(--brand-ink);
+}
+[data-step="notifications"] .masthead.masthead,
+[data-step="notifications"] .reading.reading {
+  margin: 0;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+  border: 0;
+  box-shadow: none;
+}
+[data-step="notifications"] .masthead.masthead {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2.5rem 1.5rem 1rem;
+  clip-path: polygon(0 4%, 100% 0, 100% 100%, 0 100%);
+}
+[data-step="notifications"] .masthead.masthead::after {
+  content: none;
+}
+[data-step="notifications"] .masthead h1 {
+  margin: 0;
+  font: 900 3rem/1 var(--font-display);
+  color: var(--brand-ink);
+}
+[data-step="notifications"] .art.art {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  background: none;
+}
+[data-step="notifications"] .bell.bell {
+  background: none;
+  color: var(--brand-blue);
+}
+[data-step="notifications"] .bell.bell::after {
+  content: none;
+}
+[data-step="notifications"] .bell svg {
+  inline-size: 3.75rem;
+  block-size: 3.75rem;
+}
+[data-step="notifications"] .reading.reading {
+  position: relative;
+  gap: 0.75rem;
+  padding: 0.5rem 1.5rem 2rem;
+  font: 400 1.0625rem/1.45 var(--font-reading);
+}
+[data-step="notifications"] .reading.reading::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(100% - 1px);
+  inset-inline-start: 28%;
+  inline-size: 4.5rem;
+  block-size: 4rem;
+  background: var(--brand-cream);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+[data-step="notifications"] .hint {
+  color: var(--brand-ink);
+  opacity: 0.75;
+}
+[data-step="notifications"] > .actions.actions {
+  display: grid;
+  gap: 0.75rem;
+  margin-block-start: 5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+[data-step="notifications"] > .actions.actions button:first-of-type {
+  inline-size: 100%;
+  min-block-size: 3.375rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+  font: 700 1.0625rem/1 var(--font-reading);
+}
+[data-step="notifications"] > .actions.actions button + button {
+  justify-self: center;
+  border: 0;
+  background: none;
+  color: var(--brand-cream);
+  font: 700 1.0625rem/1 var(--font-reading);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+[data-step="notifications"] > .actions.actions > button:first-of-type {
+  justify-self: stretch;
+}
+[data-step="notifications"] > .actions.actions.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+[data-step="notifications"] > .actions.actions.actions > button:first-of-type {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+[data-step="notifications"] > .actions.actions.actions > button + button {
+  align-self: center;
+}
+[data-step="notifications"] .masthead.masthead .art.art {
+  justify-self: stretch;
+  justify-content: center;
+  inline-size: auto;
+  block-size: auto;
+  position: static;
+}

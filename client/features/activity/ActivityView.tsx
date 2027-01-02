@@ -137,41 +137,42 @@ function OpenSessions({ sessions }: { sessions: OpenSession[] }) {
 
 function OpenCard({ session, left }: { session: OpenSession; left: number }) {
   const locking = session.is_locking_pending || left <= 0;
+  const to = `/sessions/${session.session_id}`;
+  // Design (Jan 2, "פלואו מעודכן11"): the committee and the time left on one
+  // line, then a cream speech bubble with what it's about and what the reader
+  // did, then "מעבר לתגובה".
   return (
-    <Card className={styles.card}>
-      <p
-        className={cx(
-          styles.pill,
-          !locking && session.is_live_draft && styles.live,
-        )}
-      >
-        {locking
-          ? "בתהליך חתימה..."
-          : session.is_live_draft
-            ? "טיוטה חיה"
-            : "פתוחה להצבעה"}
+    <div className={styles.openItem}>
+      <p className={styles.openMeta}>
+        <strong>{session.committee_name}</strong>
+        <span className={locking ? undefined : styles.openLeft}>
+          {" · "}
+          {locking ? "בתהליך חתימה..." : `נשארו ${countdownText(left)}`}
+        </span>
       </p>
-      <CardTitle session={session} to={`/sessions/${session.session_id}`} />
-      <p className={styles.facts}>
-        <time dateTime={session.starts_at}>
-          {formatSessionDate(session.starts_at)}
-        </time>
-        {!locking && (
-          <span className={styles.countdown}>
-            נחתם בעוד {countdownText(left)}
-          </span>
-        )}
-        <strong>{involvementText(session)}</strong>
-      </p>
-      {/* Design (Dec 30, "פלואו מעודכן"): back to the session's talkbacks. */}
+      <div className={styles.bubble}>
+        <p className={styles.title}>
+          <Link to={to} className={styles.cardLink}>
+            {session.title ?? session.committee_name}
+          </Link>
+        </p>
+        <p className={styles.facts}>
+          <strong>{involvementText(session)}</strong>
+          {" · "}
+          <time dateTime={session.starts_at}>
+            {formatSessionDate(session.starts_at)}
+          </time>
+          {!locking && session.is_live_draft ? " · טיוטה חיה" : null}
+        </p>
+      </div>
       <Link
         className={styles.secondaryLink}
-        to={`/sessions/${session.session_id}`}
+        to={to}
         aria-label={`מעבר לתגובה: ${session.committee_name}`}
       >
         מעבר לתגובה
       </Link>
-    </Card>
+    </div>
   );
 }
 

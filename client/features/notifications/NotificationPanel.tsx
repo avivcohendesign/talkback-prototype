@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { NotificationSettingsCard } from "./NotificationSettingsCard";
 import { Button, Spinner } from "../../components";
+import { InterfaceIcon } from "../../components/InterfaceIcon";
 import { cx } from "../../lib/cx";
 import { useNow } from "../../lib/useNow";
 import { useNotifications, useMarkRead } from "./hooks";
@@ -51,9 +52,16 @@ export function NotificationPanel({
   return (
     <>
       {(pages?.[0]?.unread_count ?? 0) > 0 && (
-        <Button variant="ghost" size="sm" onClick={() => onRead("all")}>
-          סימון הכול כנקרא
-        </Button>
+        <>
+          <p className={styles.newCount}>
+            {pages![0]!.unread_count === 1
+              ? "חדשה אחת"
+              : `${pages![0]!.unread_count} חדשות`}
+          </p>
+          <Button variant="ghost" size="sm" onClick={() => onRead("all")}>
+            סימון הכול כנקרא
+          </Button>
+        </>
       )}
       <div className={styles.panel}>
         {push && <PushBanner {...push} />}
@@ -150,6 +158,33 @@ function PushBanner({ isEnabling, onEnable, onGuide }: PushActions) {
   return null;
 }
 
+/* Design (Jan 2, "פלואו מעודכן11"): the list comes in groups by time, each
+   notification a cream box with its icon, the time, the title, the text and
+   a link that says where it goes. */
+const ICON: Record<
+  NotificationItem["type"],
+  Parameters<typeof InterfaceIcon>[0]["name"]
+> = {
+  reminder_24h: "bell",
+  entered_top5: "talkbacks",
+  report_locked: "house",
+  weekly_digest: "calendar",
+};
+const ACTION: Record<NotificationItem["type"], string> = {
+  reminder_24h: "לכתוב טוקבק",
+  entered_top5: "מעבר לתגובה",
+  report_locked: "לדו״ח",
+  weekly_digest: "לישיבות השבוע",
+};
+const dayKey = (d: Date) =>
+  d.toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
+
+function groupOf(iso: string, now: Date): string {
+  const at = new Date(iso);
+  if (dayKey(at) === dayKey(now)) return "היום";
+  return now.getTime() - at.getTime() < 7 * 86_400_000 ? "השבוע" : "קודם";
+}
+
 function List({
   items,
   onRead,
@@ -160,31 +195,50 @@ function List({
   onClose?: () => void;
 }) {
   const now = useNow(60_000);
+  const groups = new Map<string, NotificationItem[]>();
+  for (const item of items) {
+    const name = groupOf(item.created_at, now);
+    groups.set(name, [...(groups.get(name) ?? []), item]);
+  }
   return (
-    <ul className={styles.list}>
-      {items.map((item) => (
-        <li key={item.id}>
-          <Link
-            to={item.url}
-            className={cx(styles.item, !item.is_read && styles.unread)}
-            data-type={item.type}
-            onClick={() => {
-              if (!item.is_read) onRead(item);
-              onClose?.();
-            }}
-          >
-            {!item.is_read && (
-              <span className={styles.unreadLabel}>לא נקראה</span>
-            )}
-            <strong>{item.title}</strong>
-            <span>{item.body}</span>
-            <time dateTime={item.created_at}>
-              {relativeTime(item.created_at, now)}
-            </time>
-          </Link>
-        </li>
+    <div className={styles.groups}>
+      {[...groups].map(([name, group]) => (
+        <section key={name} aria-label={name} className={styles.group}>
+          <h3>{name}</h3>
+          <ul className={styles.list}>
+            {group.map((item) => (
+              <li key={item.id}>
+                <Link
+                  to={item.url}
+                  className={cx(styles.item, !item.is_read && styles.unread)}
+                  data-type={item.type}
+                  onClick={() => {
+                    if (!item.is_read) onRead(item);
+                    onClose?.();
+                  }}
+                >
+                  <span className={styles.itemIcon} aria-hidden="true">
+                    <InterfaceIcon name={ICON[item.type]} />
+                    {!item.is_read && <span className={styles.dot} />}
+                  </span>
+                  <span className={styles.itemText}>
+                    {!item.is_read && (
+                      <span className={styles.unreadLabel}>לא נקראה</span>
+                    )}
+                    <time dateTime={item.created_at}>
+                      {relativeTime(item.created_at, now)}
+                    </time>
+                    <strong>{item.title}</strong>
+                    <span>{item.body}</span>
+                    <span className={styles.action}>{ACTION[item.type]}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))}
-    </ul>
+    </div>
   );
 }
 

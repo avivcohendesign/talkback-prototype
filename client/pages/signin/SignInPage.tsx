@@ -129,7 +129,7 @@ export default function SignInPage() {
               void run(signInWithGoogle);
             }}
           >
-            התחברות עם Google
+            {signup ? "המשך עם Google" : "התחברות עם Google"}
           </Button>
           {googleEnabled === false && (
             <p>התחברות עם Google עדיין אינה מופעלת.</p>
@@ -171,7 +171,7 @@ export default function SignInPage() {
                   loading={busy}
                   disabled={signup && !canSignUp}
                 >
-                  {signup ? "הרשמה" : "התחברות"}
+                  {signup ? "יצירת חשבון" : "התחברות"}
                 </Button>
                 {(canSignUp || signup) && (
                   <Button
@@ -180,7 +180,7 @@ export default function SignInPage() {
                     disabled={busy}
                     onClick={switchMode}
                   >
-                    {signup ? "חזרה להתחברות" : "פתיחת חשבון"}
+                    {signup ? "כבר יש לך חשבון? להתחברות" : "פתיחת חשבון"}
                   </Button>
                 )}
               </div>

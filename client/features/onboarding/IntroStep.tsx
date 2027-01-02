@@ -45,6 +45,24 @@ export function IntroStep({ onDone }: { onDone: () => void }) {
         aria-live="polite"
         aria-atomic="true"
       >
+        {/* Design (Jan 2): a back arrow in the top corner, opposite "דילוג".
+            It goes to the previous slide, or back from the first one. */}
+        <button
+          type="button"
+          className={styles.slideBack}
+          aria-label="חזרה"
+          onClick={() => (index > 0 ? go(index - 1) : history.back())}
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+            <path
+              d="M4 12h16M13 5l7 7-7 7"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="square"
+            />
+          </svg>
+        </button>
         {/* Design (Figma, Dec 29): each slide is a poster with one speech
             bubble. The Knesset mark sits by the tail on slides 1 and 3. */}
         {index === 2 && (
