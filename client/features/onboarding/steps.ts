@@ -5,7 +5,7 @@ import type {
   UpdatePreferencesInput,
 } from "@shared/schemas/preferences";
 import type { Topic } from "@shared/schemas/topics";
-import { MINE_FEED_PATH, safeReturnPath } from "../../lib/returnPath";
+import { safeReturnPath } from "../../lib/returnPath";
 import type { DevicePush } from "../notifications/push";
 import type { PushSheetView } from "../notifications/PushSheet";
 import { markShown, wasShown } from "./shown";
@@ -209,7 +209,9 @@ export function onboardingDestination(
   const path = safeReturnPath(from);
   if (path !== "/") return path;
   if (follows === undefined) return null;
-  return follows ? MINE_FEED_PATH : "/";
+  // Demo (Jan 2): the home screen has no "שלי" tab, so always all sessions.
+  void follows;
+  return "/";
 }
 
 /* === When the flow opens ================================================== */

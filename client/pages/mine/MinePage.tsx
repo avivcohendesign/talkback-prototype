@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { InterfaceIcon } from "../../components/InterfaceIcon";
 import { Button, Card } from "../../components";
 import { NotificationSettingsCard } from "../../features/notifications/NotificationSettingsCard";
@@ -70,6 +70,7 @@ export function Invitation({ from = "/mine" }: { from?: string }) {
  */
 function MyArea({ email }: { email: string }) {
   const signOut = useSignOut();
+  const navigate = useNavigate();
   const { hash } = useLocation();
   const [tab, setTab] = useState<"talkbacks" | "settings">(
     hash === "#settings" || hash === "#preferences" ? "settings" : "talkbacks",
@@ -150,7 +151,7 @@ function MyArea({ email }: { email: string }) {
           type="button"
           className={styles.signOutLink}
           disabled={signOut.pending}
-          onClick={() => void signOut.run()}
+          onClick={() => void signOut.run().then(() => navigate("/signin"))}
         >
           התנתקות
         </button>

@@ -111,7 +111,7 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
         sessionId={sessionId}
         onSubmit={() => setNotice("")}
         onPosted={(wasLast, body) => {
-          setNotice("ההצעה פורסמה.");
+          setNotice("הטוקבק פורסם.");
           // The form is gone, and the keyboard focus with it.
           if (wasLast) heading.current?.focus();
           setPublished(body);
@@ -122,10 +122,10 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
       </p>
       <QueryState
         query={query}
-        what="ההצעות"
+        what="הטוקבקים"
         isEmpty={({ talkbacks }) => talkbacks.length === 0}
         empty={
-          <EmptyPoster title="עוד אין כאן הצעות">
+          <EmptyPoster title="עוד אין כאן טוקבקים">
             אפשר להיות הראשונים לכתוב נקודה שחשוב שהוועדה תדון בה.
           </EmptyPoster>
         }
@@ -142,9 +142,9 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
           return (
             <>
               <p className={styles.meta}>
-                ההצעות מסודרות לפי מספר התומכים פחות מספר המתנגדים.
+                הטוקבקים מסודרים לפי מספר התומכים פחות מספר המתנגדים.
                 {voting === "open"
-                  ? " אפשר להצביע על הצעות של אחרים ולשנות את הבחירה. לחיצה נוספת על אותה בחירה מבטלת אותה."
+                  ? " אפשר להצביע על טוקבקים של אחרים ולשנות את הבחירה. לחיצה נוספת על אותה בחירה מבטלת אותה."
                   : null}
               </p>
               <div className={styles.zone}>
@@ -283,7 +283,7 @@ function TalkbackCard({
     // The promise, not mutate()'s onSuccess: this card is gone by then, and
     // that callback doesn't run after its component unmounts.
     remove.mutateAsync(talkback.id).then(
-      () => onRemoved("ההצעה נמחקה."),
+      () => onRemoved("הטוקבק נמחק."),
       () => {
         // Shown below from remove.isError.
       },
@@ -316,8 +316,8 @@ function TalkbackCard({
                 מחיקה
               </Button>
             }
-            title="למחוק את ההצעה?"
-            description="ההצעה וההצבעות עליה יימחקו, ואי אפשר לשחזר אותן."
+            title="למחוק את הטוקבק?"
+            description="הטוקבק וההצבעות עליו יימחקו, ואי אפשר לשחזר אותם."
             confirmLabel="מחיקה"
             cancelLabel="ביטול"
             destructive
@@ -332,13 +332,13 @@ function TalkbackCard({
         myVote={myVote}
         onStart={onStart}
         onVoted={onVoted}
-        onGone={() => onRemoved("ההצעה כבר לא קיימת.")}
+        onGone={() => onRemoved("הטוקבק כבר לא קיים.")}
       />
       {remove.isError ? (
         <p role="alert">
           {failureText(
             remove.error,
-            "לא הצלחנו למחוק את ההצעה. אפשר לנסות שוב.",
+            "לא הצלחנו למחוק את הטוקבק. אפשר לנסות שוב.",
           )}
         </p>
       ) : null}

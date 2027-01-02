@@ -30,7 +30,7 @@ import styles from "./TalkbackPanel.module.css";
 
 function leftText(left: number): string {
   return left === 1
-    ? "נשארה לך הצעה אחת לישיבה הזו."
+    ? "נשאר לך טוקבק אחד לישיבה הזו."
     : `נשארו לך ${left} הצעות לישיבה הזו.`;
 }
 
@@ -137,15 +137,15 @@ export function TalkbackComposer({
     return (
       <p>
         <Link to="/signin" state={{ from: `/sessions/${sessionId}` }}>
-          כדי לשלוח הצעה או להצביע יש להתחבר
+          כדי לכתוב טוקבק או להצביע יש להתחבר
         </Link>
       </p>
     );
   if (writing.state === "full")
     return (
       <p>
-        שלחת {MAX_TALKBACKS_PER_SESSION} הצעות לישיבה הזו, וזה המקסימום. אפשר
-        למחוק הצעה כדי לכתוב אחרת.
+        כתבת {MAX_TALKBACKS_PER_SESSION} טוקבקים לישיבה הזו, וזה המקסימום.
+        אפשר למחוק אחד מהם כדי לכתוב אחר.
       </p>
     );
   if (writing.state === "loading") {
@@ -155,7 +155,7 @@ export function TalkbackComposer({
     // try again. The draft is kept.
     if (writing.what === "mine")
       return (
-        <QueryState query={mine} what="ההצעות וההצבעות שלך">
+        <QueryState query={mine} what="הטוקבקים וההצבעות שלך">
           {() => null}
         </QueryState>
       );
@@ -257,7 +257,7 @@ export function TalkbackComposer({
           <p role="alert">
             {failureText(
               create.error,
-              "לא הצלחנו לפרסם את ההצעה. אפשר לנסות שוב.",
+              "לא הצלחנו לפרסם את הטוקבק. אפשר לנסות שוב.",
             )}
           </p>
         ) : null}

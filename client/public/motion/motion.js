@@ -556,7 +556,7 @@
   // A posted point closes the sheet.
   function watchPosted(node) {
     var t = (node.textContent || "").trim();
-    if (t === "ההצעה פורסמה." && backdrop) closeSheet(composer());
+    if ((t === "ההצעה פורסמה." || t === "הטוקבק פורסם.") && backdrop) closeSheet(composer());
   }
 
   // ---- 5. Touch: pull to refresh ---------------------

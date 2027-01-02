@@ -1185,11 +1185,14 @@
 [data-grid="jan2"].card.card.card .bottom .link::after {
   content: none;
 }
-[data-grid="jan2"].card.card.card:hover .title {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.15em;
-}
-[data-grid="jan2"].card.card.card[data-cancelled]:hover .title {
-  text-decoration: line-through;
+/* Only where there is a real pointer: on a phone a tap left it stuck. */
+@media (hover: hover) {
+  [data-grid="jan2"].card.card.card:hover .title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+  [data-grid="jan2"].card.card.card[data-cancelled]:hover .title {
+    text-decoration: line-through;
+  }
 }

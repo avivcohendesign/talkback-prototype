@@ -488,3 +488,23 @@
   inline-size: 6.5rem;
   opacity: 0.9;
 }
+
+/* Fixes (Jan 2): a cancelled session says so once (the coral strip), keeps the
+   card's explanation, and lists the talkbacks dimmed on white, without the
+   order pills. */
+.page:has([data-cancelled]) header [class*="badgeCancelled"] {
+  display: none;
+}
+[data-cancelled] .cancelNote p {
+  display: block !important;
+}
+[data-cancelled] [class*="_zone_"] {
+  background: none !important;
+  padding-block-start: 0.5rem !important;
+}
+[data-cancelled] [class*="_orders_"] {
+  display: none !important;
+}
+.flow[data-cancelled] section[class*="_participation_"] > div[class*="_zone_"][class*="_zone_"][class*="_zone_"] {
+  background: none !important;
+}

@@ -27,7 +27,7 @@ export function countdownText(milliseconds: number): string {
   if (days) {
     const left = counted(days, "יום", "יומיים", "ימים");
     if (!hours) return left;
-    return `${left} ו${hours > 2 ? "-" : ""}${counted(hours, "שעה", "שעתיים", "שעות")}`;
+    return `${left} ו${hours > 2 ? "־" : ""}${counted(hours, "שעה", "שעתיים", "שעות")}`;
   }
   return [hours, Math.floor((seconds % 3600) / 60), seconds % 60]
     .map((part) => String(part).padStart(2, "0"))
