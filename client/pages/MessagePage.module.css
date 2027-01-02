@@ -15,3 +15,57 @@
   font: 700 var(--text-base) var(--font-label);
   padding: var(--space-3);
 }
+
+/* Design (Jan 2, "עמודי שגיאה"). */
+.message.message.notFound {
+  display: grid;
+  justify-items: stretch;
+  gap: 1rem;
+  margin: 0;
+  padding: 5.5rem 1.25rem 2rem;
+  border: 0;
+  background: var(--brand-white, #fff);
+  color: var(--brand-ink);
+}
+.notFound .bubble {
+  position: relative;
+  justify-self: center;
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.75rem;
+  background: var(--brand-blue);
+  color: var(--brand-cream);
+  font: 900 4.5rem/1 var(--font-display);
+}
+.notFound .bubble::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(100% - 1px);
+  inset-inline-start: 1.25rem;
+  inline-size: 2.5rem;
+  block-size: 1.75rem;
+  background: var(--brand-blue);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.message.notFound h1 {
+  margin: 0;
+  color: var(--brand-ink);
+  font: 900 3rem/1 var(--font-display);
+}
+.notFound p:not(.bubble) {
+  margin: 0;
+  font: 400 1.0625rem/1.45 var(--font-reading);
+}
+.message.notFound a {
+  display: grid;
+  place-items: center;
+  min-block-size: 3.125rem;
+  margin-block-start: 0.75rem;
+  background: var(--brand-blue);
+  color: var(--brand-cream);
+  font: 700 1.0625rem/1 var(--font-reading);
+  text-decoration: none;
+}
+.message.message.notFound .bubble {
+  font: 900 4.5rem/1 var(--font-display) !important;
+  color: var(--brand-cream) !important;
+}

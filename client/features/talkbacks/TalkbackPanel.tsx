@@ -279,7 +279,11 @@ function TalkbackCard({
     <Card className={styles.suggestion} data-mine={isMine ? "" : undefined}>
       <div className={styles.cardHeader}>
         <p className={styles.author}>
-          {isMine ? "הטוקבק שלך" : "אזרח/ית"}
+          {/* Demo: the design names who wrote each talkback. */}
+          {isMine
+            ? "הטוקבק שלך: עומר, 33, ירושלים"
+            : ((talkback as { author_label?: string }).author_label ??
+              "אזרח/ית")}
           {isInReport ? " · כרגע בדו״ח" : null}
         </p>
         {isMine && !canDelete ? (

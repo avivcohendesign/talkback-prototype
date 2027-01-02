@@ -1070,3 +1070,19 @@ html .participation.participation.participation > [data-tb-sheet="closed"] {
 .counter.counter.counter > span {
   white-space: nowrap;
 }
+.cancel {
+  display: none;
+  justify-self: center;
+  min-block-size: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: 700 1.0625rem/1 var(--font-reading);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+:global(html.tb-motion) [data-tb-sheet="open"] .cancel {
+  display: block;
+}

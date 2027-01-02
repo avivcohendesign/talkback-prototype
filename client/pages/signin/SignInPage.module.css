@@ -309,3 +309,68 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* Design (Jan 2): the app's cream top bar, logo in the middle and the bell
+   and person icons on the left; under the main button, "שכחתי סיסמה" on the
+   right and "פתיחת חשבון" on the left, both underlined. */
+.appBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3.25rem;
+  background: var(--brand-cream);
+}
+.appBarLogo {
+  color: var(--brand-ink);
+  font: 900 2rem/1 var(--font-display);
+  text-decoration: none;
+}
+.appBarIcons {
+  position: absolute;
+  inset-inline-end: 1.25rem;
+  display: flex;
+  gap: 1.5rem;
+  color: var(--brand-ink);
+}
+.appBarIcons svg {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}
+.links {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.links:has(> :only-child) {
+  justify-content: center;
+}
+.form.form.form .textLink {
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0 !important;
+  background: none !important;
+  color: var(--brand-ink) !important;
+  font: 700 1.0625rem/1 var(--font-reading) !important;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.page.page.page > .appBar {
+  align-self: stretch;
+  justify-self: stretch;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+}
+.appBar .appBarLogo.appBarLogo {
+  font: 900 2rem/1 var(--font-display) !important;
+  color: var(--brand-ink) !important;
+  background: none !important;
+  padding: 0 !important;
+}
+.appBarIcons svg {
+  display: block;
+  inline-size: 1.375rem !important;
+  block-size: 1.375rem !important;
+}

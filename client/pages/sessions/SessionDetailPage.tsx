@@ -39,18 +39,40 @@ export default function SessionDetailPage() {
       <main className={styles.page}>
         <SessionHeader sessionId={id} part="banner" />
         <Status sessionId={id} />
-        <div className={styles.flow}>
-          <div className={styles.brief}>
-            <ExplanationPanel sessionId={id} part="about" />
-            <SessionHeader sessionId={id} part="agenda" />
-            <ExplanationPanel sessionId={id} part="points" />
-            <SourceLink sessionId={id} />
-          </div>
-          <Participants sessionId={id} />
-          <TalkbackPanel sessionId={id} />
-        </div>
+        <Flow sessionId={id} />
       </main>
     </SuggestionProvider>
+  );
+}
+
+function Flow({ sessionId: id }: { sessionId: number }) {
+  const { data: session } = useSession(id);
+  // Design (Jan 2): a cancelled session says so in a cream card, and shows the
+  // talkbacks that were written, dimmed, without the explanation.
+  if (session?.is_cancelled)
+    return (
+      <div className={styles.flow} data-cancelled="">
+        <section className={styles.cancelNote}>
+          <h2>הישיבה בוטלה, והדו״ח לא יישלח</h2>
+          <p>
+            הטוקבקים שנכתבו נשמרים כאן. אם הישיבה תיקבע מחדש, התאריך החדש יופיע
+            כאן והדו״ח יישלח לפני הישיבה החדשה.
+          </p>
+        </section>
+        <TalkbackPanel sessionId={id} />
+      </div>
+    );
+  return (
+    <div className={styles.flow}>
+      <div className={styles.brief}>
+        <ExplanationPanel sessionId={id} part="about" />
+        <SessionHeader sessionId={id} part="agenda" />
+        <ExplanationPanel sessionId={id} part="points" />
+        <SourceLink sessionId={id} />
+      </div>
+      <Participants sessionId={id} />
+      <TalkbackPanel sessionId={id} />
+    </div>
   );
 }
 

@@ -680,3 +680,19 @@
   transform: none;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12H4M11 5l-7 7 7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+/* Demo: the reader's own talkback in the history card. */
+.card.card.card.card:has(.mine) .title {
+  display: none;
+}
+.card.card.card.card .mine {
+  order: 4;
+  margin: 0.25rem 0 0;
+  font: 400 1.0625rem/1.45 var(--font-reading);
+}
+.card.card.card.card:has(.pill) .facts > span {
+  display: none;
+}
+/* Design: no filter above the history. */
+.chips.chips {
+  display: none;
+}

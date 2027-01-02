@@ -135,7 +135,17 @@ function OpenSessions({ sessions }: { sessions: OpenSession[] }) {
   );
 }
 
+/** Demo only: the reader's own talkback and where it stands (prototype/mock.js). */
+type Mine = {
+  my_body?: string;
+  my_support?: number;
+  my_oppose?: number;
+  my_rank?: number;
+  my_total?: number;
+};
+
 function OpenCard({ session, left }: { session: OpenSession; left: number }) {
+  const mine = session as OpenSession & Mine;
   const locking = session.is_locking_pending || left <= 0;
   const to = `/sessions/${session.session_id}`;
   // Design (Jan 2, "פלואו מעודכן11"): the committee and the time left on one
@@ -153,15 +163,24 @@ function OpenCard({ session, left }: { session: OpenSession; left: number }) {
       <div className={styles.bubble}>
         <p className={styles.title}>
           <Link to={to} className={styles.cardLink}>
-            {session.title ?? session.committee_name}
+            {mine.my_body ?? session.title ?? session.committee_name}
           </Link>
         </p>
         <p className={styles.facts}>
-          <strong>{involvementText(session)}</strong>
-          {" · "}
-          <time dateTime={session.starts_at}>
-            {formatSessionDate(session.starts_at)}
-          </time>
+          {mine.my_rank ? (
+            <strong>
+              {mine.my_support ?? 0} בעד · {mine.my_oppose ?? 0} נגד · מקום{" "}
+              {mine.my_rank} מתוך {mine.my_total}
+            </strong>
+          ) : (
+            <>
+              <strong>{involvementText(session)}</strong>
+              {" · "}
+              <time dateTime={session.starts_at}>
+                {formatSessionDate(session.starts_at)}
+              </time>
+            </>
+          )}
           {!locking && session.is_live_draft ? " · טיוטה חיה" : null}
         </p>
       </div>
@@ -268,13 +287,23 @@ function ReportHistory({
 }
 
 function HistoryCard({ item }: { item: HistoryItem }) {
+  const mine = item as HistoryItem & Mine;
   const locked = item.entry_type === "locked";
   const note = historyNote(item);
+  // Design (Jan 2): the mark, the committee with the date, and the reader's
+  // own talkback. Demo: "לא נכנסה הפעם · מקום 9 מתוך 40".
+  const pill =
+    locked && !isInReport(item) && mine.my_rank
+      ? `לא נכנסה הפעם · מקום ${mine.my_rank} מתוך ${mine.my_total}`
+      : isInReport(item)
+        ? "✓ הנקודה שלך נכנסה לדו״ח"
+        : historyPill(item);
   return (
     <Card className={cx(styles.card, !locked && styles.quiet)}>
       <p className={cx(styles.pill, isInReport(item) && styles.entered)}>
-        {historyPill(item)}
+        {pill}
       </p>
+      {mine.my_body ? <p className={styles.mine}>{mine.my_body}</p> : null}
       <CardTitle
         session={item}
         to={item.has_page ? `/sessions/${item.session_id}/report` : undefined}

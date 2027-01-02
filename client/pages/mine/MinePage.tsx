@@ -2,7 +2,9 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { InterfaceIcon } from "../../components/InterfaceIcon";
 import { Button, Card } from "../../components";
+import { NotificationSettingsCard } from "../../features/notifications/NotificationSettingsCard";
 import { MySituations } from "../../features/personalization/MySituations";
+import { useSituations } from "../../features/personalization/useSituations";
 import { PreferenceStrip } from "../../features/preferences/PreferenceStrip";
 import { useAuth } from "../../lib/auth";
 import { useSignOut } from "../../lib/useSignOut";
@@ -134,18 +136,16 @@ function MyArea({ email }: { email: string }) {
           </p>
           <p className={styles.row}>
             <span>סיסמה</span>
-            <span>••••••</span>
+            {/* Demo: the design's "שינוי". */}
+            <button type="button" className={styles.rowAction}>
+              שינוי
+            </button>
           </p>
         </section>
         <div id="preferences" tabIndex={-1}>
           <PreferenceStrip />
         </div>
-        <section aria-labelledby="my-settings" className={styles.settings}>
-          <h2 id="my-settings" className={styles.hidden}>
-            מה מתאר אותי
-          </h2>
-          <MySituations />
-        </section>
+        <Personal />
         <button
           type="button"
           className={styles.signOutLink}
@@ -159,5 +159,52 @@ function MyArea({ email }: { email: string }) {
         )}
       </div>
     </>
+  );
+}
+
+/**
+ * Design (Jan 2, "פלואו מעודכן11"): "התאמה אישית" is two rows with an arrow,
+ * "מה מתאר אותי · 2 נבחרו" and "התראות · פעילות". Each opens its settings
+ * under it.
+ */
+function Personal() {
+  const { chosen } = useSituations();
+  const [open, setOpen] = useState<"situations" | "notifications" | null>(null);
+  const toggle = (name: "situations" | "notifications") =>
+    setOpen(open === name ? null : name);
+  return (
+    <section aria-labelledby="my-settings" className={styles.account}>
+      <h2 id="my-settings">התאמה אישית</h2>
+      <button
+        type="button"
+        className={styles.row}
+        aria-expanded={open === "situations"}
+        onClick={() => toggle("situations")}
+      >
+        <span>מה מתאר אותי</span>
+        <span className={styles.rowAction}>
+          {chosen.length ? `${chosen.length} נבחרו` : "לבחירה"}
+        </span>
+      </button>
+      {open === "situations" && (
+        <div className={styles.rowPanel}>
+          <MySituations />
+        </div>
+      )}
+      <button
+        type="button"
+        className={styles.row}
+        aria-expanded={open === "notifications"}
+        onClick={() => toggle("notifications")}
+      >
+        <span>התראות</span>
+        <span className={styles.rowAction}>פעילות</span>
+      </button>
+      {open === "notifications" && (
+        <div className={styles.rowPanel}>
+          <NotificationSettingsCard />
+        </div>
+      )}
+    </section>
   );
 }

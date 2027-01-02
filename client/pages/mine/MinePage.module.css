@@ -732,3 +732,36 @@
   font: 700 1.0625rem/1 var(--font-reading);
   text-decoration: none;
 }
+/* Rows that open something: the value in bold with the arrow, as in Figma. */
+button.row.row {
+  inline-size: 100%;
+  border-inline: 0;
+  border-block-start: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: 400 1.0625rem/1.47 var(--font-reading);
+  text-align: start;
+  cursor: pointer;
+}
+.rowAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: 700 1.0625rem/1.2 var(--font-reading);
+  cursor: pointer;
+}
+.rowAction::after {
+  content: "‹";
+  font-size: 1.5rem;
+  line-height: 0.8;
+}
+.rowPanel {
+  padding-block: 0.75rem;
+}
+.rowPanel h2 {
+  display: none;
+}

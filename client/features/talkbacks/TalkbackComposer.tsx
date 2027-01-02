@@ -248,6 +248,10 @@ export function TalkbackComposer({
         <Button type="submit" loading={create.isPending} focusableWhenDisabled>
           פרסום הטוקבק
         </Button>
+        {/* Design: closes the sheet (client/public/motion). */}
+        <button type="button" className={styles.cancel} data-tb-cancel="">
+          ביטול
+        </button>
         {create.isError && !bodyError ? (
           <p role="alert">
             {failureText(

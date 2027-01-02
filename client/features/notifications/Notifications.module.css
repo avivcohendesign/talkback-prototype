@@ -677,3 +677,43 @@ button.settingsLink {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 12H4M11 5l-7 7 7 7' fill='none' stroke='black' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
   rotate: 0deg;
 }
+.itemMeta {
+  order: -1;
+  font: 700 0.9375rem/1.3 var(--font-reading);
+}
+.alert {
+  color: var(--brand-coral);
+}
+.popup .item.item .itemText strong.sessionTitle {
+  font:
+    500 1.875rem/1.1 "Talkback Frank",
+    "Frank Ruhl Libre",
+    serif;
+}
+/* Design (Jan 2): no notifications yet is a cream card with the bell. */
+.empty {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+  font: 400 1.0625rem/1.45 var(--font-reading);
+}
+.empty p {
+  margin: 0;
+}
+.emptyIcon {
+  color: var(--brand-blue);
+}
+.emptyIcon svg {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.emptyTitle.emptyTitle {
+  font: 700 1.375rem/1.2 var(--font-reading);
+}
+.popup .item.item .itemText strong.sessionTitle.sessionTitle {
+  font-size: 1.875rem !important;
+  font-weight: 500 !important;
+  line-height: 1.1 !important;
+}

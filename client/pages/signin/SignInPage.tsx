@@ -1,11 +1,12 @@
 import message from "../MessagePage.module.css";
 import { useState, type FormEvent } from "react";
-import { useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import { Button, Card, Field, Input, Separator } from "../../components";
+import { InterfaceIcon } from "../../components/InterfaceIcon";
 import { AfterSignIn } from "../../features/onboarding/AfterSignIn";
 import { useAuth } from "../../lib/auth";
 import { authErrorMessage, useAuthSettings } from "../../lib/authSettings";
-import { SUPABASE_ENABLED } from "../../lib/config";
+import { APP_NAME, SUPABASE_ENABLED } from "../../lib/config";
 import { safeReturnPath, saveReturnPath } from "../../lib/returnPath";
 import styles from "./SignInPage.module.css";
 
@@ -115,6 +116,16 @@ export default function SignInPage() {
 
   return (
     <main className={`editorial ${styles.page}`}>
+      {/* Design (Jan 2): the app's top bar sits above sign-in too. */}
+      <header className={styles.appBar}>
+        <span className={styles.appBarIcons} aria-hidden="true">
+          <InterfaceIcon name="person" />
+          <InterfaceIcon name="bell" />
+        </span>
+        <Link to="/" className={styles.appBarLogo}>
+          {APP_NAME}
+        </Link>
+      </header>
       <div className={styles.spread}>
         <h1 className={styles.title}>
           {signup ? "הרשמה לטוקבק" : "התחברות לטוקבק"}
@@ -173,16 +184,24 @@ export default function SignInPage() {
                 >
                   {signup ? "יצירת חשבון" : "התחברות"}
                 </Button>
-                {(canSignUp || signup) && (
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    disabled={busy}
-                    onClick={switchMode}
-                  >
-                    {signup ? "כבר יש לך חשבון? להתחברות" : "פתיחת חשבון"}
-                  </Button>
-                )}
+                <div className={styles.links}>
+                  {/* Demo: the design's "שכחתי סיסמה". */}
+                  {!signup && (
+                    <button type="button" className={styles.textLink}>
+                      שכחתי סיסמה
+                    </button>
+                  )}
+                  {(canSignUp || signup) && (
+                    <button
+                      type="button"
+                      className={styles.textLink}
+                      disabled={busy}
+                      onClick={switchMode}
+                    >
+                      {signup ? "כבר יש לך חשבון? להתחברות" : "פתיחת חשבון"}
+                    </button>
+                  )}
+                </div>
               </div>
               {!canSignUp && <p>הרשמה לחשבונות חדשים אינה זמינה כרגע.</p>}
             </form>

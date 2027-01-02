@@ -400,6 +400,13 @@
     },
     true,
   );
+  // Design (Jan 2): "ביטול" under the sheet's button closes it.
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-tb-cancel]");
+    if (!b || !backdrop) return;
+    e.preventDefault();
+    closeSheet(backdrop);
+  });
   // The banner's "לכתוב נקודה" opens the sheet straight away.
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[data-compose]");

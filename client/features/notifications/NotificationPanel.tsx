@@ -1,5 +1,4 @@
 import type { NotificationItem } from "@shared/schemas/notifications";
-import { EmptyPoster } from "../../pages/EmptyPoster";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { NotificationSettingsCard } from "./NotificationSettingsCard";
@@ -89,10 +88,16 @@ export function NotificationPanel({
           </div>
         ) : null}
         {pages && items.length === 0 && !query.isError ? (
-          <EmptyPoster title="אין התראות עדיין" tone="pink">
-            כאן יופיעו עדכונים כשדו״ח שהשתתפת בו ייחתם, כשנקודה שכתבת תיכנס ל-5
-            המובילות, ותזכורות לישיבות בנושאים שלך.
-          </EmptyPoster>
+          <div className={styles.empty}>
+            <span className={styles.emptyIcon} aria-hidden="true">
+              <InterfaceIcon name="bell" />
+            </span>
+            <p className={styles.emptyTitle}>אין התראות עדיין</p>
+            <p>
+              כשתכתבו טוקבק, נעדכן כאן כשהוא נכנס ל-5 המובילים, וכשהדו״ח נחתם
+              ונשלח לוועדה.
+            </p>
+          </div>
         ) : null}
         {items.length > 0 && (
           <List items={items} onRead={onRead} onClose={onClose} />
@@ -185,6 +190,44 @@ function groupOf(iso: string, now: Date): string {
   return now.getTime() - at.getTime() < 7 * 86_400_000 ? "השבוע" : "קודם";
 }
 
+/** Demo only: the session a notification is about (prototype/mock.js). */
+type Rich = NotificationItem & {
+  committee_name?: string;
+  detail?: string;
+  detail_alert?: boolean;
+  session_title?: string;
+};
+
+function ItemText({ item, now }: { item: Rich; now: Date }) {
+  return (
+    <span className={styles.itemText}>
+      {!item.is_read && <span className={styles.unreadLabel}>לא נקראה</span>}
+      {item.committee_name ? (
+        <span className={styles.itemMeta}>
+          {item.committee_name}
+          {item.detail ? (
+            <span className={item.detail_alert ? styles.alert : undefined}>
+              {" · "}
+              {item.detail}
+            </span>
+          ) : null}
+        </span>
+      ) : (
+        <time dateTime={item.created_at}>
+          {relativeTime(item.created_at, now)}
+        </time>
+      )}
+      {item.session_title ? (
+        <strong className={styles.sessionTitle}>{item.session_title}</strong>
+      ) : (
+        <strong>{item.title}</strong>
+      )}
+      <span>{item.body}</span>
+      <span className={styles.action}>{ACTION[item.type]}</span>
+    </span>
+  );
+}
+
 function List({
   items,
   onRead,
@@ -221,17 +264,7 @@ function List({
                     <InterfaceIcon name={ICON[item.type]} />
                     {!item.is_read && <span className={styles.dot} />}
                   </span>
-                  <span className={styles.itemText}>
-                    {!item.is_read && (
-                      <span className={styles.unreadLabel}>לא נקראה</span>
-                    )}
-                    <time dateTime={item.created_at}>
-                      {relativeTime(item.created_at, now)}
-                    </time>
-                    <strong>{item.title}</strong>
-                    <span>{item.body}</span>
-                    <span className={styles.action}>{ACTION[item.type]}</span>
-                  </span>
+                  <ItemText item={item as Rich} now={now} />
                 </Link>
               </li>
             ))}
