@@ -168,3 +168,9 @@
 @media (prefers-reduced-motion: reduce) {
   .disc .box[data-checked] { animation: none; }
 }
+/* Design (Jan 2): a chosen topic shows only its filled circle, no badge. */
+.disc .box,
+.disc .box[data-checked] {
+  opacity: 0 !important;
+  animation: none;
+}

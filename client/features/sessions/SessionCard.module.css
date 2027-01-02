@@ -1196,3 +1196,7 @@
     text-decoration: line-through;
   }
 }
+/* Design (Jan 2): the line under the days sits in the middle. */
+.dayInfo.dayInfo.dayInfo {
+  text-align: center;
+}
