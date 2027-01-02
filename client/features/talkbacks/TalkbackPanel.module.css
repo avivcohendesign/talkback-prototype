@@ -1086,3 +1086,91 @@ html .participation.participation.participation > [data-tb-sheet="closed"] {
 :global(html.tb-motion) [data-tb-sheet="open"] .cancel {
   display: block;
 }
+
+/* ---------- Design (Jan 2, "ועדות ותגובות חדש") ----------
+   "כתוב טוקבק!" is a navy button in the page, not a bar stuck to the bottom;
+   the talkbacks sit on a navy field that runs edge to edge, with three pills
+   at its top (the chosen one blue). */
+:global(html.tb-motion) .participation.participation.participation > [data-tb-sheet="closed"],
+.participation.participation.participation > p:has(> a[href$="/signin"]) {
+  position: relative;
+  inset: auto;
+  order: 0;
+  margin: 0.75rem 0 0 !important;
+}
+:global(html.tb-motion) .participation.participation.participation > [data-tb-sheet="closed"]::before {
+  content: "כתוב טוקבק!";
+  min-block-size: 3rem;
+  background: var(--brand-ink);
+  color: var(--brand-white, #fff);
+  font: 700 1.25rem/1.05 var(--font-reading) !important;
+}
+.participation.participation.participation > p > a[href$="/signin"] {
+  min-block-size: 3rem;
+  background: var(--brand-ink);
+}
+.participation.participation.participation > p > a[href$="/signin"]::before {
+  content: "כתוב טוקבק!";
+  font: 700 1.25rem/1.05 var(--font-reading) !important;
+}
+.zone {
+  order: 1;
+  margin: 0.75rem -0.625rem 0 !important;
+  padding: 1rem 0.75rem 2.5rem;
+  background: var(--brand-ink);
+}
+.zone .orders {
+  justify-content: flex-start;
+  gap: 0.6875rem;
+  margin: 0 0 1rem;
+}
+.zone .order {
+  min-block-size: 1.8125rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  background: var(--brand-cream);
+  color: var(--brand-ink);
+  font: 400 0.9375rem/1 var(--font-reading);
+}
+.zone .order[aria-pressed="true"] {
+  background: var(--brand-blue);
+  color: var(--brand-cream);
+}
+.zone .order:focus-visible {
+  outline-color: var(--brand-cream);
+}
+.participation.participation.participation > p[role="status"] {
+  order: 2;
+}
+.participation.participation.participation > .zone {
+  margin: 0.75rem -0.625rem 0 !important;
+  padding: 1rem 0.75rem 2.5rem !important;
+  background: var(--brand-ink) !important;
+}
+@media screen and (max-width: 61.999rem) {
+  .participation.participation.participation > .zone {
+    margin-inline: calc(50% - 50vw) !important;
+    padding-inline: 0.75rem !important;
+  }
+}
+.zone .orders.orders {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.zone .order.order {
+  flex: none;
+  white-space: nowrap;
+}
+@media screen and (max-width: 61.999rem) {
+  .participation.participation.participation > .zone {
+    inline-size: 100vw;
+    box-sizing: border-box;
+    margin-inline: calc((100vw - 100%) / -2) 0 !important;
+  }
+}
+@media screen and (max-width: 61.999rem) {
+  .participation.participation.participation > div.zone.zone {
+    margin-inline: calc((100vw - 100%) / -2) 0 !important;
+  }
+}

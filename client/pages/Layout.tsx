@@ -10,6 +10,7 @@ import {
 } from "react-router";
 import { Dialog, Spinner } from "../components";
 import { LoadingPoster } from "./LoadingPoster";
+import { OfflineNotice, PageErrorBoundary } from "./SystemMessage";
 import { NotificationBell } from "../features/notifications/NotificationBell";
 import { InstalledPushOffer } from "../features/onboarding/InstalledPushOffer";
 import { OnboardingRedirect } from "../features/onboarding/OnboardingRedirect";
@@ -52,7 +53,7 @@ export function Layout() {
             </Dialog.Close>
             <Navigation />
           </Dialog>
-          <BackButton />
+          <CommitteesLink />
           <Link to="/" className={styles.logo}>
             {APP_NAME}
           </Link>
@@ -73,6 +74,7 @@ export function Layout() {
         </div>
       </header>
       <div id="content" tabIndex={-1} className={styles.content}>
+        <BackButton />
         <LoadingPoster key={key} />
         <Suspense
           fallback={
@@ -81,8 +83,11 @@ export function Layout() {
             </main>
           }
         >
-          <Outlet />
+          <PageErrorBoundary resetKey={key}>
+            <Outlet />
+          </PageErrorBoundary>
         </Suspense>
+        <OfflineNotice />
       </div>
       {/* Design (Dec 30, "פלואו מעודכן"): no bottom tab bar. */}
       <footer className={styles.footer} data-print="hide">
@@ -93,32 +98,68 @@ export function Layout() {
   );
 }
 
+/** Screens where the person isn't inside the app yet. */
+const OUTSIDE = /^\/(signin|onboarding|auth)(\/|$)/;
+
 /**
- * Design (Dec 30): an arrow back to the previous screen, on every screen but
- * the home screen. A screen opened directly (nothing before it in this tab)
- * goes back to the home screen.
+ * Design (Jan 2, "פלואו מעודכן"): a building at the start of the header (the
+ * right side) leads to all the committees, on every screen inside the app.
+ */
+function CommitteesLink() {
+  const { pathname } = useLocation();
+  if (OUTSIDE.test(pathname)) return <span className={styles.startSlot} />;
+  return (
+    <NavLink
+      to="/committees"
+      end
+      className={styles.committees}
+      aria-label="כל הוועדות"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+        <path d="M12 1.2 23 7.4v2.2H1V7.4Z" fill="currentColor" />
+        <path
+          d="M2.6 11h3.2v8H2.6zm5 0h3.2v8H7.6zm5.6 0h3.2v8h-3.2zm5 0h3.2v8h-3.2zM1 20.4h22V23H1z"
+          fill="currentColor"
+        />
+      </svg>
+    </NavLink>
+  );
+}
+
+/**
+ * Design (Jan 2): an arrow back to the previous screen at the top of the page,
+ * under the header, on every screen but the home screen: cream on the blue
+ * banners, navy on a white top. A screen opened directly (nothing before it in
+ * this tab) goes back to the home screen.
  */
 function BackButton() {
   const navigate = useNavigate();
   const { pathname, key } = useLocation();
-  if (pathname === "/" || pathname === "") return null;
+  // Figma (Jan 2): the personal area has no back arrow; it is one tap away
+  // in the header.
+  if (
+    pathname === "/" ||
+    pathname === "" ||
+    OUTSIDE.test(pathname) ||
+    pathname.startsWith("/mine")
+  )
+    return null;
+  const onBanner = /^\/sessions\/\d+\/?$/.test(pathname);
   return (
     <button
       type="button"
       className={styles.back}
+      data-on={onBanner ? "banner" : "white"}
       aria-label="חזרה למסך הקודם"
       onClick={() => {
         if (key !== "default" && window.history.length > 1) void navigate(-1);
         else void navigate("/");
       }}
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
+      <svg aria-hidden="true" viewBox="0 0 190 155" width="20" height="16">
         <path
-          d="M4 12h16M13 5l7 7-7 7"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="square"
+          d="M190 79.737 107.903 0l.309 49.294L.137 33.491 0 103.719l113.108-5.945-17.217 56.868z"
+          fill="currentColor"
         />
       </svg>
     </button>

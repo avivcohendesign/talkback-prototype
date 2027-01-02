@@ -1,13 +1,16 @@
 import { parseKnessetId } from "@shared/knesset";
 import { reportLockAt } from "@shared/participation";
 import type { SessionDetail } from "@shared/schemas/sessions";
-import { useState } from "react";
-import { useParams } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { ExplanationPanel } from "../../features/explanations/ExplanationPanel";
 import { KnessetLink } from "../../features/explanations/ExplanationView";
 import { useSession } from "../../features/sessions/hooks";
 import { SessionHeader } from "../../features/sessions/SessionHeader";
-import { useSessionTalkbacks } from "../../features/talkbacks/hooks";
+import {
+  useMyParticipation,
+  useSessionTalkbacks,
+} from "../../features/talkbacks/hooks";
 import { SuggestionProvider } from "../../features/talkbacks/SuggestionProvider";
 import { TalkbackPanel } from "../../features/talkbacks/TalkbackPanel";
 import NotFoundPage from "../NotFoundPage";
@@ -32,6 +35,7 @@ import styles from "./SessionDetailPage.module.css";
  */
 export default function SessionDetailPage() {
   const id = parseKnessetId(useParams().id);
+  useComposeOnArrival();
   if (id === undefined) return <NotFoundPage />;
 
   return (
@@ -62,6 +66,12 @@ function Flow({ sessionId: id }: { sessionId: number }) {
         <TalkbackPanel sessionId={id} />
       </div>
     );
+  if (session?.report_status === "locked")
+    return (
+      <div className={styles.flow}>
+        <ReportSent sessionId={id} />
+      </div>
+    );
   return (
     <div className={styles.flow}>
       <div className={styles.brief}>
@@ -83,6 +93,13 @@ const TIME = new Intl.DateTimeFormat("he-IL", {
 });
 const DAY = new Intl.DateTimeFormat("he-IL", {
   weekday: "long",
+  timeZone: "Asia/Jerusalem",
+});
+const SENT = new Intl.DateTimeFormat("he-IL", {
+  day: "numeric",
+  month: "long",
+  hour: "2-digit",
+  minute: "2-digit",
   timeZone: "Asia/Jerusalem",
 });
 const dayKey = (d: Date) =>
@@ -129,6 +146,15 @@ function StatusView({ session, now }: { session: SessionDetail; now: number }) {
     );
   const lock = reportLockAt(session.starts_at);
   const left = lock.getTime() - now;
+  if (session.report_status === "locked")
+    return (
+      <p className={styles.status} data-tone="closed">
+        <span>✓ הדו״ח נשלח לוועדה</span>
+        <span className={styles.until}>
+          {SENT.format(new Date(lock))}
+        </span>
+      </p>
+    );
   if (session.report_status || left <= 0)
     return (
       <p className={styles.status} data-tone="closed">
@@ -155,8 +181,9 @@ function SourceLink({ sessionId }: { sessionId: number }) {
 }
 
 /**
- * Design: "84 · אזרחים הביעו את עמדתם לקראת הוועדה". In the demo the number is
- * the talkbacks plus every vote on them.
+ * Design (Jan 2, "ועדות ותגובות חדש"): one coral line, "84 משתמשים הביעו את
+ * דעתם לקראת הוועדה", above the "כתוב טוקבק!" button. In the demo the number
+ * is the talkbacks plus every vote on them.
  */
 function Participants({ sessionId }: { sessionId: number }) {
   const { data } = useSessionTalkbacks(sessionId);
@@ -167,9 +194,153 @@ function Participants({ sessionId }: { sessionId: number }) {
   );
   if (!count) return null;
   return (
-    <section className={styles.count} aria-label="השתתפות">
-      <p className={styles.number}>{count.toLocaleString("he")}</p>
-      <p>אזרחים הביעו את עמדתם לקראת הוועדה</p>
-    </section>
+    <p className={styles.countLine} aria-label="השתתפות">
+      {count.toLocaleString("he")} משתמשים הביעו את דעתם לקראת הוועדה
+    </p>
+  );
+}
+
+/**
+ * Design: a card's "לכתוב טוקבק" opens the session with the writing sheet
+ * already up. The sheet is the composer that motion.js turns into one.
+ */
+function useComposeOnArrival() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const wanted = Boolean((location.state as { compose?: boolean } | null)?.compose);
+  useEffect(() => {
+    if (!wanted) return;
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const bar = document.querySelector<HTMLElement>('[data-tb-sheet="closed"]');
+      tries += 1;
+      if (bar) {
+        bar.click();
+        window.clearInterval(timer);
+        void navigate(location.pathname, { replace: true, state: null });
+      } else if (tries > 40) window.clearInterval(timer);
+    }, 150);
+    return () => window.clearInterval(timer);
+  }, [wanted, location.pathname, navigate]);
+}
+
+/**
+ * Design (Jan 2, "עמוד ישיבה · הדו״ח נשלח"): once the report went out. A
+ * yellow poster if your point is in it (or where it ended up if not), the five
+ * points that were sent with yours in blue, what happens next, and the buttons
+ * to the full report and to share it.
+ */
+function ReportSent({ sessionId }: { sessionId: number }) {
+  const { data } = useSessionTalkbacks(sessionId);
+  const mine = useMyParticipation(sessionId);
+  if (!data) return null;
+  const ranked = [...data.talkbacks].sort((a, b) => b.score - a.score);
+  const top = ranked.slice(0, 5);
+  const myIds = mine.data?.talkback_ids ?? [];
+  const myRank = ranked.findIndex((t) => myIds.includes(t.id)) + 1;
+  const inReport = myRank > 0 && myRank <= 5;
+  return (
+    <>
+      {myRank > 0 ? (
+        <section className={styles.sentPoster} data-in={inReport ? "" : undefined}>
+          <svg aria-hidden="true" className={styles.sentConfetti} viewBox="0 0 160 190">
+            <path d="M30 24h26l-2 8H32z" fill="#fd5c57" transform="rotate(-20 43 28)" />
+            <path d="M84 30h10l-6 20h-8zm16 0h10l-6 20h-8z" fill="#21164a" transform="rotate(12 95 40)" />
+            <path d="M40 80l20 4-14 16z" fill="#3766e6" />
+            <path d="M112 72h20v12h-6l-3 5v-5h-11z" fill="#f2f0e8" />
+            <path d="M20 140h26l-2 8H22z" fill="#007c40" transform="rotate(30 33 144)" />
+            <path d="M120 150l20 4-14 16z" fill="#fd5c57" />
+          </svg>
+          <h2>
+            {inReport ? (
+              <>
+                הנקודה שלך
+                <br />
+                בדו״ח!
+              </>
+            ) : (
+              <>
+                הפעם היא
+                <br />
+                לא נכנסה
+              </>
+            )}
+          </h2>
+          <p>
+            {inReport
+              ? `נכנסת למקום ${myRank} מתוך ${ranked.length} טוקבקים, ונשלחת לחברי הוועדה לפני הדיון.`
+              : `הגעת למקום ${myRank} מתוך ${ranked.length}. חמש הנקודות עם הכי הרבה תמיכה נשלחו לוועדה, וכל קול שנתת נספר.`}
+          </p>
+        </section>
+      ) : null}
+      <section className={styles.sentDoc}>
+        <h2>מה נשלח לוועדה</h2>
+        <p className={styles.sentLead}>
+          {top.length === 5 ? "5 הנקודות" : "הנקודות"} שקיבלו הכי הרבה תמיכה,
+          מתוך {ranked.length.toLocaleString("he")} טוקבקים
+        </p>
+        <ol className={styles.sentList}>
+          {top.map((t, i) => {
+            const isMine = myIds.includes(t.id);
+            return (
+              <li key={t.id} data-mine={isMine ? "" : undefined}>
+                <span className={styles.sentRank}>{i + 1}</span>
+                <span className={styles.sentText}>
+                  <span>{t.body}</span>
+                  <small>
+                    {isMine
+                      ? "הטוקבק שלך"
+                      : ((t as { author_label?: string }).author_label ?? "אזרח/ית")}{" "}
+                    · {t.support_count.toLocaleString("he")} בעד
+                  </small>
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+      <section className={styles.sentNext}>
+        <h2>מה קורה עכשיו?</h2>
+        <p>
+          הדו״ח הועבר ליו״ר הוועדה ולחבריה לפני הדיון. כשיפורסם הפרוטוקול,
+          נשלח לך התראה.
+        </p>
+      </section>
+      <div className={styles.sentActions}>
+        <Link to={`/sessions/${sessionId}/report`} className={styles.sentButton}>
+          לדו״ח המלא
+        </Link>
+        <ShareReport sessionId={sessionId} />
+      </div>
+    </>
+  );
+}
+
+function ShareReport({ sessionId }: { sessionId: number }) {
+  const [done, setDone] = useState("");
+  return (
+    <>
+      <button
+        type="button"
+        className={styles.sentLink}
+        onClick={async () => {
+          const url = `${window.location.origin}${window.location.pathname.replace(/\/sessions\/.*/, "")}/sessions/${sessionId}/report`;
+          try {
+            if (navigator.share) await navigator.share({ title: "הדו״ח לוועדה", url });
+            else {
+              await navigator.clipboard.writeText(url);
+              setDone("הקישור לדו״ח הועתק.");
+            }
+          } catch {
+            // The share sheet was closed.
+          }
+        }}
+      >
+        שיתוף הדו״ח
+      </button>
+      <p role="status" className={styles.sentNote}>
+        {done}
+      </p>
+    </>
   );
 }

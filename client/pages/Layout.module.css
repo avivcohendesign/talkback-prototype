@@ -338,3 +338,54 @@
     display: none;
   }
 }
+
+/* ---------- Design (Jan 2, "פלואו מעודכן") ----------
+   The header: the committees building at the start (right), the logo in the
+   middle, the personal area and the bell at the end (left). The back arrow
+   leaves the header and sits at the top of the page, under it. */
+.committees,
+.startSlot {
+  grid-column: 1;
+  justify-self: start;
+}
+.committees {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  margin-inline-start: -0.625rem;
+  color: var(--brand-ink);
+}
+.committees[aria-current] {
+  color: var(--brand-green);
+}
+.committees:focus-visible {
+  outline: 3px solid var(--brand-ink);
+  outline-offset: -3px;
+}
+.content {
+  position: relative;
+}
+.back.back {
+  position: absolute;
+  z-index: 6;
+  inset-block-start: -0.125rem;
+  inset-inline-start: 0.375rem;
+  margin: 0;
+  color: var(--brand-cream);
+}
+.back.back[data-on="white"] {
+  color: var(--brand-ink);
+}
+.back.back:focus-visible {
+  outline-color: currentColor;
+}
+@media screen and (min-width: 62rem) {
+  .committees {
+    display: none;
+  }
+}
+/* The report page ends with its own navy strip. */
+.shell:has([data-report-page]) .footer {
+  display: none;
+}

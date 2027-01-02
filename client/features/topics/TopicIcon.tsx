@@ -24,10 +24,15 @@ export function TopicIcon({
 /** The drawing that the small icons use, where it isn't the big one's. */
 const feedArt: Partial<Record<Illustration, string>> = {
   education: "reading",
-  welfare: "equal",
+  welfare: "workers",
 };
 
 const smallArt = (name: Illustration) => feedArt[name] ?? name;
+
+/** The topic's drawing without its circle, for small navy icons in tags. */
+export function topicGlyph(id: string) {
+  return `${import.meta.env.BASE_URL}art/glyph/${smallArt(illustrationFor(id))}.svg`;
+}
 
 /**
  * A topic as a big circle, for choosing: grey until it is chosen, and then in

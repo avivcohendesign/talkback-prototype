@@ -1,0 +1,289 @@
+/* Design (Jan 2, "11ב · כל הוועדות" and "13ב · עמוד ועדה", פלואו מעודכן):
+   the committees' screens are green. A white row under the header holds the
+   back arrow (drawn by the layout), then the green banner with its tail. */
+.page {
+  padding-block: 2.6875rem 2.5rem;
+  background: var(--brand-white, #fff);
+  color: var(--brand-ink);
+}
+.banner {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  margin-block-end: 2.875rem;
+  padding: 1.875rem 1.5rem;
+  background: var(--brand-green);
+  color: var(--brand-cream);
+}
+.banner::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(100% - 1px);
+  inset-inline-end: 2.625rem;
+  inline-size: 3.125rem;
+  block-size: 2.875rem;
+  background: var(--brand-green);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.banner h1 {
+  margin: 0;
+  color: var(--brand-cream);
+  font: 900 2.75rem/0.95 var(--font-display);
+  text-wrap: balance;
+}
+.banner p {
+  margin: 0;
+  font: 400 1.0625rem/1.45 var(--font-reading);
+}
+.banner .kicker {
+  font: 700 0.9375rem/1.375rem var(--font-reading);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  padding-inline: 0.75rem;
+}
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Search */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-block-size: 3.25rem;
+  padding-inline: 1rem;
+  border: 1.5px solid var(--brand-ink);
+  background: var(--brand-white, #fff);
+}
+.search input {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: 400 1.0625rem/1.4 var(--font-reading);
+  outline: none;
+}
+.search input::placeholder {
+  color: var(--brand-ink);
+  opacity: 0.55;
+}
+.search:focus-within {
+  outline: 3px solid var(--brand-ink);
+  outline-offset: 2px;
+}
+.search svg {
+  flex: none;
+  color: var(--brand-ink);
+}
+
+/* Filter chips: one row that scrolls sideways */
+.chipsScroll {
+  margin: 1rem -0.75rem 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chipsScroll::-webkit-scrollbar {
+  display: none;
+}
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  inline-size: max-content;
+  padding-inline: 0.75rem;
+}
+.chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.125rem;
+  padding: 0 0.875rem;
+  border: 1.5px solid var(--brand-ink);
+  background: var(--brand-white, #fff);
+  color: var(--brand-ink);
+  font: 700 0.9375rem/1 var(--font-reading);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.chips button span {
+  font-weight: 400;
+  opacity: 0.6;
+}
+.chips button[aria-pressed="true"] {
+  background: var(--brand-ink);
+  color: var(--brand-cream);
+}
+.chips button[aria-pressed="true"] span {
+  opacity: 0.8;
+}
+.chips button:focus-visible {
+  outline: 3px solid var(--brand-ink);
+  outline-offset: 2px;
+}
+
+/* Groups and rows */
+.group {
+  margin-block-start: 1.875rem;
+}
+.group h2,
+.about h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0.75rem 0.75rem;
+  color: var(--brand-ink);
+  font: 700 1.375rem/1.2 var(--font-reading);
+}
+.group h2 span {
+  color: var(--brand-blue);
+  font: 700 0.9375rem/1 var(--font-reading);
+}
+.rows,
+.reports,
+.cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rows {
+  padding: 0.375rem 1.25rem;
+  background: var(--brand-cream);
+}
+.rows > li + li,
+.reports > li + li {
+  border-block-start: 1px solid color-mix(in srgb, var(--brand-ink) 15%, transparent);
+}
+.reports > li:last-child {
+  border-block-end: 1px solid color-mix(in srgb, var(--brand-ink) 15%, transparent);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 3rem;
+  padding-block: 1rem;
+  color: var(--brand-ink);
+  text-decoration: none;
+}
+.reports .row {
+  padding-inline: 0.75rem;
+}
+.rowText {
+  display: grid;
+  flex: 1;
+  gap: 0.125rem;
+}
+.rowText strong {
+  font: 700 1.0625rem/1.3 var(--font-reading);
+}
+.rowText span {
+  color: var(--brand-blue);
+  font: 400 0.9375rem/1.25rem var(--font-reading);
+}
+.reports .rowText span {
+  font-weight: 700;
+}
+.rowText span[data-none] {
+  color: var(--brand-ink);
+  opacity: 0.5;
+}
+.arrow {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 0.8125rem;
+  background: var(--brand-ink);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 155'%3E%3Cpath d='M0 79.737 82.097 0l-.309 49.294 108.075-15.803.137 70.228-113.108-5.945 17.217 56.868z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: translate 0.15s ease;
+}
+.row:hover .arrow,
+.row:focus-visible .arrow {
+  translate: -3px 0;
+}
+.row:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.row:focus-visible {
+  outline: 3px solid var(--brand-ink);
+  outline-offset: 2px;
+}
+.none {
+  margin: 2rem 0.75rem;
+  font: 400 1.0625rem/1.45 var(--font-reading);
+}
+
+/* The committee's page */
+.about {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline: 0;
+}
+.about h2 {
+  margin-block-end: 0;
+}
+.about p {
+  margin: 0 0.75rem;
+  font: 400 1.0625rem/1.45 var(--font-reading);
+}
+.about .facts {
+  color: var(--brand-blue);
+  font: 700 0.9375rem/1.375rem var(--font-reading);
+}
+.cards {
+  display: grid;
+  gap: 0.875rem;
+}
+.emptyPoster {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.625rem;
+  background: var(--brand-green);
+  color: var(--brand-cream);
+}
+.emptyPoster h3 {
+  margin: 0.5rem 0 0;
+  font: 900 2.75rem/0.95 var(--font-display);
+}
+.emptyPoster p {
+  margin: 0;
+  font: 400 1.0625rem/1.45 var(--font-reading);
+}
+/* Full-bleed banner; the title fonts win over the editorial defaults. */
+.page.page {
+  margin: 0;
+  padding-inline: 0;
+  max-inline-size: none;
+}
+.banner.banner {
+  margin-inline: 0;
+}
+.banner.banner h1 {
+  font: 900 2.75rem/0.95 var(--font-display) !important;
+  color: var(--brand-cream) !important;
+  max-inline-size: none;
+}
+.banner.banner::after {
+  inset-inline-end: auto;
+  inset-inline-start: 2.625rem;
+}
+.chips.chips button {
+  border: 1.5px solid var(--brand-ink) !important;
+  border-radius: 0;
+}
+.group.group h2,
+.about.about h2 {
+  font: 700 1.375rem/1.2 var(--font-reading) !important;
+  color: var(--brand-ink) !important;
+}
+.emptyPoster.emptyPoster h3 {
+  font: 900 2.75rem/0.95 var(--font-display) !important;
+  color: var(--brand-cream) !important;
+}

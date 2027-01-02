@@ -15,6 +15,7 @@ import { failureText } from "./errors";
 import { isSessionOpen } from "./isSessionOpen";
 import { useSuggestion } from "./suggestion";
 import { TalkbackComposer } from "./TalkbackComposer";
+import { PublishedPoster } from "./PublishedPoster";
 import { TalkbackVotes, type VotingState } from "./TalkbackVotes";
 import {
   useDeleteTalkback,
@@ -38,7 +39,7 @@ type Order = "interest" | "new" | "top";
 
 const ORDERS: { value: Order; label: string }[] = [
   { value: "interest", label: "יכול לעניין אותך" },
-  { value: "new", label: "הכי חדש" },
+  { value: "new", label: "תגובות חדשות" },
   { value: "top", label: "מובילות" },
 ];
 
@@ -79,6 +80,8 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
   // the order in which the talkbacks are shown.
   const [order, setOrder] = useState<Order>("interest");
   const { ask, sheet } = usePushPrompt();
+  // Design (Jan 2, "הטוקבק שלך פורסם"): a poster with confetti after posting.
+  const [published, setPublished] = useState<string | null>(null);
   const offerPush = (reason: PromptReason) => {
     if (session.data) void ask(reason, session.data.committee_name);
   };
@@ -107,11 +110,11 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
       <TalkbackComposer
         sessionId={sessionId}
         onSubmit={() => setNotice("")}
-        onPosted={(wasLast) => {
+        onPosted={(wasLast, body) => {
           setNotice("ההצעה פורסמה.");
           // The form is gone, and the keyboard focus with it.
           if (wasLast) heading.current?.focus();
-          offerPush("posted");
+          setPublished(body);
         }}
       />
       <p role="status" className={styles.notice}>
@@ -144,6 +147,7 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
                   ? " אפשר להצביע על הצעות של אחרים ולשנות את הבחירה. לחיצה נוספת על אותה בחירה מבטלת אותה."
                   : null}
               </p>
+              <div className={styles.zone}>
               <div
                 className={styles.orders}
                 role="group"
@@ -202,11 +206,22 @@ function TalkbackSection({ sessionId }: { sessionId: number }) {
                   </li>
                 ))}
               </ul>
+              </div>
             </>
           );
         }}
       </QueryState>
       {sheet}
+      {published !== null && session.data ? (
+        <PublishedPoster
+          committee={session.data.committee_name}
+          body={published}
+          onClose={() => {
+            setPublished(null);
+            offerPush("posted");
+          }}
+        />
+      ) : null}
     </section>
   );
 }

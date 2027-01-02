@@ -134,8 +134,5 @@
   background: none;
   color: var(--brand-ink);
 }
-.scroll:has(> [data-colour="blue"]) + .bar.bar .skip {
-  padding-inline: 1.5rem;
-  background: var(--brand-ink);
-  color: var(--brand-cream);
-}
+/* Figma (Jan 2): "דילוג" under the topics is plain navy text, as on the
+   second step. */

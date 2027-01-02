@@ -64,7 +64,7 @@ export function TalkbackComposer({
   sessionId: number;
   onSubmit: () => void;
   /** `wasLast`: this used up the session's limit, so the form is gone. */
-  onPosted: (wasLast: boolean) => void;
+  onPosted: (wasLast: boolean, body: string) => void;
 }) {
   const { writing, form } = useSuggestion();
   const mine = useMyParticipation(sessionId);
@@ -173,9 +173,10 @@ export function TalkbackComposer({
       { session_id: sessionId, body },
       {
         onSuccess: () => {
+          const posted = body.trim();
           setBody("");
           setOpening(null);
-          onPosted(left === 1);
+          onPosted(left === 1, posted);
         },
         onError: (error) => {
           if (error instanceof ApiRequestError && error.fields?.body)

@@ -4,6 +4,30 @@
 // by prototype/vite.config.ts.
 (function () {
   var D = window.__TALKBACK_DATA__;
+  // Demo (Jan 2, "פלואו מעודכן"): the nine topics of the topic screen, in its
+  // order. Sessions that pointed at a topic that is gone move to the nearest.
+  D.topics = [
+    ["economy", "יוקר המחיה"],
+    ["policing", "משטרה ופשיעה"],
+    ["housing", "דיור"],
+    ["education", "חינוך"],
+    ["justice", "משפט וממשל"],
+    ["health", "בריאות"],
+    ["security", "ביטחון וחוץ"],
+    ["military", 'צה"ל ומילואים'],
+    ["welfare", "עבודה ורווחה"],
+  ].map(function (t, i) {
+    return { id: t[0], name_he: t[1], sort_order: i };
+  });
+  var TOPIC_MOVE = { environment: "health" };
+  function retopic(ids) {
+    var out = [];
+    (ids || []).forEach(function (id) {
+      id = TOPIC_MOVE[id] || id;
+      if (out.indexOf(id) < 0) out.push(id);
+    });
+    return out;
+  }
   // Demo: the sample week always lies just ahead, so suggesting and voting are
   // open. Moves every session by whole weeks, keeping the weekdays.
   (function shiftWeek() {
@@ -91,7 +115,7 @@
       ],
       [
         4317,
-        ["security", "justice"],
+        ["security", "policing"],
         "היערכות כוחות ההצלה לרעידת אדמה",
         "האם המדינה מוכנה, ומה חסר בכוחות ההצלה ובמקלטים.",
       ],
@@ -139,7 +163,7 @@
       ],
       [
         4289,
-        ["security"],
+        ["military", "welfare"],
         "מצב המילואימניקים והסיוע לעסקים שלהם",
         "איזה סיוע מקבלים משרתי מילואים, ומה עוד חסר.",
       ],
@@ -187,7 +211,7 @@
       ],
       [
         4295,
-        ["security", "justice"],
+        ["policing", "justice"],
         "מיגור הפשיעה והאלימות בחברה הערבית",
         "מה המצב השנה, ואילו צעדים הממשלה מתכננת.",
       ],
@@ -210,7 +234,7 @@
     var start = Date.now();
     for (var d = 0; d < 14; d++) {
       var noon = start + d * 864e5;
-      if (weekday(noon) > 4) continue; // Friday and Saturday stay empty
+      if (weekday(noon) > 3) continue; // Thursday to Saturday stay empty
       var key = dayKey(noon);
       var have = D.sessions.filter(function (x) {
         return dayKey(x.starts_at) === key;
@@ -248,6 +272,15 @@
         );
       }
     }
+    // Demo (Jan 2, "אין ישיבות היום"): Thursdays have no sessions, so the
+    // empty day can be seen. Thursday's sessions move to Wednesday, except
+    // one happening right now.
+    D.sessions.forEach(function (x) {
+      x.topic_ids = retopic(x.topic_ids);
+      var t = Date.parse(x.starts_at);
+      if (weekday(t) === 4 && Math.abs(t - Date.now()) > 3 * 3600e3)
+        x.starts_at = new Date(t - 864e5).toISOString();
+    });
     D.sessions.sort(function (a, b) {
       return Date.parse(a.starts_at) - Date.parse(b.starts_at);
     });
@@ -280,6 +313,52 @@
   var MINE = {}; // session id -> my suggestion ids
   var ADDED = {}; // session id -> my suggestions
   var made = 0;
+  // Demo (Jan 2, "עמוד ישיבה · הדו״ח נשלח"): session 6 already happened and
+  // its report went out, with the demo user's point third.
+  (function sentReport() {
+    var s6 = D.sessions.filter(function (x) {
+      return x.id === 6;
+    })[0];
+    if (!s6) return;
+    // The last Sunday to Wednesday before today, at 10:00 Israel time.
+    var back = new Date(Date.now() - 864e5);
+    while (
+      ["Sun", "Mon", "Tue", "Wed"].indexOf(
+        back.toLocaleDateString("en-US", {
+          weekday: "short",
+          timeZone: "Asia/Jerusalem",
+        }),
+      ) < 0
+    )
+      back = new Date(back.getTime() - 864e5);
+    var day = back.toLocaleDateString("en-CA", { timeZone: "Asia/Jerusalem" });
+    s6.starts_at = new Date(day + "T08:00:00Z").toISOString();
+    s6.is_cancelled = false;
+    s6.report_status = "locked";
+    var top = D.talkbacks
+      .map(function (t) {
+        return t.support - t.oppose;
+      })
+      .sort(function (a, b) {
+        return b - a;
+      });
+    var id = "00000000-0000-4000-9000-000006000900";
+    ADDED[6] = [
+      {
+        id: id,
+        session_id: 6,
+        body: "שהכלים יהיו זמינים גם בערבית ובאמהרית, לא רק בעברית.",
+        support_count: Math.max(1, (top[2] || 10) + 1),
+        oppose_count: 1,
+        unsure_count: 0,
+        score: 0,
+        created_at: new Date(Date.now() - 4 * 864e5).toISOString(),
+      },
+    ];
+    // Third: a little below the second, a little above the third.
+    ADDED[6][0].support_count = Math.round(((top[1] || 20) + (top[2] || 10)) / 2) + 1;
+    MINE[6] = [id];
+  })();
   var pad = function (n) {
     return ("000000" + n).slice(-6);
   };
@@ -294,6 +373,50 @@
     if (v === "unsure") r.unsure_count += 1;
     r.score = r.support_count - r.oppose_count;
     return r;
+  }
+  // Demo (Jan 2, עמוד ועדה): what the committee deals with, and the reports
+  // the public sent it. Not from the Knesset: made up for the prototype.
+  var ABOUT = {
+    "ועדת הכספים":
+      "הוועדה דנה בתקציב המדינה, במסים ובמדיניות הכלכלית, ומאשרת את ההעברות בין סעיפי התקציב.",
+    "ועדת הכלכלה":
+      "הוועדה עוסקת במחירים, בתחבורה, בתקשורת ובתחרות במשק, ומפקחת על הרגולטורים בתחומים האלה.",
+    "ועדת החינוך התרבות והספורט":
+      "הוועדה עוסקת במערכת החינוך, בהשכלה הגבוהה, בתרבות ובספורט, ומפקחת על משרד החינוך.",
+    "ועדת העבודה והרווחה":
+      "הוועדה עוסקת בזכויות עובדים, בביטוח הלאומי ובשירותי הרווחה, ומפקחת על המשרדים שאחראים עליהם.",
+    "ועדת הבריאות":
+      "הוועדה עוסקת במערכת הבריאות, בקופות החולים ובבתי החולים, ומפקחת על משרד הבריאות.",
+    "ועדת המדע והטכנולוגיה":
+      "הוועדה עוסקת במחקר ופיתוח, בתשתיות תקשורת ובחדשנות טכנולוגית, ומפקחת על הגופים הממשלתיים שאחראים עליהם.",
+    "ועדת החוקה, חוק ומשפט":
+      "הוועדה דנה בחוקי יסוד, במערכת המשפט ובזכויות האדם, ומכינה הצעות חוק בתחומים האלה.",
+    "ועדת הפנים והגנת הסביבה":
+      "הוועדה עוסקת בשלטון המקומי, בתכנון ובנייה ובאיכות הסביבה.",
+  };
+  var REPORTS = [
+    "רגולציה על שימוש בבינה מלאכותית",
+    "הרחבת הסיבים האופטיים לפריפריה",
+    "תקציב הרשות לחדשנות",
+    "קיצור התורים במרפאות",
+    "הנגשת שירותי הממשלה בשפות נוספות",
+  ];
+  function committeeExtras(c) {
+    var n = c.id % 3;
+    return {
+      about_he:
+        ABOUT[c.name] ||
+        "הוועדה דנה בהצעות חוק ובנושאים שבתחום האחריות שלה, ומפקחת על משרדי הממשלה שאחראים עליהם.",
+      reports: [0, 1, 2].slice(0, 3 - (c.id % 2)).map(function (k) {
+        var d = new Date(Date.now() - (k + 1) * (9 + n) * 864e5);
+        return {
+          title: REPORTS[(c.id + k) % REPORTS.length],
+          date: d.toISOString().slice(0, 10),
+          points: 5,
+          session_id: 6,
+        };
+      }),
+    };
   }
   function json(v, s) {
     return new Response(JSON.stringify(v), {
@@ -615,7 +738,7 @@
       })[0];
       return Promise.resolve(
         c
-          ? json(c)
+          ? json(Object.assign({}, c, committeeExtras(c)))
           : json({ error: { code: "not_found", message: "לא נמצא" } }, 404),
       );
     }

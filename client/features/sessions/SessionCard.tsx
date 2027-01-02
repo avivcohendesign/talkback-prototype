@@ -5,6 +5,8 @@ import { israelToday, ISRAEL_TIME_ZONE } from "@shared/knesset";
 import type { SessionListItem } from "@shared/schemas/sessions";
 import type { Topic } from "@shared/schemas/topics";
 import { Link } from "react-router";
+import { topicGlyph } from "../topics/TopicIcon";
+import type { CSSProperties } from "react";
 import { Card } from "../../components";
 import { useAuth } from "../../lib/auth";
 import { usePreferences } from "../preferences/hooks";
@@ -19,6 +21,8 @@ type SessionCardProps = {
   session: SessionListItem;
   asOf: number;
   topics?: Topic[];
+  /** On a committee's page: the day and date instead of the committee. */
+  dateLine?: boolean;
 };
 
 const HOUR = 3_600_000;
@@ -238,7 +242,19 @@ export function SessionList({
               ))}
             </ul>
           ) : (
-            <p className={styles.dayEmpty}>אין ישיבות להצגה ביום הזה.</p>
+            <EmptyDay
+              date={current}
+              today={today}
+              next={order.find((key) => key > current && days.has(key))}
+              rows={days}
+              asOf={asOf}
+              topics={topics}
+              onPick={(key) => {
+                setDir("next");
+                setPicked(key);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
           )}
         </section>
       </div>
@@ -289,7 +305,14 @@ function DayInfo({ date, rows }: { date: string; rows: SessionListItem[] }) {
           (row.topic_ids ?? []).some((id) => prefs.topic_ids.includes(id)),
       ).length
     : 0;
-  const count = rows.length === 1 ? "ישיבה אחת" : `${rows.length} ישיבות`;
+  const count =
+    rows.length === 0
+      ? date === israelToday(new Date())
+        ? "אין ישיבות היום"
+        : "אין ישיבות"
+      : rows.length === 1
+        ? "ישיבה אחת"
+        : `${rows.length} ישיבות`;
   return (
     <p className={styles.dayInfo}>
       <time dateTime={date}>
@@ -308,6 +331,10 @@ function DayInfo({ date, rows }: { date: string; rows: SessionListItem[] }) {
     </p>
   );
 }
+const shortWeekday = new Intl.DateTimeFormat("he-IL", {
+  weekday: "short",
+  timeZone: ISRAEL_TIME_ZONE,
+});
 const weekdayLong = new Intl.DateTimeFormat("he-IL", {
   weekday: "long",
   timeZone: ISRAEL_TIME_ZONE,
@@ -324,18 +351,24 @@ const clock = new Intl.DateTimeFormat("he-IL", {
   timeZone: ISRAEL_TIME_ZONE,
 });
 
-/** Hours left to respond, as the Figma says it: "נשארו 18 שעות להגיב". */
-function respondText(ms: number) {
-  return leftText(ms).replace("להצביע", "להגיב");
+/** Design (Jan 2): the short form on the card, "נשארו 5 שעות". */
+function leftShort(ms: number) {
+  return leftText(ms).replace(" להצביע", "");
 }
 
 /**
- * Design (Dec 30, "פלואו מעודכן"): a cream card. The committee and the time,
- * the topics as outlined pills, the first agenda item as the title, and at
- * the bottom how long is left, how many talkbacks, and an arrow into the
- * session. A cancelled session is grey with its title crossed out.
+ * Design (Jan 2, "פלואו מעודכן", דף ראשי): a cream card on one grid. The
+ * committee and the time on the right of the first line, how long is left (or
+ * that it was cancelled) on the left in coral; the topics as outlined pills
+ * with their icon; the first agenda item as the title; at the bottom the
+ * number of talkbacks and "לכתוב טוקבק". The whole card opens the session.
  */
-export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
+export function SessionCard({
+  session,
+  asOf,
+  topics = [],
+  dateLine = false,
+}: SessionCardProps) {
   const updated =
     session.change_state === "updated" && asOf < Date.parse(session.starts_at);
   const date = formatSessionDate(session.starts_at);
@@ -349,7 +382,11 @@ export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
   // The demo's sample sessions carry a count of their own; otherwise the list.
   const listed = useSessionTalkbacks(session.id).data?.talkbacks.length;
   const talkbacks =
-    (session as { talkback_count?: number }).talkback_count ?? listed;
+    (session as { talkback_count?: number }).talkback_count ?? listed ?? 0;
+  const at = new Date(session.starts_at);
+  const heading = dateLine
+    ? `${shortWeekday.format(at)} · ${shortDate.format(at).replace(".", "/")} · `
+    : `${session.committee_name} / `;
 
   return (
     <Card
@@ -357,11 +394,12 @@ export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
       padding="none"
       className={styles.card}
       data-cancelled={session.is_cancelled || undefined}
+      data-grid="jan2"
     >
       <div className={styles.content}>
         <p className={styles.top}>
           <span>
-            {session.committee_name} ·{" "}
+            {heading}
             <time dateTime={session.starts_at} aria-label={date}>
               {clock.format(new Date(session.starts_at))}
             </time>
@@ -370,24 +408,31 @@ export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
             <strong className={styles.cancelled}>הישיבה בוטלה</strong>
           ) : updated ? (
             <strong className={styles.updated}>עודכנה</strong>
+          ) : open ? (
+            <strong className={styles.leftShort}>{leftShort(left)}</strong>
           ) : null}
         </p>
         {labels.length > 0 && (
           <ul className={styles.chips} aria-label="נושאים">
             {labels.map((topic) => (
-              <li key={topic.id}>{topic.name_he}</li>
+              <li key={topic.id}>
+                {topic.name_he}
+                <i
+                  aria-hidden="true"
+                  className={styles.glyph}
+                  style={{ "--glyph": `url(${topicGlyph(topic.id)})` } as CSSProperties}
+                />
+              </li>
             ))}
           </ul>
         )}
         <h2 className={styles.title}>{first?.name ?? "סדר היום טרם פורסם."}</h2>
         <div className={styles.bottom}>
-          {open ? <span className={styles.left}>{respondText(left)}</span> : null}
-          {talkbacks ? (
-            <span className={styles.talkbacks}>
-              <span aria-hidden="true" className={styles.bubble} />+
-              {talkbacks.toLocaleString("he")} טוקבקים
-            </span>
-          ) : null}
+          <span className={styles.talkbacks}>
+            {talkbacks
+              ? `${talkbacks.toLocaleString("he")} טוקבקים`
+              : "עוד אין טוקבקים"}
+          </span>
           {session.report_status === "locked" && (
             <Link
               className={styles.report}
@@ -400,12 +445,108 @@ export function SessionCard({ session, asOf, topics = [] }: SessionCardProps) {
           <Link
             className={styles.link}
             to={`/sessions/${session.id}`}
-            aria-label={`לפרטי הישיבה של ${session.committee_name}, ${date}`}
+            state={open ? { compose: true } : undefined}
+            aria-label={`${open ? "לכתוב טוקבק" : "לפרטי הישיבה"}: ${session.committee_name}, ${date}`}
           >
             <img src="/art/arrow.svg" alt="" />
+            <span aria-hidden="true">{open ? "לכתוב טוקבק" : "לפרטי הישיבה"}</span>
           </Link>
         </div>
       </div>
     </Card>
+  );
+}
+
+/**
+ * Design (Jan 2, "השבוע בכנסת · אין ישיבות היום"): a day with no sessions.
+ * A blue poster with quiet speech bubbles, then the first sessions of the
+ * next day that has any, and a button to that day.
+ */
+function EmptyDay({
+  date,
+  today,
+  next,
+  rows,
+  asOf,
+  topics,
+  onPick,
+}: {
+  date: string;
+  today: string;
+  next: string | undefined;
+  rows: Map<string, SessionListItem[]>;
+  asOf: number;
+  topics?: Topic[];
+  onPick: (date: string) => void;
+}) {
+  const isToday = date === today;
+  const nextAt = next ? dayAt(next) : undefined;
+  const tomorrow = new Date(dayAt(date).getTime() + 86_400_000)
+    .toISOString()
+    .slice(0, 10);
+  const weekday = nextAt ? weekdayLong.format(nextAt) : "";
+  const when = next
+    ? next === tomorrow
+      ? `מחר, ב${weekday}`
+      : `ב${weekday}`
+    : "";
+  const upcoming = next ? (rows.get(next) ?? []).slice(0, 2) : [];
+  return (
+    <div className={styles.emptyDay}>
+      <section className={styles.emptyPoster}>
+        <svg
+          aria-hidden="true"
+          className={styles.emptyArt}
+          viewBox="0 0 317 104"
+          width="317"
+          height="104"
+        >
+          <path d="M71 12h46v28H91L81 52l2-12H71z" fill="#21164a" />
+          <path d="M131 34h70v42h-26l16 18-30-18h-30z" fill="#fcd37b" />
+          <path d="M197 0h120v70h-68l-26 26 6-26h-32z" fill="#f2f0e8" />
+          <circle cx="238" cy="36" r="6" fill="#21164a" />
+          <circle cx="257" cy="36" r="6" fill="#21164a" />
+          <circle cx="276" cy="36" r="6" fill="#21164a" />
+        </svg>
+        <h2>
+          <span>אין ישיבות</span>
+          <span className={styles.emptyWhen}>
+            {isToday ? "היום" : "ביום הזה"}
+          </span>
+        </h2>
+        <p>
+          {isToday
+            ? "אין ישיבות ועדה שמתוכננות להיום."
+            : "אין ישיבות ועדה שמתוכננות ליום הזה."}
+          {when ? ` הישיבות הבאות מתחילות ${when}.` : ""}
+        </p>
+      </section>
+      {next && upcoming.length > 0 ? (
+        <>
+          <div className={styles.emptyHead}>
+            <h3>
+              מחכות לך {next === tomorrow ? "מחר" : `ב${weekday}`}
+            </h3>
+            <button type="button" onClick={() => onPick(next)}>
+              לכל הישיבות של {next === tomorrow ? "מחר" : weekday}
+            </button>
+          </div>
+          <ul className={styles.list}>
+            {upcoming.map((session) => (
+              <li key={session.id}>
+                <SessionCard session={session} asOf={asOf} topics={topics} />
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className={styles.emptyButton}
+            onClick={() => onPick(next)}
+          >
+            לישיבות של {weekday}
+          </button>
+        </>
+      ) : null}
+    </div>
   );
 }
