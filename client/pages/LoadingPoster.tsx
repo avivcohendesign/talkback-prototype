@@ -1,4 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
+import { useLocation } from "react-router";
 import { PosterBubbles } from "./PosterBubbles";
 import styles from "./LoadingPoster.module.css";
 
@@ -405,8 +406,30 @@ const POSTERS = [
 ];
 
 /** Mounted with a fresh `key` on every arrival, so the pick is new each time. */
+/** The part of the app a path belongs to, for showing the poster once. */
+function sectionOf(pathname: string) {
+  const first = pathname.split("/").filter(Boolean)[0] ?? "";
+  return first || "home";
+}
+
+/**
+ * Design (Jan 2): the big poster only the first time each part of the app
+ * (home, sessions, committees, personal area…) opens in this tab. After that
+ * screens change without it.
+ */
 export function LoadingPoster() {
-  const [pick] = useState(() => Math.floor(Math.random() * POSTERS.length));
+  const { pathname } = useLocation();
+  const [pick] = useState(() => {
+    const key = `tb-poster:${sectionOf(pathname)}`;
+    try {
+      if (sessionStorage.getItem(key)) return -1;
+      sessionStorage.setItem(key, "1");
+    } catch {
+      // Storage blocked: show it.
+    }
+    return Math.floor(Math.random() * POSTERS.length);
+  });
+  if (pick < 0) return null;
   const Pick = POSTERS[pick];
   return <Pick />;
 }

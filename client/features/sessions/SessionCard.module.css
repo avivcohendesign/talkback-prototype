@@ -1177,3 +1177,19 @@
 .emptyPoster.emptyPoster h2 .emptyWhen {
   color: var(--brand-yellow);
 }
+/* The whole card opens the session (a click handler), so the link is only
+   as big as its words. */
+[data-grid="jan2"].card.card.card {
+  cursor: pointer;
+}
+[data-grid="jan2"].card.card.card .bottom .link::after {
+  content: none;
+}
+[data-grid="jan2"].card.card.card:hover .title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+[data-grid="jan2"].card.card.card[data-cancelled]:hover .title {
+  text-decoration: line-through;
+}

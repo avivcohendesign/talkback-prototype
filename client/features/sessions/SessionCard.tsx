@@ -4,7 +4,7 @@ import { ILLUSTRATION_COLOR } from "../topics/colors";
 import { israelToday, ISRAEL_TIME_ZONE } from "@shared/knesset";
 import type { SessionListItem } from "@shared/schemas/sessions";
 import type { Topic } from "@shared/schemas/topics";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { topicGlyph } from "../topics/TopicIcon";
 import type { CSSProperties } from "react";
 import { Card } from "../../components";
@@ -384,6 +384,7 @@ export function SessionCard({
   const talkbacks =
     (session as { talkback_count?: number }).talkback_count ?? listed ?? 0;
   const at = new Date(session.starts_at);
+  const navigate = useNavigate();
   const heading = dateLine
     ? `${shortWeekday.format(at)} · ${shortDate.format(at).replace(".", "/")} · `
     : `${session.committee_name} / `;
@@ -395,6 +396,13 @@ export function SessionCard({
       className={styles.card}
       data-cancelled={session.is_cancelled || undefined}
       data-grid="jan2"
+      onClick={(event) => {
+        // Anywhere on the card opens the session; the links inside keep
+        // their own target ("לכתוב טוקבק" opens it with the sheet up).
+        if ((event.target as HTMLElement).closest("a")) return;
+        if (window.getSelection()?.toString()) return;
+        void navigate(`/sessions/${session.id}`);
+      }}
     >
       <div className={styles.content}>
         <p className={styles.top}>

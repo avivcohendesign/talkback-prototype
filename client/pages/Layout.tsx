@@ -1,5 +1,5 @@
 import { currentReturnPath } from "../lib/returnPath";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { InterfaceIcon } from "../components/InterfaceIcon";
 import {
   Link,
@@ -7,6 +7,7 @@ import {
   Outlet,
   useLocation,
   useNavigate,
+  useNavigationType,
 } from "react-router";
 import { Dialog, Spinner } from "../components";
 import { LoadingPoster } from "./LoadingPoster";
@@ -20,7 +21,12 @@ import { useSignOut } from "../lib/useSignOut";
 import styles from "./Layout.module.css";
 
 export function Layout() {
-  const { key } = useLocation();
+  const { key, pathname } = useLocation();
+  const navigationType = useNavigationType();
+  // A new screen opens at its top; going back keeps where you were.
+  useEffect(() => {
+    if (navigationType !== "POP") window.scrollTo(0, 0);
+  }, [pathname, navigationType]);
 
   return (
     <div className={`editorial ${styles.shell}`}>

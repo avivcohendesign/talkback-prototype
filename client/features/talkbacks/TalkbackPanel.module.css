@@ -1174,3 +1174,9 @@ html .participation.participation.participation > [data-tb-sheet="closed"] {
     margin-inline: calc((100vw - 100%) / -2) 0 !important;
   }
 }
+
+/* Figma (Jan 2): the "בעד" hand points up, the other way from "נגד". */
+.suggestion.suggestion.suggestion .choices .choice.choice:nth-child(1)::before,
+.suggestion.suggestion.suggestion .counts.counts > span:nth-child(1)::before {
+  transform: scaleY(-1);
+}
