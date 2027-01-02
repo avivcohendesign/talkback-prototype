@@ -13,47 +13,6 @@ const SHAPES = [
 ];
 const COLOURS = ["#fcd37b", "#fd5c57", "#f2f0e8", "#007c40", "#21164a", "#fcd37b", "#f2f0e8"];
 
-type Piece = {
-  d: string;
-  fill: string;
-  x: number;
-  y: number;
-  r: number;
-  s: number;
-  delay: number;
-};
-
-/** The same scatter every time: a small seeded random. */
-function scatter(): Piece[] {
-  let seed = 7;
-  const rnd = () => {
-    seed = (seed * 9301 + 49297) % 233280;
-    return seed / 233280;
-  };
-  const pieces: Piece[] = [];
-  for (let i = 0; i < 40; i++) {
-    let x = 0;
-    let y = 0;
-    let tries = 0;
-    do {
-      x = rnd() * 96;
-      y = rnd() * 38;
-      tries++;
-    } while (tries < 20 && x > 10 && x < 90 && y > 15 && y < 36);
-    pieces.push({
-      d: SHAPES[Math.floor(rnd() * SHAPES.length)],
-      fill: COLOURS[Math.floor(rnd() * COLOURS.length)],
-      x,
-      y,
-      r: Math.round(rnd() * 360 - 180),
-      s: 0.45 + rnd() * 0.7,
-      delay: Math.round(rnd() * 450),
-    });
-  }
-  return pieces;
-}
-const PIECES = scatter();
-
 type Flake = {
   d: string;
   fill: string;
@@ -175,25 +134,6 @@ export function PublishedPoster({
               </svg>
             </span>
           </span>
-        ))}
-      </div>
-      <div className={styles.confetti} aria-hidden="true">
-        {PIECES.map((piece, i) => (
-          <svg
-            key={i}
-            viewBox="0 0 40 36"
-            style={
-              {
-                insetInlineStart: `${piece.x}%`,
-                insetBlockStart: `${piece.y}%`,
-                "--r": `${piece.r}deg`,
-                "--s": piece.s,
-                "--delay": `${piece.delay}ms`,
-              } as CSSProperties
-            }
-          >
-            <path d={piece.d} fill={piece.fill} />
-          </svg>
         ))}
       </div>
       <div className={styles.inner}>
